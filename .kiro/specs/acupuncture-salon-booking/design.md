@@ -70,10 +70,12 @@ graph TB
 ### フロントエンドコンポーネント
 
 #### 1. 顧客向けコンポーネント
-- `BookingCalendar`: 予約可能日時の表示・選択
-- `BookingForm`: 予約詳細入力フォーム
+- `ServiceMenu`: 施術メニュー表示・選択
+- `StaffSelector`: サービス対応可能スタッフ選択（オプション）
+- `AvailabilityMatrix`: 日付×時間のマトリックス形式予約カレンダー
+- `TimeSlotGrid`: 30分単位の時間枠グリッド表示
+- `BookingConfirmation`: 予約確認・詳細入力フォーム
 - `MyBookings`: 予約一覧・管理画面
-- `ServiceMenu`: 施術メニュー表示
 - `UserProfile`: 顧客情報管理
 
 #### 2. スタッフ向けコンポーネント
@@ -108,8 +110,9 @@ GET /api/v1/bookings/ - 予約一覧取得
 POST /api/v1/bookings/ - 新規予約作成
 PUT /api/v1/bookings/{id}/ - 予約更新
 DELETE /api/v1/bookings/{id}/ - 予約キャンセル
-GET /api/v1/bookings/available-slots/ - 空き時間取得（サービス指定）
+GET /api/v1/bookings/availability-matrix/ - 日付×時間マトリックス形式の空き状況取得
 GET /api/v1/bookings/available-staff/ - 指定サービス・時間で対応可能スタッフ取得
+GET /api/v1/bookings/time-slots/ - 指定期間の30分単位時間枠一覧取得
 ```
 
 #### 顧客管理エンドポイント
@@ -160,6 +163,25 @@ POST /api/v1/notifications/send-confirmation/
 - Swagger UI: `/api/docs/`
 
 ## データモデル
+
+### システム設定
+
+#### TimeSlotSettings（時間枠設定）
+```python
+class TimeSlotSettings(models.Model):
+    """時間枠の設定（30分単位など）"""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4)
+    slot_duration_minutes = models.IntegerField(default=30)  # 時間枠の単位（分）
+    business_start_time = models.TimeField(default=time(9, 0))  # 営業開始時間
+    business_end_time = models.TimeField(default=time(18, 0))  # 営業終了時間
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        verbose_name = "時間枠設定"
+        verbose_name_plural = "時間枠設定"
+```
 
 ### Django Models
 
@@ -482,6 +504,127 @@ booking = Booking.objects.create(
 )
 ```
 
+#### 時間枠管理とマトリックス表示のロジック
+
+##### 時間枠生成ロジック
+```python
+def generate_time_slots(date, slot_duration_minutes=30):
+    """指定日の時間枠一覧を生成"""
+    settings = TimeSlotSettings.objects.filter(is_active=True).first()
+    if not settings:
+        settings = TimeSlotSettings()  # デフォルト値使用
+    
+    slots = []
+    current_time = datetime.combine(date, settings.business_start_time)
+    end_time = datetime.combine(date, settings.business_end_time)
+    
+    while current_time < end_time:
+        slots.append({
+            'start_time': current_time.time(),
+            'end_time': (current_time + timedelta(minutes=settings.slot_duration_minutes)).time(),
+            'datetime_start': current_time,
+            'datetime_end': current_time + timedelta(minutes=settings.slot_duration_minutes)
+        })
+        current_time += timedelta(minutes=settings.slot_duration_minutes)
+    
+    return slots
+
+def get_required_time_slots(start_datetime, service_duration_minutes, slot_duration_minutes=30):
+    """サービス所要時間に必要な時間枠数を計算"""
+    import math
+    required_slots = math.ceil(service_duration_minutes / slot_duration_minutes)
+    
+    slots = []
+    current_time = start_datetime
+    
+    for i in range(required_slots):
+        slot_end = current_time + timedelta(minutes=slot_duration_minutes)
+        slots.append({
+            'start_time': current_time,
+            'end_time': slot_end
+        })
+        current_time = slot_end
+    
+    return slots
+
+# 使用例：45分サービスを9:30に予約する場合
+service_duration = 45  # 45分
+start_time = datetime(2025, 8, 25, 9, 30, 0)  # 9:30
+required_slots = get_required_time_slots(start_time, service_duration, 30)
+
+# 結果:
+# [
+#   {'start_time': 2025-08-25 09:30:00, 'end_time': 2025-08-25 10:00:00},
+#   {'start_time': 2025-08-25 10:00:00, 'end_time': 2025-08-25 10:30:00}
+# ]
+```
+
+##### 空き状況マトリックス生成
+```python
+def get_availability_matrix(service_id, start_date, end_date, staff_id=None):
+    """日付×時間のマトリックス形式で空き状況を取得"""
+    service = Service.objects.get(id=service_id)
+    
+    # 対応可能スタッフを取得
+    if staff_id:
+        staff_list = [Staff.objects.get(id=staff_id)]
+    else:
+        staff_list = Staff.objects.filter(
+            staffservice__service=service,
+            staffservice__is_active=True,
+            is_active=True
+        ).distinct()
+    
+    matrix = {}
+    current_date = start_date
+    
+    while current_date <= end_date:
+        # その日の時間枠を生成
+        time_slots = generate_time_slots(current_date)
+        matrix[current_date.isoformat()] = {}
+        
+        for slot in time_slots:
+            slot_datetime = datetime.combine(current_date, slot['start_time'])
+            
+            # このスロットから始まるサービス予約が可能かチェック
+            is_available = False
+            available_staff = []
+            
+            for staff in staff_list:
+                if can_book_service_at_time(staff, service, slot_datetime):
+                    is_available = True
+                    available_staff.append({
+                        'id': str(staff.id),
+                        'name': staff.name
+                    })
+            
+            matrix[current_date.isoformat()][slot['start_time'].strftime('%H:%M')] = {
+                'available': is_available,
+                'staff': available_staff,
+                'slot_start': slot['start_time'].strftime('%H:%M'),
+                'slot_end': slot['end_time'].strftime('%H:%M')
+            }
+        
+        current_date += timedelta(days=1)
+    
+    return matrix
+
+def can_book_service_at_time(staff, service, start_datetime):
+    """指定時間からサービス予約が可能かチェック（複数時間枠考慮）"""
+    required_slots = get_required_time_slots(
+        start_datetime, 
+        service.duration, 
+        30  # 30分単位
+    )
+    
+    # 必要な全ての時間枠が空いているかチェック
+    for slot in required_slots:
+        if not is_staff_available(staff, service, slot['start_time'], slot['end_time']):
+            return False
+    
+    return True
+```
+
 #### 空き時間チェックのクエリ例
 ```python
 def is_staff_available(staff, service, start_datetime, end_datetime):
@@ -573,8 +716,147 @@ def get_available_staff_for_service(service, start_datetime, end_datetime):
 ```
 
 ### TypeScript Interfaces (Oval生成)
-Ovalが自動生成するTypeScriptインターフェースは、DjangoのシリアライザーとOpenAPIスキーマから生成されます。
+
+#### 予約カレンダー関連の型定義
+```typescript
+// 時間枠の型定義
+interface TimeSlot {
+  start_time: string;  // "09:30"
+  end_time: string;    // "10:00"
+  available: boolean;
+  staff: StaffInfo[];
+}
+
+interface StaffInfo {
+  id: string;
+  name: string;
+}
+
+// 空き状況マトリックスの型定義
+interface AvailabilityMatrix {
+  [date: string]: {  // "2025-08-25"
+    [time: string]: TimeSlot;  // "09:30"
+  };
+}
+
+// API レスポンス例
+interface AvailabilityMatrixResponse {
+  service: {
+    id: string;
+    name: string;
+    duration: number;  // 分
+  };
+  matrix: AvailabilityMatrix;
+  slot_duration: number;  // 30分
+}
+
+// 使用例のレスポンス構造
+const exampleResponse: AvailabilityMatrixResponse = {
+  service: {
+    id: "550e8400-e29b-41d4-a716-446655440000",
+    name: "鍼灸治療（45分）",
+    duration: 45
+  },
+  slot_duration: 30,
+  matrix: {
+    "2025-08-25": {
+      "09:00": { start_time: "09:00", end_time: "09:30", available: true, staff: [...] },
+      "09:30": { start_time: "09:30", end_time: "10:00", available: true, staff: [...] },
+      "10:00": { start_time: "10:00", end_time: "10:30", available: false, staff: [] },
+      "10:30": { start_time: "10:30", end_time: "11:00", available: true, staff: [...] }
+    },
+    "2025-08-26": {
+      // ...
+    }
+  }
+};
 ```
+
+#### React コンポーネントでの使用例
+```typescript
+// AvailabilityMatrix コンポーネント
+interface AvailabilityMatrixProps {
+  serviceId: string;
+  startDate: string;
+  endDate: string;
+  selectedStaffId?: string;
+  onTimeSlotSelect: (date: string, time: string, staff?: StaffInfo) => void;
+}
+
+const AvailabilityMatrix: React.FC<AvailabilityMatrixProps> = ({
+  serviceId,
+  startDate,
+  endDate,
+  selectedStaffId,
+  onTimeSlotSelect
+}) => {
+  const [matrix, setMatrix] = useState<AvailabilityMatrix>({});
+  const [service, setService] = useState<Service | null>(null);
+  
+  // マトリックスデータを取得
+  useEffect(() => {
+    fetchAvailabilityMatrix(serviceId, startDate, endDate, selectedStaffId)
+      .then(response => {
+        setMatrix(response.matrix);
+        setService(response.service);
+      });
+  }, [serviceId, startDate, endDate, selectedStaffId]);
+  
+  const handleSlotClick = (date: string, time: string, slot: TimeSlot) => {
+    if (!slot.available) return;
+    
+    // 45分サービスの場合、9:30クリック時に9:30-10:00, 10:00-10:30の両方をハイライト
+    const requiredSlots = calculateRequiredSlots(time, service?.duration || 0);
+    
+    // 必要な全ての時間枠が空いているかチェック
+    const allSlotsAvailable = requiredSlots.every(slotTime => 
+      matrix[date]?.[slotTime]?.available
+    );
+    
+    if (allSlotsAvailable) {
+      onTimeSlotSelect(date, time, slot.staff[0]);
+    }
+  };
+  
+  return (
+    <div className="availability-matrix">
+      <table>
+        <thead>
+          <tr>
+            <th>時間</th>
+            {Object.keys(matrix).map(date => (
+              <th key={date}>{formatDate(date)}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {generateTimeSlots().map(time => (
+            <tr key={time}>
+              <td>{time}</td>
+              {Object.entries(matrix).map(([date, slots]) => {
+                const slot = slots[time];
+                return (
+                  <td key={`${date}-${time}`}>
+                    <button
+                      className={`time-slot ${slot?.available ? 'available' : 'unavailable'}`}
+                      onClick={() => handleSlotClick(date, time, slot)}
+                      disabled={!slot?.available}
+                    >
+                      {slot?.available ? '○' : '×'}
+                    </button>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+```
+
+Ovalが自動生成するその他のTypeScriptインターフェースは、DjangoのシリアライザーとOpenAPIスキーマから生成されます。
 
 ## エラーハンドリング
 
