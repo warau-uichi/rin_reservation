@@ -4,7 +4,7 @@
 **目標: 顧客がLINEアカウントでLINEミニアプリにログインし、サービス選択・時間指定・予約完了まで**
 
 - [ ] 1. 開発環境とプロジェクト基盤の構築
-- [ ] 1.1 Docker Compose開発環境の構築
+- [x] 1.1 Docker Compose開発環境の構築
   - Docker Compose設定ファイル（PostgreSQL、Redis、Django、React）の作成
   - 開発用Dockerfileの作成（バックエンド・フロントエンド）
   - ローカル開発用の環境変数設定
