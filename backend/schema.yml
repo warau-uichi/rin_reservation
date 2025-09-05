@@ -1,0 +1,189 @@
+openapi: 3.0.3
+info:
+  title: Acupuncture Booking API
+  version: 1.0.0
+  description: API for acupuncture salon booking system
+paths:
+  /api/v1/auth/line-login/:
+    post:
+      operationId: v1_auth_line_login_create
+      description: Authenticate user with LINE access token and return auth token
+      summary: LINE Login Authentication
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LineLogin'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LineLogin'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LineLogin'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthToken'
+          description: Authentication successful
+        '400':
+          description: Invalid request data
+        '401':
+          description: Authentication failed
+  /api/v1/auth/logout/:
+    post:
+      operationId: v1_auth_logout_create
+      description: Logout current user by deleting auth token
+      summary: Logout
+      tags:
+      - v1
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: Logout successful
+        '401':
+          description: Authentication required
+  /api/v1/auth/me/:
+    get:
+      operationId: v1_auth_me_retrieve
+      description: Get the current authenticated user's profile
+      summary: Get Current User Profile
+      tags:
+      - v1
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: User profile retrieved successfully
+        '401':
+          description: Authentication required
+  /api/v1/health/:
+    get:
+      operationId: v1_health_retrieve
+      description: Health check endpoint
+      tags:
+      - v1
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+components:
+  schemas:
+    AuthToken:
+      type: object
+      description: Serializer for authentication token response
+      properties:
+        token:
+          type: string
+        user:
+          $ref: '#/components/schemas/User'
+      required:
+      - token
+      - user
+    LineLogin:
+      type: object
+      description: Serializer for LINE Login authentication
+      properties:
+        access_token:
+          type: string
+          description: LINE access token obtained from LINE Login
+      required:
+      - access_token
+    RegistrationSourceEnum:
+      enum:
+      - line
+      - phone
+      - walk_in
+      - staff
+      type: string
+      description: |-
+        * `line` - LINE
+        * `phone` - 電話
+        * `walk_in` - 来店
+        * `staff` - スタッフ登録
+    User:
+      type: object
+      description: User serializer for API responses
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        username:
+          type: string
+          nullable: true
+          title: ユーザー名
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          title: メールアドレス
+          maxLength: 254
+        first_name:
+          type: string
+          title: 名
+          maxLength: 150
+        last_name:
+          type: string
+          title: 姓
+          maxLength: 150
+        display_name:
+          type: string
+          title: 表示名
+          maxLength: 100
+        phone:
+          type: string
+          nullable: true
+          title: 電話番号
+          maxLength: 20
+        line_user_id:
+          type: string
+          readOnly: true
+          nullable: true
+        registration_source:
+          allOf:
+          - $ref: '#/components/schemas/RegistrationSourceEnum'
+          title: 登録元
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 作成日時
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 更新日時
+      required:
+      - created_at
+      - display_name
+      - id
+      - line_user_id
+      - updated_at
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token-based authentication with required prefix "Token"

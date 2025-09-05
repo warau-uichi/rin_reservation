@@ -1,3 +1,369 @@
-from django.test import TestCase
+from django.test import TestCase, Client
+from django.urls import reverse
+from django.contrib.auth import get_user_model
+from rest_framework.authtoken.models import Token
+from rest_framework import status
+from unittest.mock import patch, MagicMock
+import json
 
-# Create your tests here.
+from .services import LineAuthService
+
+User = get_user_model()
+
+
+class LineAuthenticationTestCase(TestCase):
+    """Test cases for LINE authentication"""
+    
+    def setUp(self):
+        self.client = Client()
+        self.line_login_url = reverse('users:line-login')
+        self.current_user_url = reverse('users:current-user')
+        self.logout_url = reverse('users:logout')
+        
+        # Mock LINE profile data
+        self.mock_line_profile = {
+            'userId': 'U1234567890abcdef',
+            'displayName': 'Test User',
+            'pictureUrl': 'https://example.com/picture.jpg',
+            'statusMessage': 'Hello World'
+        }
+    
+    def test_user_model_creation(self):
+        """Test User model creation with LINE data"""
+        user = User.objects.create(
+            line_user_id='U1234567890abcdef',
+            display_name='Test User',
+            registration_source='line'
+        )
+        
+        self.assertEqual(user.line_user_id, 'U1234567890abcdef')
+        self.assertEqual(user.display_name, 'Test User')
+        self.assertEqual(user.registration_source, 'line')
+        self.assertTrue(user.username.startswith('line_'))
+        self.assertIsNotNone(user.id)
+    
+    def test_user_model_constraints(self):
+        """Test User model constraints"""
+        # Should be able to create user with line_user_id
+        user1 = User.objects.create(
+            line_user_id='U1234567890abcdef',
+            display_name='Test User 1',
+            registration_source='line'
+        )
+        self.assertIsNotNone(user1)
+        
+        # Should be able to create user with phone
+        user2 = User.objects.create(
+            phone='090-1234-5678',
+            display_name='Test User 2',
+            registration_source='phone'
+        )
+        self.assertIsNotNone(user2)
+        
+        # Should be able to create staff user without line_user_id or phone
+        user3 = User.objects.create(
+            display_name='Staff User',
+            registration_source='staff',
+            is_staff=True
+        )
+        self.assertIsNotNone(user3)
+    
+    @patch('users.services.requests.get')
+    @patch('django.conf.settings.LINE_LOGIN_CHANNEL_ID', 'test_client_id')
+    def test_line_auth_service_verify_token(self, mock_get):
+        """Test LINE token verification with 2-step process"""
+        # Mock successful token verification response with all required fields
+        mock_verify_response = MagicMock()
+        mock_verify_response.status_code = 200
+        mock_verify_response.json.return_value = {
+            'client_id': 'test_client_id',
+            'expires_in': 3600,  # 1 hour
+            'scope': 'profile'
+        }
+        
+        # Mock successful profile response
+        mock_profile_response = MagicMock()
+        mock_profile_response.status_code = 200
+        mock_profile_response.json.return_value = self.mock_line_profile
+        
+        # Configure mock to return different responses for different URLs
+        def mock_get_side_effect(url, **kwargs):
+            if 'verify' in url:
+                return mock_verify_response
+            elif 'profile' in url:
+                return mock_profile_response
+            return mock_profile_response
+        
+        mock_get.side_effect = mock_get_side_effect
+        
+        profile = LineAuthService.verify_line_token('mock_access_token')
+        
+        self.assertEqual(profile['userId'], 'U1234567890abcdef')
+        self.assertEqual(profile['displayName'], 'Test User')
+        
+        # Verify both API calls were made
+        self.assertEqual(mock_get.call_count, 2)
+        
+        # Check verify token call
+        verify_call = mock_get.call_args_list[0]
+        self.assertEqual(verify_call[0][0], LineAuthService.LINE_VERIFY_TOKEN_URL)
+        
+        # Check profile call
+        profile_call = mock_get.call_args_list[1]
+        self.assertEqual(profile_call[0][0], LineAuthService.LINE_PROFILE_API_URL)
+    
+    @patch('users.services.requests.get')
+    def test_line_auth_service_invalid_token(self, mock_get):
+        """Test LINE token verification with invalid token"""
+        # Mock failed token verification response
+        mock_response = MagicMock()
+        mock_response.status_code = 401
+        mock_response.text = 'Invalid token'
+        mock_get.return_value = mock_response
+        
+        with self.assertRaises(Exception):
+            LineAuthService.verify_line_token('invalid_token')
+        
+        # Should only call verify endpoint (not profile) when token is invalid
+        mock_get.assert_called_once_with(
+            LineAuthService.LINE_VERIFY_TOKEN_URL,
+            headers={
+                'Authorization': 'Bearer invalid_token',
+                'Content-Type': 'application/json'
+            },
+            timeout=10
+        )
+    
+    @patch('users.services.requests.get')
+    @patch('django.conf.settings.LINE_LOGIN_CHANNEL_ID', 'expected_client_id')
+    def test_line_auth_service_wrong_client_id(self, mock_get):
+        """Test LINE token verification with wrong client ID"""
+        # Mock token verification response with wrong client_id
+        mock_response = MagicMock()
+        mock_response.status_code = 200
+        mock_response.json.return_value = {
+            'client_id': 'wrong_client_id',
+            'expires_in': 3600,
+            'scope': 'profile'
+        }
+        mock_get.return_value = mock_response
+        
+        with self.assertRaises(Exception) as context:
+            LineAuthService.verify_line_token('mock_token')
+        
+        self.assertIn('Invalid LINE client ID', str(context.exception))
+    
+    @patch('users.services.requests.get')
+    @patch('django.conf.settings.LINE_LOGIN_CHANNEL_ID', 'test_client_id')
+    def test_line_auth_service_expired_token(self, mock_get):
+        """Test LINE token verification with expired token"""
+        # Mock token verification response with expired token
+        mock_response = MagicMock()
+        mock_response.status_code = 200
+        mock_response.json.return_value = {
+            'client_id': 'test_client_id',
+            'expires_in': 0,  # Expired
+            'scope': 'profile'
+        }
+        mock_get.return_value = mock_response
+        
+        with self.assertRaises(Exception) as context:
+            LineAuthService.verify_line_token('expired_token')
+        
+        self.assertIn('LINE access token expired', str(context.exception))
+    
+    @patch('users.services.requests.get')
+    @patch('django.conf.settings.LINE_LOGIN_CHANNEL_ID', 'test_client_id')
+    def test_line_auth_service_insufficient_scope(self, mock_get):
+        """Test LINE token verification with insufficient scope"""
+        # Mock token verification response without profile scope
+        mock_response = MagicMock()
+        mock_response.status_code = 200
+        mock_response.json.return_value = {
+            'client_id': 'test_client_id',
+            'expires_in': 3600,
+            'scope': 'openid'  # Missing 'profile' scope
+        }
+        mock_get.return_value = mock_response
+        
+        with self.assertRaises(Exception) as context:
+            LineAuthService.verify_line_token('limited_token')
+        
+        self.assertIn('Insufficient LINE permissions', str(context.exception))
+    
+    @patch('users.services.requests.get')
+    @patch('django.conf.settings.LINE_LOGIN_CHANNEL_ID', None)
+    def test_line_auth_service_missing_config(self, mock_get):
+        """Test LINE token verification with missing configuration"""
+        # Mock successful token verification response
+        mock_response = MagicMock()
+        mock_response.status_code = 200
+        mock_response.json.return_value = {
+            'client_id': 'some_client_id',
+            'expires_in': 3600,
+            'scope': 'profile'
+        }
+        mock_get.return_value = mock_response
+        
+        with self.assertRaises(Exception) as context:
+            LineAuthService.verify_line_token('mock_token')
+        
+        self.assertIn('LINE authentication not properly configured', str(context.exception))
+    
+    def test_get_or_create_user_new_user(self):
+        """Test creating new user from LINE profile"""
+        user = LineAuthService.get_or_create_user(self.mock_line_profile)
+        
+        self.assertEqual(user.line_user_id, 'U1234567890abcdef')
+        self.assertEqual(user.display_name, 'Test User')
+        self.assertEqual(user.registration_source, 'line')
+        self.assertTrue(user.username.startswith('line_'))
+    
+    def test_get_or_create_user_existing_user(self):
+        """Test getting existing user from LINE profile"""
+        # Create existing user
+        existing_user = User.objects.create(
+            line_user_id='U1234567890abcdef',
+            display_name='Old Name',
+            registration_source='line'
+        )
+        
+        # Get user with updated profile
+        updated_profile = self.mock_line_profile.copy()
+        updated_profile['displayName'] = 'New Name'
+        
+        user = LineAuthService.get_or_create_user(updated_profile)
+        
+        # Should be the same user with updated name
+        self.assertEqual(user.id, existing_user.id)
+        self.assertEqual(user.display_name, 'New Name')
+    
+    @patch('users.services.LineAuthService.verify_line_token')
+    def test_line_login_endpoint_success(self, mock_verify):
+        """Test successful LINE login endpoint"""
+        mock_verify.return_value = self.mock_line_profile
+        
+        response = self.client.post(
+            self.line_login_url,
+            data=json.dumps({'access_token': 'mock_access_token'}),
+            content_type='application/json'
+        )
+        
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        
+        response_data = response.json()
+        self.assertIn('token', response_data)
+        self.assertIn('user', response_data)
+        
+        # Verify user was created
+        user = User.objects.get(line_user_id='U1234567890abcdef')
+        self.assertEqual(user.display_name, 'Test User')
+        
+        # Verify token was created
+        token = Token.objects.get(user=user)
+        self.assertEqual(response_data['token'], token.key)
+    
+    def test_line_login_endpoint_invalid_data(self):
+        """Test LINE login endpoint with invalid data"""
+        response = self.client.post(
+            self.line_login_url,
+            data=json.dumps({}),
+            content_type='application/json'
+        )
+        
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+    
+    def test_current_user_endpoint_authenticated(self):
+        """Test current user endpoint with authenticated user"""
+        # Create user and token
+        user = User.objects.create(
+            line_user_id='U1234567890abcdef',
+            display_name='Test User',
+            registration_source='line'
+        )
+        token = Token.objects.create(user=user)
+        
+        response = self.client.get(
+            self.current_user_url,
+            HTTP_AUTHORIZATION=f'Token {token.key}'
+        )
+        
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        
+        response_data = response.json()
+        self.assertEqual(response_data['id'], str(user.id))
+        self.assertEqual(response_data['display_name'], 'Test User')
+    
+    def test_current_user_endpoint_unauthenticated(self):
+        """Test current user endpoint without authentication"""
+        response = self.client.get(self.current_user_url)
+        
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+    
+    def test_logout_endpoint(self):
+        """Test logout endpoint"""
+        # Create user and token
+        user = User.objects.create(
+            line_user_id='U1234567890abcdef',
+            display_name='Test User',
+            registration_source='line'
+        )
+        token = Token.objects.create(user=user)
+        
+        response = self.client.post(
+            self.logout_url,
+            HTTP_AUTHORIZATION=f'Token {token.key}'
+        )
+        
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        
+        # Verify token was deleted
+        self.assertFalse(Token.objects.filter(user=user).exists())
+
+
+class UserModelTestCase(TestCase):
+    """Test cases for User model"""
+    
+    def test_user_str_representation(self):
+        """Test User model string representation"""
+        user = User.objects.create(
+            line_user_id='U1234567890abcdef',
+            display_name='Test User',
+            registration_source='line'
+        )
+        
+        self.assertEqual(str(user), 'Test User')
+    
+    def test_user_save_method_username_generation(self):
+        """Test User model save method generates username"""
+        # Test LINE user
+        user1 = User(
+            line_user_id='U1234567890abcdef',
+            display_name='Test User',
+            registration_source='line'
+        )
+        user1.save()
+        
+        self.assertEqual(user1.username, 'line_U1234567890abcdef')
+        
+        # Test phone user
+        user2 = User(
+            phone='090-1234-5678',
+            display_name='Phone User',
+            registration_source='phone'
+        )
+        user2.save()
+        
+        self.assertEqual(user2.username, 'phone_090-1234-5678')
+    
+    def test_user_save_method_display_name_generation(self):
+        """Test User model save method generates display_name"""
+        user = User(
+            line_user_id='U1234567890abcdef',
+            first_name='John',
+            last_name='Doe',
+            registration_source='line'
+        )
+        user.save()
+        
+        self.assertEqual(user.display_name, 'John Doe')
