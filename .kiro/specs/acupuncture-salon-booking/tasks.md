@@ -17,10 +17,19 @@
   - _要件: 6.1, 6.2_
 
 - [ ] 2. 認証システムとデータモデル（バックエンド）
-- [ ] 2.1 LINE認証とユーザーモデルの実装
+- [x] 2.1 LINE認証とユーザーモデルの実装
   - LINE Login API 連携の実装
   - User モデルの作成（LINE認証対応）
   - Django REST Framework Token Authentication の設定
+  - _要件: 6.1, 6.2_
+
+- [ ] 2.1.1 JWT認証への移行
+  - django-rest-framework-simplejwt の導入
+  - DRF Token認証からJWT認証への移行
+  - アクセストークン（15分）とリフレッシュトークン（7日）の設定
+  - LINE認証フローのJWT対応
+  - 既存APIエンドポイントのJWT対応
+  - フロントエンド用トークンリフレッシュエンドポイント
   - _要件: 6.1, 6.2_
 
 - [ ] 2.2 基本モデルとMVP用APIの実装
