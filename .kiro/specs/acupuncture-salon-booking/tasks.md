@@ -23,7 +23,7 @@
   - Django REST Framework Token Authentication の設定
   - _要件: 6.1, 6.2_
 
-- [ ] 2.1.1 JWT認証への移行
+- [x] 2.1.1 JWT認証への移行
   - django-rest-framework-simplejwt の導入
   - DRF Token認証からJWT認証への移行
   - アクセストークン（15分）とリフレッシュトークン（7日）の設定
