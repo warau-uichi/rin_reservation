@@ -46,7 +46,7 @@
   - _要件: 1.1, 1.2, 1.3_
 
 - [ ] 3. LINE認証と基本予約フロー（フロントエンド）
-- [ ] 3.1 LIFF + React基盤と認証の構築
+- [x] 3.1 LIFF + React基盤と認証の構築
   - LIFF SDK v2 の設定
   - Tailwind CSS + Headless UI の設定
   - Oval APIクライアント生成

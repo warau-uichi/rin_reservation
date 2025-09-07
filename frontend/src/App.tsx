@@ -1,61 +1,58 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { AuthProvider } from './contexts/AuthContext';
+import ProtectedRoute from './components/auth/ProtectedRoute';
+import Layout from './components/layout/Layout';
+import Dashboard from './components/dashboard/Dashboard';
+import ErrorBoundary from './components/common/ErrorBoundary';
 import './App.css';
-import { apiService } from './services/api';
+
+// Create a client for React Query
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
 
 function App() {
-  const [apiStatus, setApiStatus] = useState<string>('checking...');
-
-  useEffect(() => {
-    // Health check for backend API
-    apiService.healthCheck()
-      .then((data) => {
-        setApiStatus(data.status === 'ok' ? '✅ Connected' : '❌ Error');
-      })
-      .catch(() => {
-        setApiStatus('❌ Disconnected');
-      });
-  }, []);
-
   return (
-    <div className="App">
-      <header className="App-header">
-        <h1>🏥 鍼灸院予約システム</h1>
-        <p>React TypeScript + Django REST Framework</p>
-        <div style={{ textAlign: 'left', marginTop: '20px' }}>
-          <p>✅ React TypeScript フロントエンド</p>
-          <p>✅ Django REST Framework バックエンド</p>
-          <p>✅ PostgreSQL データベース</p>
-          <p>✅ Redis キャッシュ</p>
-          <p>✅ Celery ワーカー</p>
-          <p>Backend API: {apiStatus}</p>
-        </div>
-        <div style={{ marginTop: '20px' }}>
-          <a 
-            href="/api/docs/" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            style={{ 
-              color: '#61dafb', 
-              textDecoration: 'none',
-              marginRight: '20px'
-            }}
-          >
-            📚 API Documentation
-          </a>
-          <a 
-            href="/admin/" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            style={{ 
-              color: '#61dafb', 
-              textDecoration: 'none'
-            }}
-          >
-            ⚙️ Django Admin
-          </a>
-        </div>
-      </header>
-    </div>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <Router>
+            <div className="App">
+              <Routes>
+                <Route
+                  path="/"
+                  element={
+                    <ProtectedRoute>
+                      <Layout>
+                        <Dashboard />
+                      </Layout>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/dashboard"
+                  element={
+                    <ProtectedRoute>
+                      <Layout>
+                        <Dashboard />
+                      </Layout>
+                    </ProtectedRoute>
+                  }
+                />
+                {/* Add more routes here as needed */}
+              </Routes>
+            </div>
+          </Router>
+        </AuthProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
 

@@ -108,8 +108,10 @@ services:
       dockerfile: Dockerfile.dev
     container_name: acupuncture_frontend
     environment:
-      - REACT_APP_API_BASE_URL=http://localhost:8000/api/v1
-      - REACT_APP_LIFF_ID=${REACT_APP_LIFF_ID}
+      - REACT_APP_API_URL=http://localhost:8000
+      - REACT_APP_LIFF_ID=${REACT_APP_LIFF_ID:-your-liff-id-here}
+      - REACT_APP_ENV=development
+      - DOCKER_ENV=true
       - CHOKIDAR_USEPOLLING=true
     ports:
       - "3000:3000"
