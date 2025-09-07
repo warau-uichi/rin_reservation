@@ -1,9 +1,9 @@
 import requests
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from rest_framework.authtoken.models import Token
 from rest_framework import status
 from rest_framework.exceptions import AuthenticationFailed
+from rest_framework_simplejwt.tokens import RefreshToken
 import logging
 
 User = get_user_model()
@@ -152,11 +152,11 @@ class LineAuthService:
     @classmethod
     def authenticate_line_user(cls, access_token):
         """
-        Complete LINE authentication flow
+        Complete LINE authentication flow with JWT
         1. Verify access token
         2. Get user profile
         3. Create or update user
-        4. Return user and auth token
+        4. Return user and JWT token pair
         """
         # Step 1: Verify token and get profile
         line_profile = cls.verify_line_token(access_token)
@@ -164,7 +164,10 @@ class LineAuthService:
         # Step 2: Get or create user
         user = cls.get_or_create_user(line_profile)
         
-        # Step 3: Get or create auth token
-        token, created = Token.objects.get_or_create(user=user)
+        # Step 3: Generate JWT token pair
+        refresh = RefreshToken.for_user(user)
         
-        return user, token
+        return user, {
+            'refresh': str(refresh),
+            'access': str(refresh.access_token),
+        }

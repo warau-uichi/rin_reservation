@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model
-from rest_framework.authtoken.models import Token
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 User = get_user_model()
 
@@ -36,12 +36,26 @@ class LineLoginSerializer(serializers.Serializer):
         return value
 
 
-class AuthTokenSerializer(serializers.Serializer):
+class JWTTokenSerializer(serializers.Serializer):
     """
-    Serializer for authentication token response
+    Serializer for JWT token response
     """
-    token = serializers.CharField()
+    access = serializers.CharField(help_text="Access token (15 minutes)")
+    refresh = serializers.CharField(help_text="Refresh token (7 days)")
     user = UserSerializer()
+
+
+class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
+    """
+    Custom JWT token serializer that includes user data
+    """
+    def validate(self, attrs):
+        data = super().validate(attrs)
+        
+        # Add user data to the response
+        data['user'] = UserSerializer(self.user).data
+        
+        return data
 
 
 class LineUserProfileSerializer(serializers.Serializer):

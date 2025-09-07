@@ -7,7 +7,7 @@ paths:
   /api/v1/auth/line-login/:
     post:
       operationId: v1_auth_line_login_create
-      description: Authenticate user with LINE access token and return auth token
+      description: Authenticate user with LINE access token and return JWT token pair
       summary: LINE Login Authentication
       tags:
       - v1
@@ -24,7 +24,7 @@ paths:
               $ref: '#/components/schemas/LineLogin'
         required: true
       security:
-      - tokenAuth: []
+      - jwtAuth: []
       - cookieAuth: []
       - {}
       responses:
@@ -32,7 +32,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AuthToken'
+                $ref: '#/components/schemas/JWTToken'
           description: Authentication successful
         '400':
           description: Invalid request data
@@ -41,12 +41,12 @@ paths:
   /api/v1/auth/logout/:
     post:
       operationId: v1_auth_logout_create
-      description: Logout current user by deleting auth token
+      description: Logout current user by blacklisting refresh token
       summary: Logout
       tags:
       - v1
       security:
-      - tokenAuth: []
+      - jwtAuth: []
       - cookieAuth: []
       responses:
         '200':
@@ -61,7 +61,7 @@ paths:
       tags:
       - v1
       security:
-      - tokenAuth: []
+      - jwtAuth: []
       - cookieAuth: []
       responses:
         '200':
@@ -79,23 +79,82 @@ paths:
       tags:
       - v1
       security:
-      - tokenAuth: []
+      - jwtAuth: []
       - cookieAuth: []
       responses:
         '200':
           description: No response body
+  /api/v1/token/refresh/:
+    post:
+      operationId: v1_token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/v1/token/verify/:
+    post:
+      operationId: v1_token_verify_create
+      description: |-
+        Takes a token and indicates if it is valid.  This view provides no
+        information about a token's fitness for a particular use.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenVerify'
+          description: ''
 components:
   schemas:
-    AuthToken:
+    JWTToken:
       type: object
-      description: Serializer for authentication token response
+      description: Serializer for JWT token response
       properties:
-        token:
+        access:
           type: string
+          description: Access token (15 minutes)
+        refresh:
+          type: string
+          description: Refresh token (7 days)
         user:
           $ref: '#/components/schemas/User'
       required:
-      - token
+      - access
+      - refresh
       - user
     LineLogin:
       type: object
@@ -118,6 +177,25 @@ components:
         * `phone` - 電話
         * `walk_in` - 来店
         * `staff` - スタッフ登録
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+      required:
+      - access
+      - refresh
+    TokenVerify:
+      type: object
+      properties:
+        token:
+          type: string
+          writeOnly: true
+      required:
+      - token
     User:
       type: object
       description: User serializer for API responses
@@ -182,8 +260,7 @@ components:
       type: apiKey
       in: cookie
       name: sessionid
-    tokenAuth:
-      type: apiKey
-      in: header
-      name: Authorization
-      description: Token-based authentication with required prefix "Token"
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

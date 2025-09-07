@@ -1,10 +1,12 @@
 from django.test import TestCase, Client
 from django.urls import reverse
 from django.contrib.auth import get_user_model
-from rest_framework.authtoken.models import Token
 from rest_framework import status
+from rest_framework_simplejwt.tokens import RefreshToken
 from unittest.mock import patch, MagicMock
 import json
+import jwt
+from django.conf import settings
 
 from .services import LineAuthService
 
@@ -240,7 +242,7 @@ class LineAuthenticationTestCase(TestCase):
     
     @patch('users.services.LineAuthService.verify_line_token')
     def test_line_login_endpoint_success(self, mock_verify):
-        """Test successful LINE login endpoint"""
+        """Test successful LINE login endpoint (now returns JWT tokens)"""
         mock_verify.return_value = self.mock_line_profile
         
         response = self.client.post(
@@ -252,16 +254,18 @@ class LineAuthenticationTestCase(TestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         
         response_data = response.json()
-        self.assertIn('token', response_data)
+        # JWT response format
+        self.assertIn('access', response_data)
+        self.assertIn('refresh', response_data)
         self.assertIn('user', response_data)
         
         # Verify user was created
         user = User.objects.get(line_user_id='U1234567890abcdef')
         self.assertEqual(user.display_name, 'Test User')
         
-        # Verify token was created
-        token = Token.objects.get(user=user)
-        self.assertEqual(response_data['token'], token.key)
+        # Verify JWT tokens are present
+        self.assertTrue(response_data['access'])
+        self.assertTrue(response_data['refresh'])
     
     def test_line_login_endpoint_invalid_data(self):
         """Test LINE login endpoint with invalid data"""
@@ -274,18 +278,21 @@ class LineAuthenticationTestCase(TestCase):
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
     
     def test_current_user_endpoint_authenticated(self):
-        """Test current user endpoint with authenticated user"""
-        # Create user and token
+        """Test current user endpoint with JWT authentication"""
+        # Create user
         user = User.objects.create(
             line_user_id='U1234567890abcdef',
             display_name='Test User',
             registration_source='line'
         )
-        token = Token.objects.create(user=user)
+        
+        # Generate JWT token
+        refresh = RefreshToken.for_user(user)
+        access_token = str(refresh.access_token)
         
         response = self.client.get(
             self.current_user_url,
-            HTTP_AUTHORIZATION=f'Token {token.key}'
+            HTTP_AUTHORIZATION=f'Bearer {access_token}'
         )
         
         self.assertEqual(response.status_code, status.HTTP_200_OK)
@@ -301,24 +308,36 @@ class LineAuthenticationTestCase(TestCase):
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
     
     def test_logout_endpoint(self):
-        """Test logout endpoint"""
-        # Create user and token
+        """Test JWT logout endpoint"""
+        # Create user
         user = User.objects.create(
             line_user_id='U1234567890abcdef',
             display_name='Test User',
             registration_source='line'
         )
-        token = Token.objects.create(user=user)
+        
+        # Generate JWT token
+        refresh = RefreshToken.for_user(user)
+        refresh_token = str(refresh)
+        access_token = str(refresh.access_token)
         
         response = self.client.post(
             self.logout_url,
-            HTTP_AUTHORIZATION=f'Token {token.key}'
+            data=json.dumps({'refresh': refresh_token}),
+            content_type='application/json',
+            HTTP_AUTHORIZATION=f'Bearer {access_token}'
         )
         
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         
-        # Verify token was deleted
-        self.assertFalse(Token.objects.filter(user=user).exists())
+        # Try to use the refresh token again (should fail)
+        refresh_response = self.client.post(
+            reverse('users:token-refresh'),
+            data=json.dumps({'refresh': refresh_token}),
+            content_type='application/json'
+        )
+        
+        self.assertEqual(refresh_response.status_code, status.HTTP_401_UNAUTHORIZED)
 
 
 class UserModelTestCase(TestCase):
@@ -367,3 +386,184 @@ class UserModelTestCase(TestCase):
         user.save()
         
         self.assertEqual(user.display_name, 'John Doe')
+
+
+class JWTAuthenticationTestCase(TestCase):
+    """Test cases for JWT authentication"""
+    
+    def setUp(self):
+        self.client = Client()
+        self.line_login_url = reverse('users:line-login')
+        self.current_user_url = reverse('users:current-user')
+        self.logout_url = reverse('users:logout')
+        self.token_refresh_url = reverse('users:token-refresh')
+        self.token_verify_url = reverse('users:token-verify')
+        
+        # Mock LINE profile data
+        self.mock_line_profile = {
+            'userId': 'U1234567890abcdef',
+            'displayName': 'Test User',
+            'pictureUrl': 'https://example.com/picture.jpg',
+            'statusMessage': 'Hello World'
+        }
+    
+    @patch('users.services.LineAuthService.verify_line_token')
+    def test_jwt_line_login_endpoint_success(self, mock_verify):
+        """Test successful JWT LINE login endpoint"""
+        mock_verify.return_value = self.mock_line_profile
+        
+        response = self.client.post(
+            self.line_login_url,
+            data=json.dumps({'access_token': 'mock_access_token'}),
+            content_type='application/json'
+        )
+        
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        
+        response_data = response.json()
+        self.assertIn('access', response_data)
+        self.assertIn('refresh', response_data)
+        self.assertIn('user', response_data)
+        
+        # Verify user was created
+        user = User.objects.get(line_user_id='U1234567890abcdef')
+        self.assertEqual(user.display_name, 'Test User')
+        
+        # Verify JWT tokens are valid
+        access_token = response_data['access']
+        refresh_token = response_data['refresh']
+        
+        # Decode and verify access token
+        decoded_access = jwt.decode(
+            access_token, 
+            settings.SECRET_KEY, 
+            algorithms=['HS256']
+        )
+        self.assertEqual(decoded_access['user_id'], str(user.id))
+        
+        # Verify refresh token
+        refresh_obj = RefreshToken(refresh_token)
+        self.assertEqual(refresh_obj['user_id'], str(user.id))
+    
+    def test_jwt_current_user_endpoint_authenticated(self):
+        """Test current user endpoint with JWT authentication"""
+        # Create user
+        user = User.objects.create(
+            line_user_id='U1234567890abcdef',
+            display_name='Test User',
+            registration_source='line'
+        )
+        
+        # Generate JWT token
+        refresh = RefreshToken.for_user(user)
+        access_token = str(refresh.access_token)
+        
+        response = self.client.get(
+            self.current_user_url,
+            HTTP_AUTHORIZATION=f'Bearer {access_token}'
+        )
+        
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        
+        response_data = response.json()
+        self.assertEqual(response_data['id'], str(user.id))
+        self.assertEqual(response_data['display_name'], 'Test User')
+    
+    def test_jwt_token_refresh_endpoint(self):
+        """Test JWT token refresh endpoint"""
+        # Create user
+        user = User.objects.create(
+            line_user_id='U1234567890abcdef',
+            display_name='Test User',
+            registration_source='line'
+        )
+        
+        # Generate JWT token
+        refresh = RefreshToken.for_user(user)
+        refresh_token = str(refresh)
+        
+        response = self.client.post(
+            self.token_refresh_url,
+            data=json.dumps({'refresh': refresh_token}),
+            content_type='application/json'
+        )
+        
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        
+        response_data = response.json()
+        self.assertIn('access', response_data)
+        self.assertIn('refresh', response_data)
+        
+        # Verify new tokens are valid
+        new_access_token = response_data['access']
+        decoded_access = jwt.decode(
+            new_access_token, 
+            settings.SECRET_KEY, 
+            algorithms=['HS256']
+        )
+        self.assertEqual(decoded_access['user_id'], str(user.id))
+    
+    def test_jwt_token_verify_endpoint(self):
+        """Test JWT token verify endpoint"""
+        # Create user
+        user = User.objects.create(
+            line_user_id='U1234567890abcdef',
+            display_name='Test User',
+            registration_source='line'
+        )
+        
+        # Generate JWT token
+        refresh = RefreshToken.for_user(user)
+        access_token = str(refresh.access_token)
+        
+        response = self.client.post(
+            self.token_verify_url,
+            data=json.dumps({'token': access_token}),
+            content_type='application/json'
+        )
+        
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+    
+    def test_jwt_token_verify_endpoint_invalid_token(self):
+        """Test JWT token verify endpoint with invalid token"""
+        response = self.client.post(
+            self.token_verify_url,
+            data=json.dumps({'token': 'invalid_token'}),
+            content_type='application/json'
+        )
+        
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+    
+    def test_jwt_logout_endpoint(self):
+        """Test JWT logout endpoint"""
+        # Create user
+        user = User.objects.create(
+            line_user_id='U1234567890abcdef',
+            display_name='Test User',
+            registration_source='line'
+        )
+        
+        # Generate JWT token
+        refresh = RefreshToken.for_user(user)
+        refresh_token = str(refresh)
+        access_token = str(refresh.access_token)
+        
+        # Logout
+        response = self.client.post(
+            self.logout_url,
+            data=json.dumps({'refresh': refresh_token}),
+            content_type='application/json',
+            HTTP_AUTHORIZATION=f'Bearer {access_token}'
+        )
+        
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        
+        # Try to use the refresh token again (should fail)
+        refresh_response = self.client.post(
+            self.token_refresh_url,
+            data=json.dumps({'refresh': refresh_token}),
+            content_type='application/json'
+        )
+        
+        self.assertEqual(refresh_response.status_code, status.HTTP_401_UNAUTHORIZED)
+    

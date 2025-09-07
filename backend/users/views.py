@@ -8,7 +8,7 @@ from django.contrib.auth import get_user_model
 
 from .serializers import (
     LineLoginSerializer, 
-    AuthTokenSerializer, 
+    JWTTokenSerializer,
     UserSerializer
 )
 from .services import LineAuthService
@@ -20,20 +20,20 @@ User = get_user_model()
     request=LineLoginSerializer,
     responses={
         200: OpenApiResponse(
-            response=AuthTokenSerializer,
+            response=JWTTokenSerializer,
             description="Authentication successful"
         ),
         400: OpenApiResponse(description="Invalid request data"),
         401: OpenApiResponse(description="Authentication failed"),
     },
     summary="LINE Login Authentication",
-    description="Authenticate user with LINE access token and return auth token"
+    description="Authenticate user with LINE access token and return JWT token pair"
 )
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def line_login(request):
     """
-    Authenticate user with LINE access token
+    Authenticate user with LINE access token and return JWT tokens
     """
     serializer = LineLoginSerializer(data=request.data)
     
@@ -46,10 +46,11 @@ def line_login(request):
     access_token = serializer.validated_data['access_token']
     
     try:
-        user, token = LineAuthService.authenticate_line_user(access_token)
+        user, tokens = LineAuthService.authenticate_line_user(access_token)
         
         response_data = {
-            'token': token.key,
+            'access': tokens['access'],
+            'refresh': tokens['refresh'],
             'user': UserSerializer(user).data
         }
         
@@ -60,6 +61,7 @@ def line_login(request):
             {'error': str(e)}, 
             status=status.HTTP_401_UNAUTHORIZED
         )
+
 
 
 @extend_schema(
@@ -88,16 +90,27 @@ def current_user(request):
         401: OpenApiResponse(description="Authentication required"),
     },
     summary="Logout",
-    description="Logout current user by deleting auth token"
+    description="Logout current user by blacklisting refresh token"
 )
 @api_view(['POST'])
 def logout(request):
     """
-    Logout user by deleting auth token
+    Logout user by blacklisting refresh token
     """
     try:
-        # Delete the user's token
-        Token.objects.filter(user=request.user).delete()
+        from rest_framework_simplejwt.tokens import RefreshToken
+        from rest_framework_simplejwt.exceptions import TokenError
+        
+        # Get refresh token from request body
+        refresh_token = request.data.get('refresh')
+        
+        if refresh_token:
+            try:
+                token = RefreshToken(refresh_token)
+                token.blacklist()
+            except TokenError:
+                pass  # Token already invalid or blacklisted
+        
         return Response(
             {'message': 'Successfully logged out'}, 
             status=status.HTTP_200_OK
@@ -107,3 +120,6 @@ def logout(request):
             {'error': str(e)}, 
             status=status.HTTP_400_BAD_REQUEST
         )
+
+
+
