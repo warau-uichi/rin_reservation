@@ -32,7 +32,7 @@
   - フロントエンド用トークンリフレッシュエンドポイント
   - _要件: 6.1, 6.2_
 
-- [ ] 2.2 基本モデルとMVP用APIの実装
+- [x] 2.2 基本モデルとMVP用APIの実装
   - Service, Staff, Booking の基本モデル作成
   - StaffService モデル（スタッフ-サービス関連）の作成
   - TimeSlotSettings モデル（30分単位時間枠設定）の作成
