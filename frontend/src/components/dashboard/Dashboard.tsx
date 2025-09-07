@@ -1,8 +1,10 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 
 const Dashboard: React.FC = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   return (
     <div className="space-y-6">
@@ -40,7 +42,10 @@ const Dashboard: React.FC = () => {
           </div>
           <div className="bg-gray-50 px-5 py-3">
             <div className="text-sm">
-              <button className="font-medium text-green-700 hover:text-green-900">
+              <button 
+                onClick={() => navigate('/booking')}
+                className="font-medium text-green-700 hover:text-green-900"
+              >
                 予約画面へ →
               </button>
             </div>
@@ -69,7 +74,10 @@ const Dashboard: React.FC = () => {
           </div>
           <div className="bg-gray-50 px-5 py-3">
             <div className="text-sm">
-              <button className="font-medium text-blue-700 hover:text-blue-900">
+              <button 
+                onClick={() => navigate('/bookings')}
+                className="font-medium text-blue-700 hover:text-blue-900"
+              >
                 一覧を見る →
               </button>
             </div>

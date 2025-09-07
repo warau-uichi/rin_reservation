@@ -5,6 +5,8 @@ import { AuthProvider } from './contexts/AuthContext';
 import ProtectedRoute from './components/auth/ProtectedRoute';
 import Layout from './components/layout/Layout';
 import Dashboard from './components/dashboard/Dashboard';
+import BookingFlow from './components/booking/BookingFlow';
+import BookingList from './components/booking/BookingList';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import './App.css';
 
@@ -42,6 +44,26 @@ function App() {
                     <ProtectedRoute>
                       <Layout>
                         <Dashboard />
+                      </Layout>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/booking"
+                  element={
+                    <ProtectedRoute>
+                      <Layout>
+                        <BookingFlow />
+                      </Layout>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/bookings"
+                  element={
+                    <ProtectedRoute>
+                      <Layout>
+                        <BookingList />
                       </Layout>
                     </ProtectedRoute>
                   }
