@@ -80,6 +80,13 @@ def current_user(request):
     """
     Get current authenticated user profile
     """
+    # Check if user is authenticated
+    if not request.user.is_authenticated:
+        return Response(
+            {'error': 'Authentication required'}, 
+            status=status.HTTP_401_UNAUTHORIZED
+        )
+    
     serializer = UserSerializer(request.user)
     return Response(serializer.data)
 
@@ -97,6 +104,13 @@ def logout(request):
     """
     Logout user by blacklisting refresh token
     """
+    # Check if user is authenticated
+    if not request.user.is_authenticated:
+        return Response(
+            {'error': 'Authentication required'}, 
+            status=status.HTTP_401_UNAUTHORIZED
+        )
+    
     try:
         from rest_framework_simplejwt.tokens import RefreshToken
         from rest_framework_simplejwt.exceptions import TokenError

@@ -1,0 +1,142 @@
+version: '3.8'
+
+services:
+  # Test Database (separate from main db)
+  test-db:
+    image: postgres:15-alpine
+    container_name: acupuncture_test_db
+    environment:
+      POSTGRES_DB: test_acupuncture_booking
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - test_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Test Redis
+  test-redis:
+    image: redis:7-alpine
+    container_name: acupuncture_test_redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - test_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Backend Test Runner
+  backend-test:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: acupuncture_backend_test
+    environment:
+      - DEBUG=1
+      - TESTING=1
+      - DJANGO_SETTINGS_MODULE=acupuncture_booking.test_settings
+      - DATABASE_URL=postgresql://postgres:postgres@test-db:5432/test_acupuncture_booking
+      - REDIS_URL=redis://test-redis:6379/0
+      - CELERY_BROKER_URL=redis://test-redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://test-redis:6379/0
+      - ALLOWED_HOSTS=localhost,127.0.0.1,backend-test,testserver
+      - CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+    volumes:
+      - ./backend:/app
+      - /app/venv
+    depends_on:
+      test-db:
+        condition: service_healthy
+      test-redis:
+        condition: service_healthy
+    command: >
+      sh -c "
+        echo '🔧 Setting up test environment...' &&
+        python manage.py migrate --run-syncdb &&
+        echo '🧪 Running Django unit tests...' &&
+        python manage.py test --verbosity=2 --settings=acupuncture_booking.test_settings &&
+        echo '🧪 Running MVP implementation tests...' &&
+        python test_mvp_implementation.py &&
+        echo '🧪 Running integration tests...' &&
+        python test_integration.py &&
+        echo '🧪 Running Phase 1 comprehensive tests...' &&
+        python test_phase1_integration.py &&
+        echo '✅ All backend tests completed!'
+      "
+
+  # Frontend Test Runner
+  frontend-test:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: acupuncture_frontend_test
+    environment:
+      - CI=true
+      - REACT_APP_API_URL=http://backend-test:8000
+      - REACT_APP_LIFF_ID=test-liff-id
+      - REACT_APP_ENV=test
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: >
+      sh -c "
+        echo '🔧 Installing test dependencies...' &&
+        npm install &&
+        echo '🧪 Running frontend tests...' &&
+        npm test -- --watchAll=false --coverage --testTimeout=10000 &&
+        echo '🏗️ Testing build process...' &&
+        npm run build &&
+        echo '✅ All frontend tests completed!'
+      "
+
+  # API Integration Test Runner
+  api-test:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: acupuncture_api_test
+    environment:
+      - DEBUG=1
+      - TESTING=1
+      - DJANGO_SETTINGS_MODULE=acupuncture_booking.test_settings
+      - DATABASE_URL=postgresql://postgres:postgres@test-db:5432/test_acupuncture_booking
+      - REDIS_URL=redis://test-redis:6379/0
+      - ALLOWED_HOSTS=localhost,127.0.0.1,api-test,testserver
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./backend:/app
+      - /app/venv
+    depends_on:
+      test-db:
+        condition: service_healthy
+      test-redis:
+        condition: service_healthy
+      backend-test:
+        condition: service_completed_successfully
+    command: >
+      sh -c "
+        echo '🔧 Setting up API test server...' &&
+        python manage.py migrate &&
+        python manage.py runserver 0.0.0.0:8000 &
+        SERVER_PID=$$! &&
+        sleep 10 &&
+        echo '🧪 Testing API endpoints...' &&
+        curl -f http://localhost:8000/api/v1/services/ || echo 'Services endpoint test failed' &&
+        curl -f http://localhost:8000/api/v1/staff/ || echo 'Staff endpoint test failed' &&
+        curl -f http://localhost:8000/api/schema/ || echo 'Schema endpoint test failed' &&
+        echo '✅ API endpoint tests completed!' &&
+        kill $$SERVER_PID
+      "
+
+volumes:
+  test_postgres_data:
+  test_redis_data:

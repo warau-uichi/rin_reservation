@@ -9,9 +9,9 @@ app_name = 'users'
 
 urlpatterns = [
     # JWT Authentication
-    path('auth/line-login/', views.line_login, name='line-login'),
-    path('auth/me/', views.current_user, name='current-user'),
-    path('auth/logout/', views.logout, name='logout'),
+    path('line-login/', views.line_login, name='line-login'),
+    path('me/', views.current_user, name='current-user'),
+    path('logout/', views.logout, name='logout'),
     
     # JWT Token Management
     path('token/refresh/', TokenRefreshView.as_view(), name='token-refresh'),
