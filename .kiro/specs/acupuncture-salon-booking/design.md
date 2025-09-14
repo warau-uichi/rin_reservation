@@ -100,7 +100,8 @@ graph TB
 #### 認証エンドポイント
 ```
 POST /api/v1/auth/line-login/
-POST /api/v1/auth/refresh/
+POST /api/v1/auth/token/refresh/
+POST /api/v1/auth/token/verify/
 POST /api/v1/auth/logout/
 ```
 
@@ -115,7 +116,7 @@ GET /api/v1/bookings/available-staff/ - 指定サービス・時間で対応可�
 GET /api/v1/bookings/time-slots/ - 指定期間の30分単位時間枠一覧取得
 ```
 
-#### 顧客管理エンドポイント
+#### 顧客管理エンドポイント（将来実装予定）
 ```
 GET /api/v1/customers/ - 顧客一覧
 GET /api/v1/customers/{id}/ - 顧客詳細
