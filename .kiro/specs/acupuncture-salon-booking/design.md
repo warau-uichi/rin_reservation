@@ -2,7 +2,7 @@
 
 ## 概要
 
-LINEミニアプリをフロントエンドとし、Node.js/Express バックエンドAPIを使用した鍼灸院サロン予約管理システム。LINE Messaging APIとLIFF（LINE Front-end Framework）を活用してシームレスな予約体験を提供する。
+LINEミニアプリをフロントエンドとし、Python/Django REST Framework バックエンドAPIを使用した鍼灸院サロン予約管理システム。LINE Messaging APIとLIFF（LINE Front-end Framework）を活用してシームレスな予約体験を提供する。
 
 ## アーキテクチャ
 
@@ -16,16 +16,16 @@ graph TB
     D --> E[Database PostgreSQL]
     D --> F[LINE Messaging API]
     D --> G[Scheduler Service]
-    
+
     subgraph "External Services"
         F
     end
-    
+
     subgraph "Application Layer"
         C
         D
     end
-    
+
     subgraph "Data Layer"
         E
     end
@@ -38,7 +38,7 @@ graph TB
 - LIFF SDK v2
 - Headless UI + Tailwind CSS for UI components
 - React Router for navigation
-- Oval for API client generation
+- Orval for API client generation
 
 **バックエンド:**
 - Django REST Framework
@@ -158,7 +158,7 @@ POST /api/v1/notifications/send-confirmation/
 
 ### OpenAPI スキーマ生成
 - drf-spectacular を使用してOpenAPIスキーマを自動生成
-- フロントエンドでOvalを使用してTypeScript APIクライアントを生成
+- フロントエンドでOrvalを使用してTypeScript APIクライアントを生成
 - スキーマエンドポイント: `/api/schema/`
 - Swagger UI: `/api/docs/`
 
@@ -177,7 +177,7 @@ class TimeSlotSettings(models.Model):
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    
+
     class Meta:
         verbose_name = "時間枠設定"
         verbose_name_plural = "時間枠設定"
@@ -194,7 +194,7 @@ class User(models.Model):
         ('walk_in', '来店'),
         ('staff', 'スタッフ登録'),
     ]
-    
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4)
     line_user_id = models.CharField(max_length=100, unique=True, null=True, blank=True)
     display_name = models.CharField(max_length=100)
@@ -203,7 +203,7 @@ class User(models.Model):
     registration_source = models.CharField(max_length=20, choices=REGISTRATION_SOURCE_CHOICES, default='line')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    
+
     class Meta:
         constraints = [
             models.CheckConstraint(
@@ -221,14 +221,14 @@ class Booking(models.Model):
         ('cancelled', 'Cancelled'),
         ('completed', 'Completed'),
     ]
-    
+
     BOOKING_SOURCE_CHOICES = [
         ('line', 'LINEミニアプリ'),
         ('phone', '電話予約'),
         ('walk_in', '来店予約'),
         ('staff', 'スタッフ代理予約'),
     ]
-    
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4)
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='bookings')
     service = models.ForeignKey('Service', on_delete=models.CASCADE, related_name='bookings')
@@ -237,29 +237,29 @@ class Booking(models.Model):
     end_time = models.DateTimeField()
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='confirmed')
     booking_source = models.CharField(max_length=20, choices=BOOKING_SOURCE_CHOICES, default='line')
-    
+
     # 予約時の価格・サービス情報を保存（価格変更の影響を受けないように）
     service_name_at_booking = models.CharField(max_length=100)  # 予約時のサービス名
     service_price_at_booking = models.DecimalField(max_digits=10, decimal_places=2)  # 予約時の価格
     service_duration_at_booking = models.IntegerField()  # 予約時の施術時間（分）
-    
+
     notes = models.TextField(blank=True)
     created_by = models.ForeignKey('Staff', on_delete=models.SET_NULL, null=True, blank=True, related_name='created_bookings')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    
+
     def save(self, *args, **kwargs):
         # 新規作成時に予約時の価格・サービス情報を保存
         if not self.pk and self.service:
             self.service_name_at_booking = self.service.name
             self.service_price_at_booking = self.service.price
             self.service_duration_at_booking = self.service.duration
-            
+
         # 終了時間の自動計算
         if self.start_time and not self.end_time:
             duration = self.service_duration_at_booking if self.service_duration_at_booking else self.service.duration
             self.end_time = self.start_time + timedelta(minutes=duration)
-            
+
         super().save(*args, **kwargs)
 ```
 
@@ -283,7 +283,7 @@ class Staff(models.Model):
         ('admin', 'Admin'),
         ('staff', 'Staff'),
     ]
-    
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4)
     name = models.CharField(max_length=100)
     email = models.EmailField()
@@ -302,7 +302,7 @@ class StaffService(models.Model):
     is_active = models.BooleanField(default=True)
     skill_level = models.IntegerField(default=1, choices=[(i, i) for i in range(1, 6)])  # 1-5のスキルレベル
     created_at = models.DateTimeField(auto_now_add=True)
-    
+
     class Meta:
         unique_together = ['staff', 'service']
 ```
@@ -315,7 +315,7 @@ class WorkingHours(models.Model):
         ('break', '休憩時間'),
         ('unavailable', '不在時間'),
     ]
-    
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4)
     staff = models.ForeignKey(Staff, on_delete=models.CASCADE, related_name='working_hours', null=True, blank=True)
     day_of_week = models.IntegerField(choices=[(i, i) for i in range(7)])  # 0-6 (Sunday-Saturday)
@@ -323,7 +323,7 @@ class WorkingHours(models.Model):
     end_time = models.TimeField()
     schedule_type = models.CharField(max_length=20, choices=SCHEDULE_TYPE_CHOICES, default='work')
     is_active = models.BooleanField(default=True)
-    
+
     class Meta:
         ordering = ['day_of_week', 'start_time']
 ```
@@ -338,7 +338,7 @@ class StaffScheduleException(models.Model):
         ('unavailable', '不在'),
         ('extended_hours', '延長勤務'),
     ]
-    
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4)
     staff = models.ForeignKey(Staff, on_delete=models.CASCADE, related_name='schedule_exceptions')
     date = models.DateField()
@@ -347,7 +347,7 @@ class StaffScheduleException(models.Model):
     exception_type = models.CharField(max_length=20, choices=EXCEPTION_TYPE_CHOICES)
     notes = models.TextField(blank=True)
     is_active = models.BooleanField(default=True)
-    
+
     class Meta:
         unique_together = ['staff', 'date', 'start_time', 'end_time']
 ```
@@ -442,7 +442,7 @@ for service in [service_a, service_b, service_c, service_d, service_e]:
 
 # マッサージ予約時に対応可能スタッフを検索
 available_staff = get_available_staff_for_service(
-    service_c, 
+    service_c,
     datetime(2025, 8, 25, 15, 0, 0),
     datetime(2025, 8, 25, 15, 30, 0)
 )
@@ -513,11 +513,11 @@ def generate_time_slots(date, slot_duration_minutes=30):
     settings = TimeSlotSettings.objects.filter(is_active=True).first()
     if not settings:
         settings = TimeSlotSettings()  # デフォルト値使用
-    
+
     slots = []
     current_time = datetime.combine(date, settings.business_start_time)
     end_time = datetime.combine(date, settings.business_end_time)
-    
+
     while current_time < end_time:
         slots.append({
             'start_time': current_time.time(),
@@ -526,17 +526,17 @@ def generate_time_slots(date, slot_duration_minutes=30):
             'datetime_end': current_time + timedelta(minutes=settings.slot_duration_minutes)
         })
         current_time += timedelta(minutes=settings.slot_duration_minutes)
-    
+
     return slots
 
 def get_required_time_slots(start_datetime, service_duration_minutes, slot_duration_minutes=30):
     """サービス所要時間に必要な時間枠数を計算"""
     import math
     required_slots = math.ceil(service_duration_minutes / slot_duration_minutes)
-    
+
     slots = []
     current_time = start_datetime
-    
+
     for i in range(required_slots):
         slot_end = current_time + timedelta(minutes=slot_duration_minutes)
         slots.append({
@@ -544,7 +544,7 @@ def get_required_time_slots(start_datetime, service_duration_minutes, slot_durat
             'end_time': slot_end
         })
         current_time = slot_end
-    
+
     return slots
 
 # 使用例：45分サービスを9:30に予約する場合
@@ -564,7 +564,7 @@ required_slots = get_required_time_slots(start_time, service_duration, 30)
 def get_availability_matrix(service_id, start_date, end_date, staff_id=None):
     """日付×時間のマトリックス形式で空き状況を取得"""
     service = Service.objects.get(id=service_id)
-    
+
     # 対応可能スタッフを取得
     if staff_id:
         staff_list = [Staff.objects.get(id=staff_id)]
@@ -574,22 +574,22 @@ def get_availability_matrix(service_id, start_date, end_date, staff_id=None):
             staffservice__is_active=True,
             is_active=True
         ).distinct()
-    
+
     matrix = {}
     current_date = start_date
-    
+
     while current_date <= end_date:
         # その日の時間枠を生成
         time_slots = generate_time_slots(current_date)
         matrix[current_date.isoformat()] = {}
-        
+
         for slot in time_slots:
             slot_datetime = datetime.combine(current_date, slot['start_time'])
-            
+
             # このスロットから始まるサービス予約が可能かチェック
             is_available = False
             available_staff = []
-            
+
             for staff in staff_list:
                 if can_book_service_at_time(staff, service, slot_datetime):
                     is_available = True
@@ -597,31 +597,31 @@ def get_availability_matrix(service_id, start_date, end_date, staff_id=None):
                         'id': str(staff.id),
                         'name': staff.name
                     })
-            
+
             matrix[current_date.isoformat()][slot['start_time'].strftime('%H:%M')] = {
                 'available': is_available,
                 'staff': available_staff,
                 'slot_start': slot['start_time'].strftime('%H:%M'),
                 'slot_end': slot['end_time'].strftime('%H:%M')
             }
-        
+
         current_date += timedelta(days=1)
-    
+
     return matrix
 
 def can_book_service_at_time(staff, service, start_datetime):
     """指定時間からサービス予約が可能かチェック（複数時間枠考慮）"""
     required_slots = get_required_time_slots(
-        start_datetime, 
-        service.duration, 
+        start_datetime,
+        service.duration,
         30  # 30分単位
     )
-    
+
     # 必要な全ての時間枠が空いているかチェック
     for slot in required_slots:
         if not is_staff_available(staff, service, slot['start_time'], slot['end_time']):
             return False
-    
+
     return True
 ```
 
@@ -633,17 +633,17 @@ def is_staff_available(staff, service, start_datetime, end_datetime):
     start_time = start_datetime.time()
     end_time = end_datetime.time()
     day_of_week = start_datetime.weekday()
-    
+
     # 1. スタッフがそのサービスを提供可能かチェック
     can_provide_service = StaffService.objects.filter(
         staff=staff,
         service=service,
         is_active=True
     ).exists()
-    
+
     if not can_provide_service:
         return False
-    
+
     # 2. 既存予約との重複チェック
     conflicting_bookings = Booking.objects.filter(
         staff=staff,
@@ -651,7 +651,7 @@ def is_staff_available(staff, service, start_datetime, end_datetime):
         end_time__gt=start_datetime,
         status='confirmed'
     ).exists()
-    
+
     # 3. 勤務時間内かチェック
     work_hours = WorkingHours.objects.filter(
         staff=staff,
@@ -659,12 +659,12 @@ def is_staff_available(staff, service, start_datetime, end_datetime):
         schedule_type='work',
         is_active=True
     )
-    
+
     is_within_work_hours = any(
         wh.start_time <= start_time and end_time <= wh.end_time
         for wh in work_hours
     )
-    
+
     # 4. 休憩時間と重複していないかチェック
     break_times = WorkingHours.objects.filter(
         staff=staff,
@@ -672,50 +672,50 @@ def is_staff_available(staff, service, start_datetime, end_datetime):
         schedule_type='break',
         is_active=True
     )
-    
+
     conflicts_with_break = any(
         not (end_time <= bt.start_time or start_time >= bt.end_time)
         for bt in break_times
     )
-    
+
     # 5. 特定日の例外スケジュールチェック
     exceptions = StaffScheduleException.objects.filter(
         staff=staff,
         date=date,
         is_active=True
     )
-    
+
     has_exception_conflict = any(
         exc.exception_type in ['holiday', 'break', 'unavailable'] and
         not (end_time <= exc.start_time or start_time >= exc.end_time)
         for exc in exceptions if exc.start_time and exc.end_time
     )
-    
+
     return (can_provide_service and
-            not conflicting_bookings and 
-            is_within_work_hours and 
-            not conflicts_with_break and 
+            not conflicting_bookings and
+            is_within_work_hours and
+            not conflicts_with_break and
             not has_exception_conflict)
 
 def get_available_staff_for_service(service, start_datetime, end_datetime):
     """指定サービス・時間で対応可能なスタッフ一覧を取得"""
     available_staff = []
-    
+
     # そのサービスを提供可能なスタッフを取得
     capable_staff = Staff.objects.filter(
         staffservice__service=service,
         staffservice__is_active=True,
         is_active=True
     ).distinct()
-    
+
     for staff in capable_staff:
         if is_staff_available(staff, service, start_datetime, end_datetime):
             available_staff.append(staff)
-    
+
     return available_staff
 ```
 
-### TypeScript Interfaces (Oval生成)
+### TypeScript Interfaces (Orval生成)
 
 #### 予約カレンダー関連の型定義
 ```typescript
@@ -792,7 +792,7 @@ const AvailabilityMatrix: React.FC<AvailabilityMatrixProps> = ({
 }) => {
   const [matrix, setMatrix] = useState<AvailabilityMatrix>({});
   const [service, setService] = useState<Service | null>(null);
-  
+
   // マトリックスデータを取得
   useEffect(() => {
     fetchAvailabilityMatrix(serviceId, startDate, endDate, selectedStaffId)
@@ -801,23 +801,23 @@ const AvailabilityMatrix: React.FC<AvailabilityMatrixProps> = ({
         setService(response.service);
       });
   }, [serviceId, startDate, endDate, selectedStaffId]);
-  
+
   const handleSlotClick = (date: string, time: string, slot: TimeSlot) => {
     if (!slot.available) return;
-    
+
     // 45分サービスの場合、9:30クリック時に9:30-10:00, 10:00-10:30の両方をハイライト
     const requiredSlots = calculateRequiredSlots(time, service?.duration || 0);
-    
+
     // 必要な全ての時間枠が空いているかチェック
-    const allSlotsAvailable = requiredSlots.every(slotTime => 
+    const allSlotsAvailable = requiredSlots.every(slotTime =>
       matrix[date]?.[slotTime]?.available
     );
-    
+
     if (allSlotsAvailable) {
       onTimeSlotSelect(date, time, slot.staff[0]);
     }
   };
-  
+
   return (
     <div className="availability-matrix">
       <table>
@@ -856,7 +856,7 @@ const AvailabilityMatrix: React.FC<AvailabilityMatrixProps> = ({
 };
 ```
 
-Ovalが自動生成するその他のTypeScriptインターフェースは、DjangoのシリアライザーとOpenAPIスキーマから生成されます。
+Orvalが自動生成するその他のTypeScriptインターフェースは、DjangoのシリアライザーとOpenAPIスキーマから生成されます。
 
 ## エラーハンドリング
 
@@ -961,7 +961,7 @@ def send_booking_reminder():
         status='confirmed',
         user__line_user_id__isnull=False
     )
-    
+
     for booking in bookings:
         send_line_message(
             booking.user.line_user_id,
@@ -978,7 +978,7 @@ def send_booking_final_reminder():
         status='confirmed',
         user__line_user_id__isnull=False
     )
-    
+
     for booking in bookings:
         send_line_message(
             booking.user.line_user_id,
@@ -1015,7 +1015,7 @@ def cleanup_old_bookings():
         status='completed',
         updated_at__lt=cutoff_date
     )
-    
+
     # アーカイブテーブルに移動またはステータス更新
     old_bookings.update(status='archived')
 ```
