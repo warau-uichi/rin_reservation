@@ -102,6 +102,34 @@ class BookingCreateSerializer(serializers.ModelSerializer):
         
         return data
 
+    def create(self, validated_data):
+        """
+        Map incoming IDs to model relations and create Booking.
+        Also relies on Booking.save() to snapshot service name/price/duration
+        and auto-calculate end_time.
+        """
+        from services.models import Service
+        from staff.models import Staff
+
+        service_id = validated_data.pop('service_id')
+        staff_id = validated_data.pop('staff_id', None)
+
+        service = Service.objects.get(id=service_id, is_active=True)
+        staff = None
+        if staff_id:
+            staff = Staff.objects.get(id=staff_id, is_active=True)
+
+        # Attach relations
+        validated_data['service'] = service
+        validated_data['staff'] = staff
+
+        # Ensure user is set from context if not supplied via save(user=...)
+        if 'user' not in validated_data and 'request' in self.context:
+            validated_data['user'] = getattr(self.context['request'], 'user', None)
+
+        booking = Booking.objects.create(**validated_data)
+        return booking
+
 
 class BookingListSerializer(serializers.ModelSerializer):
     """

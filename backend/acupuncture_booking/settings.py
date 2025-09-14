@@ -161,9 +161,7 @@ CELERY_TIMEZONE = TIME_ZONE
 # Custom User Model
 AUTH_USER_MODEL = 'users.User'
 
-# LINE API Configuration
-LINE_CHANNEL_ACCESS_TOKEN = os.environ.get('LINE_CHANNEL_ACCESS_TOKEN')
-LINE_CHANNEL_SECRET = os.environ.get('LINE_CHANNEL_SECRET')
+# LINE API Configuration (Messaging API tokens not used in current auth flow)
 
 # LINE Login Configuration
 # IMPORTANT: LINE_LOGIN_CHANNEL_ID is used to verify access tokens
@@ -205,3 +203,25 @@ SIMPLE_JWT = {
     'SLIDING_TOKEN_LIFETIME': timedelta(minutes=5),
     'SLIDING_TOKEN_REFRESH_LIFETIME': timedelta(days=1),
 }
+
+# Development logging to aid debugging in local env
+if DEBUG:
+    LOGGING = {
+        'version': 1,
+        'disable_existing_loggers': False,
+        'handlers': {
+            'console': {
+                'class': 'logging.StreamHandler',
+            },
+        },
+        'loggers': {
+            'bookings': {
+                'handlers': ['console'],
+                'level': 'INFO',
+            },
+            'users': {
+                'handlers': ['console'],
+                'level': 'INFO',
+            },
+        },
+    }

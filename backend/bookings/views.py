@@ -1,4 +1,5 @@
 from datetime import datetime, date, timedelta
+import logging
 from rest_framework import generics, status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
@@ -11,10 +12,11 @@ from .serializers import (
     BookingSerializer, BookingCreateSerializer, BookingListSerializer,
     AvailabilityMatrixSerializer, AvailableStaffSerializer
 )
-from .utils import get_availability_matrix, get_available_staff_for_service, generate_time_slots
+from .utils import get_availability_matrix as get_availability_matrix_util, get_available_staff_for_service, generate_time_slots
 from services.models import Service
 from staff.models import Staff
 
+logger = logging.getLogger(__name__)
 
 class BookingListCreateView(generics.ListCreateAPIView):
     """
@@ -33,6 +35,16 @@ class BookingListCreateView(generics.ListCreateAPIView):
     def perform_create(self, serializer):
         # Set the user to the current authenticated user
         serializer.save(user=self.request.user)
+
+    def create(self, request, *args, **kwargs):
+        """Use BookingCreateSerializer for validation but return BookingSerializer in response."""
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        booking: Booking = serializer.instance  # type: ignore
+        output = BookingSerializer(booking)
+        headers = self.get_success_headers(output.data)
+        return Response(output.data, status=status.HTTP_201_CREATED, headers=headers)
 
 
 class BookingDetailView(generics.RetrieveUpdateDestroyAPIView):
@@ -95,6 +107,11 @@ def get_availability_matrix(request):
     start_date_str = request.query_params.get('start_date')
     end_date_str = request.query_params.get('end_date')
     staff_id = request.query_params.get('staff_id')
+
+    logger.info(
+        "availability-matrix request params: service_id=%s start_date=%s end_date=%s staff_id=%s user=%s",
+        service_id, start_date_str, end_date_str, staff_id, getattr(request.user, 'id', None)
+    )
     
     # Validate required parameters
     if not all([service_id, start_date_str, end_date_str]):
@@ -106,6 +123,7 @@ def get_availability_matrix(request):
     try:
         start_date = datetime.strptime(start_date_str, '%Y-%m-%d').date()
         end_date = datetime.strptime(end_date_str, '%Y-%m-%d').date()
+        logger.debug("parsed dates: start=%s end=%s", start_date, end_date)
     except ValueError:
         return Response(
             {'error': 'Invalid date format. Use YYYY-MM-DD'}, 
@@ -127,7 +145,13 @@ def get_availability_matrix(request):
         )
     
     try:
-        matrix_data = get_availability_matrix(service_id, start_date, end_date, staff_id)
+        matrix_data = get_availability_matrix_util(service_id, start_date, end_date, staff_id)
+        logger.info(
+            "availability-matrix response summary: slot_duration=%s dates=%s entries=%s",
+            matrix_data.get('slot_duration'),
+            list(matrix_data.get('matrix', {}).keys()),
+            sum(len(v) for v in matrix_data.get('matrix', {}).values()) if matrix_data.get('matrix') else 0,
+        )
         return Response(matrix_data)
     except ValueError as e:
         return Response(
@@ -135,6 +159,10 @@ def get_availability_matrix(request):
             status=status.HTTP_400_BAD_REQUEST
         )
     except Exception as e:
+        logger.exception(
+            "availability-matrix internal error: service_id=%s start=%s end=%s staff_id=%s user=%s",
+            service_id, start_date_str, end_date_str, staff_id, getattr(request.user, 'id', None)
+        )
         return Response(
             {'error': 'Internal server error'}, 
             status=status.HTTP_500_INTERNAL_SERVER_ERROR

@@ -96,8 +96,14 @@ class Booking(models.Model):
         ]
     
     def save(self, *args, **kwargs):
-        # Store service information at booking time for new bookings
-        if not self.pk and self.service:
+        # Store service information at booking time
+        # Note: UUID primary keys are assigned before save, so use _state.adding
+        if self.service and (
+            self._state.adding
+            or not self.service_name_at_booking
+            or self.service_price_at_booking is None
+            or self.service_duration_at_booking is None
+        ):
             self.service_name_at_booking = self.service.name
             self.service_price_at_booking = self.service.price
             self.service_duration_at_booking = self.service.duration

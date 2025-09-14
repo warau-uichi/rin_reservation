@@ -174,7 +174,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/BookingCreate'
+                $ref: '#/components/schemas/Booking'
           description: ''
   /api/v1/bookings/{id}/:
     get:

@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { 
   useV1ServicesList,
   useV1ServicesAvailableStaffList,
   useV1BookingsAvailabilityMatrixRetrieve,
-  useV1BookingsCreate
+  useV1BookingsCreate,
+  useV1BookingsRetrieve
 } from '../../api/generated';
 import { ServiceList, StaffList, Booking, BookingCreate } from '../../api/model';
 import ServiceSelection from './ServiceSelection';
@@ -26,6 +27,7 @@ interface TimeSlot {
 
 const BookingFlow: React.FC = () => {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   
   // State management
   const [currentStep, setCurrentStep] = useState<BookingStep>('service');
@@ -87,6 +89,21 @@ const BookingFlow: React.FC = () => {
 
   const createBookingMutation = useV1BookingsCreate();
 
+  // If a completed booking id is provided via query param, fetch and show completion
+  const completedId = searchParams.get('completed') || '';
+  const { data: completedFromFetch } = useV1BookingsRetrieve(
+    completedId,
+    { query: { enabled: !!completedId } }
+  );
+
+  useEffect(() => {
+    if (completedFromFetch) {
+      setCompletedBooking(completedFromFetch as unknown as Booking);
+      setCurrentStep('completion');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [completedFromFetch]);
+
   // Reset dependent selections when service changes
   useEffect(() => {
     if (selectedService) {
@@ -126,8 +143,12 @@ const BookingFlow: React.FC = () => {
 
     try {
       const result = await createBookingMutation.mutateAsync({ data: bookingData });
-      setCompletedBooking(result as Booking);
+      const created: any = result as any;
+      setCompletedBooking(created as Booking);
       setCurrentStep('completion');
+      if (created && created.id) {
+        setSearchParams({ completed: created.id });
+      }
     } catch (error) {
       console.error('Booking creation failed:', error);
       // Handle error (show toast, etc.)

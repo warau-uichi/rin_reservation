@@ -1,5 +1,6 @@
 import math
 from datetime import datetime, timedelta, time, date
+import logging
 from django.utils import timezone
 from django.conf import settings
 import pytz
@@ -9,6 +10,8 @@ from typing import List, Dict, Any
 from .models import Booking
 from staff.models import Staff, StaffService, TimeSlotSettings, WorkingHours, StaffScheduleException
 from services.models import Service
+
+logger = logging.getLogger(__name__)
 
 
 def generate_time_slots(target_date: date, slot_duration_minutes: int = 30) -> List[Dict[str, Any]]:
@@ -193,10 +196,15 @@ def get_availability_matrix(service_id: str, start_date: date, end_date: date, s
     """
     Generate availability matrix for date x time grid
     """
+    logger.info(
+        "get_availability_matrix: service_id=%s start=%s end=%s staff_id=%s",
+        service_id, start_date, end_date, staff_id
+    )
     try:
         service = Service.objects.get(id=service_id, is_active=True)
     except Service.DoesNotExist:
         raise ValueError("Service not found")
+    logger.debug("service: id=%s name=%s duration=%s", service.id, service.name, service.duration)
     
     # Get staff list
     if staff_id:
@@ -210,10 +218,16 @@ def get_availability_matrix(service_id: str, start_date: date, end_date: date, s
             staffservice__is_active=True,
             is_active=True
         ).distinct()
+    try:
+        staff_count = len(staff_list)
+    except TypeError:
+        staff_count = staff_list.count()
+    logger.debug("staff_count=%s filtered=%s", staff_count, bool(staff_id))
     
     # Get time slot settings
     settings = TimeSlotSettings.objects.filter(is_active=True).first()
     slot_duration = settings.slot_duration_minutes if settings else 30
+    logger.debug("slot_settings_exists=%s slot_duration=%s", bool(settings), slot_duration)
     
     matrix = {}
     current_date = start_date

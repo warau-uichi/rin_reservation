@@ -541,7 +541,7 @@ export const v1BookingsCreate = (
 ) => {
       
       
-      return customInstance<BookingCreate>(
+      return customInstance<Booking>(
       {url: `/api/v1/bookings/`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: bookingCreate, signal
