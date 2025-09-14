@@ -3,7 +3,7 @@
 ## フェーズ1: 基本予約機能（MVP）
 **目標: 顧客がLINEアカウントでLINEミニアプリにログインし、サービス選択・時間指定・予約完了まで**
 
-- [ ] 1. 開発環境とプロジェクト基盤の構築
+- [x] 1. 開発環境とプロジェクト基盤の構築
 - [x] 1.1 Docker Compose開発環境の構築
   - Docker Compose設定ファイル（PostgreSQL、Redis、Django、React）の作成
   - 開発用Dockerfileの作成（バックエンド・フロントエンド）
@@ -16,11 +16,10 @@
   - 基本設定（データベース、CORS、環境変数）の構成
   - _要件: 6.1, 6.2_
 
-- [ ] 2. 認証システムとデータモデル（バックエンド）
+- [x] 2. 認証システムとデータモデル（バックエンド）
 - [x] 2.1 LINE認証とユーザーモデルの実装
   - LINE Login API 連携の実装
   - User モデルの作成（LINE認証対応）
-  - Django REST Framework Token Authentication の設定
   - _要件: 6.1, 6.2_
 
 - [x] 2.1.1 JWT認証への移行
@@ -45,7 +44,7 @@
   - OpenAPI スキーマ生成設定
   - _要件: 1.1, 1.2, 1.3_
 
-- [ ] 3. LINE認証と基本予約フロー（フロントエンド）
+- [x] 3. LINE認証と基本予約フロー（フロントエンド）
 - [x] 3.1 LIFF + React基盤と認証の構築
   - LIFF SDK v2 の設定
   - Tailwind CSS + Headless UI の設定
