@@ -6,13 +6,9 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type V1V1BookingsAvailableStaffRetrieveParams = {
+export type V1BookingsTimeSlotsRetrieveParams = {
 /**
- * Service ID
+ * Date to get time slots for (YYYY-MM-DD)
  */
-service_id: string;
-/**
- * Start time for booking (ISO format)
- */
-start_time: string;
+date: string;
 };

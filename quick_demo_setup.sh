@@ -49,9 +49,9 @@ print_success "Docker daemon is running"
 if [ ! -f ".env" ]; then
     print_warning ".env file not found. Creating template..."
     cat > .env << EOF
-# LINE MINI App API 設定 (LINE Developers Console で取得)
-LINE_CHANNEL_ACCESS_TOKEN=your_channel_access_token_here
-LINE_CHANNEL_SECRET=your_channel_secret_here
+# バックエンド設定
+# LINE Login 用の Channel ID（LINE Developers Console で取得）
+LINE_LOGIN_CHANNEL_ID=your-line-login-channel-id
 
 # データベース設定
 DATABASE_URL=postgresql://postgres:postgres@db:5432/acupuncture_booking
@@ -69,7 +69,7 @@ ALLOWED_HOSTS=localhost,127.0.0.1
 # CORS設定（ngrok使用時は追加で設定が必要）
 CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
 EOF
-    print_warning "Please update .env file with your LINE MINI App credentials"
+    print_warning "Please update .env file with your LINE Login Channel ID"
     print_warning "For HTTPS demo, add your ngrok URL to ALLOWED_HOSTS and CORS_ALLOWED_ORIGINS"
 fi
 
@@ -221,7 +221,7 @@ echo "   - 環境変数にngrok URLを追加"
 echo ""
 
 # Check if LINE credentials are set
-if grep -q "your_channel_access_token_here" .env; then
+if grep -q "your-line-login-channel-id" .env; then
     print_warning "⚠️  LINE MINI App として動作確認するには .env ファイルの設定が必要です"
     echo "   LINE_SETUP_GUIDE.md を参照してLINE MINI App チャンネルを作成してください"
 fi

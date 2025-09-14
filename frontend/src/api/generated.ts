@@ -54,18 +54,18 @@ import type {
   TokenRefresh,
   TokenVerify,
   User,
-  V1V1BookingsAvailabilityMatrixRetrieveParams,
-  V1V1BookingsAvailableStaffRetrieveParams,
-  V1V1BookingsListParams,
-  V1V1BookingsTimeSlotsRetrieve200,
-  V1V1BookingsTimeSlotsRetrieveParams,
-  V1V1ServicesAvailableStaffListParams,
-  V1V1ServicesListParams,
-  V1V1StaffListParams,
-  V1V1StaffScheduleExceptionsListParams,
-  V1V1StaffServicesListParams,
-  V1V1StaffTimeSlotSettingsListParams,
-  V1V1StaffWorkingHoursListParams,
+  V1BookingsAvailabilityMatrixRetrieveParams,
+  V1BookingsAvailableStaffRetrieveParams,
+  V1BookingsListParams,
+  V1BookingsTimeSlotsRetrieve200,
+  V1BookingsTimeSlotsRetrieveParams,
+  V1ServicesAvailableStaffListParams,
+  V1ServicesListParams,
+  V1StaffListParams,
+  V1StaffScheduleExceptionsListParams,
+  V1StaffServicesListParams,
+  V1StaffTimeSlotSettingsListParams,
+  V1StaffWorkingHoursListParams,
   WorkingHours
 } from './model';
 
@@ -97,6 +97,1025 @@ type NonReadonly<T> = [T] extends [UnionToIntersection<T>] ? {
     : T[P];
 } : DistributeReadOnlyOverUnions<T>;
 
+
+
+
+
+/**
+ * Authenticate user with LINE access token and return JWT token pair
+ * @summary LINE Login Authentication
+ */
+export const v1AuthLineLoginCreate = (
+    lineLogin: LineLogin,
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<JWTToken>(
+      {url: `/api/v1/auth/line-login/`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: lineLogin, signal
+    },
+      );
+    }
+  
+
+
+export const getV1AuthLineLoginCreateMutationOptions = <TError = null | null,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1AuthLineLoginCreate>>, TError,{data: LineLogin}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1AuthLineLoginCreate>>, TError,{data: LineLogin}, TContext> => {
+
+const mutationKey = ['v1AuthLineLoginCreate'];
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1AuthLineLoginCreate>>, {data: LineLogin}> = (props) => {
+          const {data} = props ?? {};
+
+          return  v1AuthLineLoginCreate(data,)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type V1AuthLineLoginCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1AuthLineLoginCreate>>>
+    export type V1AuthLineLoginCreateMutationBody = LineLogin
+    export type V1AuthLineLoginCreateMutationError = null | null
+
+    /**
+ * @summary LINE Login Authentication
+ */
+export const useV1AuthLineLoginCreate = <TError = null | null,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1AuthLineLoginCreate>>, TError,{data: LineLogin}, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof v1AuthLineLoginCreate>>,
+        TError,
+        {data: LineLogin},
+        TContext
+      > => {
+
+      const mutationOptions = getV1AuthLineLoginCreateMutationOptions(options);
+
+      return useMutation(mutationOptions , queryClient);
+    }
+    
+/**
+ * Logout current user by blacklisting refresh token
+ * @summary Logout
+ */
+export const v1AuthLogoutCreate = (
+    
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<null>(
+      {url: `/api/v1/auth/logout/`, method: 'POST', signal
+    },
+      );
+    }
+  
+
+
+export const getV1AuthLogoutCreateMutationOptions = <TError = null,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1AuthLogoutCreate>>, TError,void, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1AuthLogoutCreate>>, TError,void, TContext> => {
+
+const mutationKey = ['v1AuthLogoutCreate'];
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1AuthLogoutCreate>>, void> = () => {
+          
+
+          return  v1AuthLogoutCreate()
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type V1AuthLogoutCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1AuthLogoutCreate>>>
+    
+    export type V1AuthLogoutCreateMutationError = null
+
+    /**
+ * @summary Logout
+ */
+export const useV1AuthLogoutCreate = <TError = null,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1AuthLogoutCreate>>, TError,void, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof v1AuthLogoutCreate>>,
+        TError,
+        void,
+        TContext
+      > => {
+
+      const mutationOptions = getV1AuthLogoutCreateMutationOptions(options);
+
+      return useMutation(mutationOptions , queryClient);
+    }
+    
+/**
+ * Get the current authenticated user's profile
+ * @summary Get Current User Profile
+ */
+export const v1AuthMeRetrieve = (
+    
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<User>(
+      {url: `/api/v1/auth/me/`, method: 'GET', signal
+    },
+      );
+    }
+  
+
+export const getV1AuthMeRetrieveQueryKey = () => {
+    return [`/api/v1/auth/me/`] as const;
+    }
+
+    
+export const getV1AuthMeRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1AuthMeRetrieve>>, TError = null>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1AuthMeRetrieve>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getV1AuthMeRetrieveQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1AuthMeRetrieve>>> = ({ signal }) => v1AuthMeRetrieve(signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1AuthMeRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type V1AuthMeRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1AuthMeRetrieve>>>
+export type V1AuthMeRetrieveQueryError = null
+
+
+export function useV1AuthMeRetrieve<TData = Awaited<ReturnType<typeof v1AuthMeRetrieve>>, TError = null>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1AuthMeRetrieve>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof v1AuthMeRetrieve>>,
+          TError,
+          Awaited<ReturnType<typeof v1AuthMeRetrieve>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useV1AuthMeRetrieve<TData = Awaited<ReturnType<typeof v1AuthMeRetrieve>>, TError = null>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1AuthMeRetrieve>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof v1AuthMeRetrieve>>,
+          TError,
+          Awaited<ReturnType<typeof v1AuthMeRetrieve>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useV1AuthMeRetrieve<TData = Awaited<ReturnType<typeof v1AuthMeRetrieve>>, TError = null>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1AuthMeRetrieve>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Get Current User Profile
+ */
+
+export function useV1AuthMeRetrieve<TData = Awaited<ReturnType<typeof v1AuthMeRetrieve>>, TError = null>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1AuthMeRetrieve>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getV1AuthMeRetrieveQueryOptions(options)
+
+  const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+/**
+ * Takes a refresh type JSON web token and returns an access type JSON web
+token if the refresh token is valid.
+ */
+export const v1AuthTokenRefreshCreate = (
+    tokenRefresh: NonReadonly<TokenRefresh>,
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<TokenRefresh>(
+      {url: `/api/v1/auth/token/refresh/`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: tokenRefresh, signal
+    },
+      );
+    }
+  
+
+
+export const getV1AuthTokenRefreshCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1AuthTokenRefreshCreate>>, TError,{data: NonReadonly<TokenRefresh>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1AuthTokenRefreshCreate>>, TError,{data: NonReadonly<TokenRefresh>}, TContext> => {
+
+const mutationKey = ['v1AuthTokenRefreshCreate'];
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1AuthTokenRefreshCreate>>, {data: NonReadonly<TokenRefresh>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  v1AuthTokenRefreshCreate(data,)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type V1AuthTokenRefreshCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1AuthTokenRefreshCreate>>>
+    export type V1AuthTokenRefreshCreateMutationBody = NonReadonly<TokenRefresh>
+    export type V1AuthTokenRefreshCreateMutationError = unknown
+
+    export const useV1AuthTokenRefreshCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1AuthTokenRefreshCreate>>, TError,{data: NonReadonly<TokenRefresh>}, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof v1AuthTokenRefreshCreate>>,
+        TError,
+        {data: NonReadonly<TokenRefresh>},
+        TContext
+      > => {
+
+      const mutationOptions = getV1AuthTokenRefreshCreateMutationOptions(options);
+
+      return useMutation(mutationOptions , queryClient);
+    }
+    
+/**
+ * Takes a token and indicates if it is valid.  This view provides no
+information about a token's fitness for a particular use.
+ */
+export const v1AuthTokenVerifyCreate = (
+    tokenVerify: TokenVerify,
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<TokenVerify>(
+      {url: `/api/v1/auth/token/verify/`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: tokenVerify, signal
+    },
+      );
+    }
+  
+
+
+export const getV1AuthTokenVerifyCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1AuthTokenVerifyCreate>>, TError,{data: TokenVerify}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1AuthTokenVerifyCreate>>, TError,{data: TokenVerify}, TContext> => {
+
+const mutationKey = ['v1AuthTokenVerifyCreate'];
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1AuthTokenVerifyCreate>>, {data: TokenVerify}> = (props) => {
+          const {data} = props ?? {};
+
+          return  v1AuthTokenVerifyCreate(data,)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type V1AuthTokenVerifyCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1AuthTokenVerifyCreate>>>
+    export type V1AuthTokenVerifyCreateMutationBody = TokenVerify
+    export type V1AuthTokenVerifyCreateMutationError = unknown
+
+    export const useV1AuthTokenVerifyCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1AuthTokenVerifyCreate>>, TError,{data: TokenVerify}, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof v1AuthTokenVerifyCreate>>,
+        TError,
+        {data: TokenVerify},
+        TContext
+      > => {
+
+      const mutationOptions = getV1AuthTokenVerifyCreateMutationOptions(options);
+
+      return useMutation(mutationOptions , queryClient);
+    }
+    
+/**
+ * List user's bookings or create a new booking
+ */
+export const v1BookingsList = (
+    params?: V1BookingsListParams,
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<PaginatedBookingListList>(
+      {url: `/api/v1/bookings/`, method: 'GET',
+        params, signal
+    },
+      );
+    }
+  
+
+export const getV1BookingsListQueryKey = (params?: V1BookingsListParams,) => {
+    return [`/api/v1/bookings/`, ...(params ? [params]: [])] as const;
+    }
+
+    
+export const getV1BookingsListQueryOptions = <TData = Awaited<ReturnType<typeof v1BookingsList>>, TError = unknown>(params?: V1BookingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsList>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getV1BookingsListQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1BookingsList>>> = ({ signal }) => v1BookingsList(params, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1BookingsList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type V1BookingsListQueryResult = NonNullable<Awaited<ReturnType<typeof v1BookingsList>>>
+export type V1BookingsListQueryError = unknown
+
+
+export function useV1BookingsList<TData = Awaited<ReturnType<typeof v1BookingsList>>, TError = unknown>(
+ params: undefined |  V1BookingsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof v1BookingsList>>,
+          TError,
+          Awaited<ReturnType<typeof v1BookingsList>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useV1BookingsList<TData = Awaited<ReturnType<typeof v1BookingsList>>, TError = unknown>(
+ params?: V1BookingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof v1BookingsList>>,
+          TError,
+          Awaited<ReturnType<typeof v1BookingsList>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useV1BookingsList<TData = Awaited<ReturnType<typeof v1BookingsList>>, TError = unknown>(
+ params?: V1BookingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsList>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useV1BookingsList<TData = Awaited<ReturnType<typeof v1BookingsList>>, TError = unknown>(
+ params?: V1BookingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsList>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getV1BookingsListQueryOptions(params,options)
+
+  const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+/**
+ * List user's bookings or create a new booking
+ */
+export const v1BookingsCreate = (
+    bookingCreate: BookingCreate,
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<BookingCreate>(
+      {url: `/api/v1/bookings/`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: bookingCreate, signal
+    },
+      );
+    }
+  
+
+
+export const getV1BookingsCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1BookingsCreate>>, TError,{data: BookingCreate}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1BookingsCreate>>, TError,{data: BookingCreate}, TContext> => {
+
+const mutationKey = ['v1BookingsCreate'];
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1BookingsCreate>>, {data: BookingCreate}> = (props) => {
+          const {data} = props ?? {};
+
+          return  v1BookingsCreate(data,)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type V1BookingsCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1BookingsCreate>>>
+    export type V1BookingsCreateMutationBody = BookingCreate
+    export type V1BookingsCreateMutationError = unknown
+
+    export const useV1BookingsCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1BookingsCreate>>, TError,{data: BookingCreate}, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof v1BookingsCreate>>,
+        TError,
+        {data: BookingCreate},
+        TContext
+      > => {
+
+      const mutationOptions = getV1BookingsCreateMutationOptions(options);
+
+      return useMutation(mutationOptions , queryClient);
+    }
+    
+/**
+ * Retrieve, update or delete a booking
+ */
+export const v1BookingsRetrieve = (
+    id: string,
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<Booking>(
+      {url: `/api/v1/bookings/${id}/`, method: 'GET', signal
+    },
+      );
+    }
+  
+
+export const getV1BookingsRetrieveQueryKey = (id?: string,) => {
+    return [`/api/v1/bookings/${id}/`] as const;
+    }
+
+    
+export const getV1BookingsRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1BookingsRetrieve>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsRetrieve>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getV1BookingsRetrieveQueryKey(id);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1BookingsRetrieve>>> = ({ signal }) => v1BookingsRetrieve(id, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1BookingsRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type V1BookingsRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1BookingsRetrieve>>>
+export type V1BookingsRetrieveQueryError = unknown
+
+
+export function useV1BookingsRetrieve<TData = Awaited<ReturnType<typeof v1BookingsRetrieve>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsRetrieve>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof v1BookingsRetrieve>>,
+          TError,
+          Awaited<ReturnType<typeof v1BookingsRetrieve>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useV1BookingsRetrieve<TData = Awaited<ReturnType<typeof v1BookingsRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsRetrieve>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof v1BookingsRetrieve>>,
+          TError,
+          Awaited<ReturnType<typeof v1BookingsRetrieve>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useV1BookingsRetrieve<TData = Awaited<ReturnType<typeof v1BookingsRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsRetrieve>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useV1BookingsRetrieve<TData = Awaited<ReturnType<typeof v1BookingsRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsRetrieve>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getV1BookingsRetrieveQueryOptions(id,options)
+
+  const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+/**
+ * Retrieve, update or delete a booking
+ */
+export const v1BookingsUpdate = (
+    id: string,
+    booking: NonReadonly<Booking>,
+ ) => {
+      
+      
+      return customInstance<Booking>(
+      {url: `/api/v1/bookings/${id}/`, method: 'PUT',
+      headers: {'Content-Type': 'application/json', },
+      data: booking
+    },
+      );
+    }
+  
+
+
+export const getV1BookingsUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1BookingsUpdate>>, TError,{id: string;data: NonReadonly<Booking>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1BookingsUpdate>>, TError,{id: string;data: NonReadonly<Booking>}, TContext> => {
+
+const mutationKey = ['v1BookingsUpdate'];
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1BookingsUpdate>>, {id: string;data: NonReadonly<Booking>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  v1BookingsUpdate(id,data,)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type V1BookingsUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1BookingsUpdate>>>
+    export type V1BookingsUpdateMutationBody = NonReadonly<Booking>
+    export type V1BookingsUpdateMutationError = unknown
+
+    export const useV1BookingsUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1BookingsUpdate>>, TError,{id: string;data: NonReadonly<Booking>}, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof v1BookingsUpdate>>,
+        TError,
+        {id: string;data: NonReadonly<Booking>},
+        TContext
+      > => {
+
+      const mutationOptions = getV1BookingsUpdateMutationOptions(options);
+
+      return useMutation(mutationOptions , queryClient);
+    }
+    
+/**
+ * Retrieve, update or delete a booking
+ */
+export const v1BookingsPartialUpdate = (
+    id: string,
+    patchedBooking: NonReadonly<PatchedBooking>,
+ ) => {
+      
+      
+      return customInstance<Booking>(
+      {url: `/api/v1/bookings/${id}/`, method: 'PATCH',
+      headers: {'Content-Type': 'application/json', },
+      data: patchedBooking
+    },
+      );
+    }
+  
+
+
+export const getV1BookingsPartialUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1BookingsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedBooking>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1BookingsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedBooking>}, TContext> => {
+
+const mutationKey = ['v1BookingsPartialUpdate'];
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1BookingsPartialUpdate>>, {id: string;data: NonReadonly<PatchedBooking>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  v1BookingsPartialUpdate(id,data,)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type V1BookingsPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1BookingsPartialUpdate>>>
+    export type V1BookingsPartialUpdateMutationBody = NonReadonly<PatchedBooking>
+    export type V1BookingsPartialUpdateMutationError = unknown
+
+    export const useV1BookingsPartialUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1BookingsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedBooking>}, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof v1BookingsPartialUpdate>>,
+        TError,
+        {id: string;data: NonReadonly<PatchedBooking>},
+        TContext
+      > => {
+
+      const mutationOptions = getV1BookingsPartialUpdateMutationOptions(options);
+
+      return useMutation(mutationOptions , queryClient);
+    }
+    
+/**
+ * Retrieve, update or delete a booking
+ */
+export const v1BookingsDestroy = (
+    id: string,
+ ) => {
+      
+      
+      return customInstance<null>(
+      {url: `/api/v1/bookings/${id}/`, method: 'DELETE'
+    },
+      );
+    }
+  
+
+
+export const getV1BookingsDestroyMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1BookingsDestroy>>, TError,{id: string}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1BookingsDestroy>>, TError,{id: string}, TContext> => {
+
+const mutationKey = ['v1BookingsDestroy'];
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1BookingsDestroy>>, {id: string}> = (props) => {
+          const {id} = props ?? {};
+
+          return  v1BookingsDestroy(id,)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type V1BookingsDestroyMutationResult = NonNullable<Awaited<ReturnType<typeof v1BookingsDestroy>>>
+    
+    export type V1BookingsDestroyMutationError = unknown
+
+    export const useV1BookingsDestroy = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1BookingsDestroy>>, TError,{id: string}, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof v1BookingsDestroy>>,
+        TError,
+        {id: string},
+        TContext
+      > => {
+
+      const mutationOptions = getV1BookingsDestroyMutationOptions(options);
+
+      return useMutation(mutationOptions , queryClient);
+    }
+    
+/**
+ * Get availability matrix in date x time format
+ */
+export const v1BookingsAvailabilityMatrixRetrieve = (
+    params: V1BookingsAvailabilityMatrixRetrieveParams,
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<AvailabilityMatrix>(
+      {url: `/api/v1/bookings/availability-matrix/`, method: 'GET',
+        params, signal
+    },
+      );
+    }
+  
+
+export const getV1BookingsAvailabilityMatrixRetrieveQueryKey = (params?: V1BookingsAvailabilityMatrixRetrieveParams,) => {
+    return [`/api/v1/bookings/availability-matrix/`, ...(params ? [params]: [])] as const;
+    }
+
+    
+export const getV1BookingsAvailabilityMatrixRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>, TError = unknown>(params: V1BookingsAvailabilityMatrixRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getV1BookingsAvailabilityMatrixRetrieveQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>> = ({ signal }) => v1BookingsAvailabilityMatrixRetrieve(params, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type V1BookingsAvailabilityMatrixRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>>
+export type V1BookingsAvailabilityMatrixRetrieveQueryError = unknown
+
+
+export function useV1BookingsAvailabilityMatrixRetrieve<TData = Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>, TError = unknown>(
+ params: V1BookingsAvailabilityMatrixRetrieveParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>,
+          TError,
+          Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useV1BookingsAvailabilityMatrixRetrieve<TData = Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>, TError = unknown>(
+ params: V1BookingsAvailabilityMatrixRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>,
+          TError,
+          Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useV1BookingsAvailabilityMatrixRetrieve<TData = Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>, TError = unknown>(
+ params: V1BookingsAvailabilityMatrixRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useV1BookingsAvailabilityMatrixRetrieve<TData = Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>, TError = unknown>(
+ params: V1BookingsAvailabilityMatrixRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsAvailabilityMatrixRetrieve>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getV1BookingsAvailabilityMatrixRetrieveQueryOptions(params,options)
+
+  const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+/**
+ * Get available staff for a specific service and time
+ */
+export const v1BookingsAvailableStaffRetrieve = (
+    params: V1BookingsAvailableStaffRetrieveParams,
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<AvailableStaff>(
+      {url: `/api/v1/bookings/available-staff/`, method: 'GET',
+        params, signal
+    },
+      );
+    }
+  
+
+export const getV1BookingsAvailableStaffRetrieveQueryKey = (params?: V1BookingsAvailableStaffRetrieveParams,) => {
+    return [`/api/v1/bookings/available-staff/`, ...(params ? [params]: [])] as const;
+    }
+
+    
+export const getV1BookingsAvailableStaffRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>, TError = unknown>(params: V1BookingsAvailableStaffRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getV1BookingsAvailableStaffRetrieveQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>> = ({ signal }) => v1BookingsAvailableStaffRetrieve(params, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type V1BookingsAvailableStaffRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>>
+export type V1BookingsAvailableStaffRetrieveQueryError = unknown
+
+
+export function useV1BookingsAvailableStaffRetrieve<TData = Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>, TError = unknown>(
+ params: V1BookingsAvailableStaffRetrieveParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>,
+          TError,
+          Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useV1BookingsAvailableStaffRetrieve<TData = Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>, TError = unknown>(
+ params: V1BookingsAvailableStaffRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>,
+          TError,
+          Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useV1BookingsAvailableStaffRetrieve<TData = Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>, TError = unknown>(
+ params: V1BookingsAvailableStaffRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useV1BookingsAvailableStaffRetrieve<TData = Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>, TError = unknown>(
+ params: V1BookingsAvailableStaffRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsAvailableStaffRetrieve>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getV1BookingsAvailableStaffRetrieveQueryOptions(params,options)
+
+  const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+/**
+ * Get available time slots for a specific date
+ */
+export const v1BookingsTimeSlotsRetrieve = (
+    params: V1BookingsTimeSlotsRetrieveParams,
+ signal?: AbortSignal
+) => {
+      
+      
+      return customInstance<V1BookingsTimeSlotsRetrieve200>(
+      {url: `/api/v1/bookings/time-slots/`, method: 'GET',
+        params, signal
+    },
+      );
+    }
+  
+
+export const getV1BookingsTimeSlotsRetrieveQueryKey = (params?: V1BookingsTimeSlotsRetrieveParams,) => {
+    return [`/api/v1/bookings/time-slots/`, ...(params ? [params]: [])] as const;
+    }
+
+    
+export const getV1BookingsTimeSlotsRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>, TError = unknown>(params: V1BookingsTimeSlotsRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getV1BookingsTimeSlotsRetrieveQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>> = ({ signal }) => v1BookingsTimeSlotsRetrieve(params, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type V1BookingsTimeSlotsRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>>
+export type V1BookingsTimeSlotsRetrieveQueryError = unknown
+
+
+export function useV1BookingsTimeSlotsRetrieve<TData = Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>, TError = unknown>(
+ params: V1BookingsTimeSlotsRetrieveParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>,
+          TError,
+          Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useV1BookingsTimeSlotsRetrieve<TData = Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>, TError = unknown>(
+ params: V1BookingsTimeSlotsRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>,
+          TError,
+          Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useV1BookingsTimeSlotsRetrieve<TData = Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>, TError = unknown>(
+ params: V1BookingsTimeSlotsRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useV1BookingsTimeSlotsRetrieve<TData = Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>, TError = unknown>(
+ params: V1BookingsTimeSlotsRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1BookingsTimeSlotsRetrieve>>, TError, TData>>, }
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getV1BookingsTimeSlotsRetrieveQueryOptions(params,options)
+
+  const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
 
 
 
@@ -187,1099 +1206,80 @@ export function useV1HealthRetrieve<TData = Awaited<ReturnType<typeof v1HealthRe
 
 
 /**
- * Authenticate user with LINE access token and return JWT token pair
- * @summary LINE Login Authentication
- */
-export const v1V1AuthAuthLineLoginCreate = (
-    lineLogin: LineLogin,
- signal?: AbortSignal
-) => {
-      
-      
-      return customInstance<JWTToken>(
-      {url: `/api/v1/v1/auth/auth/line-login/`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: lineLogin, signal
-    },
-      );
-    }
-  
-
-
-export const getV1V1AuthAuthLineLoginCreateMutationOptions = <TError = null | null,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1AuthAuthLineLoginCreate>>, TError,{data: LineLogin}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1AuthAuthLineLoginCreate>>, TError,{data: LineLogin}, TContext> => {
-
-const mutationKey = ['v1V1AuthAuthLineLoginCreate'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1AuthAuthLineLoginCreate>>, {data: LineLogin}> = (props) => {
-          const {data} = props ?? {};
-
-          return  v1V1AuthAuthLineLoginCreate(data,)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type V1V1AuthAuthLineLoginCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1AuthAuthLineLoginCreate>>>
-    export type V1V1AuthAuthLineLoginCreateMutationBody = LineLogin
-    export type V1V1AuthAuthLineLoginCreateMutationError = null | null
-
-    /**
- * @summary LINE Login Authentication
- */
-export const useV1V1AuthAuthLineLoginCreate = <TError = null | null,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1AuthAuthLineLoginCreate>>, TError,{data: LineLogin}, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1AuthAuthLineLoginCreate>>,
-        TError,
-        {data: LineLogin},
-        TContext
-      > => {
-
-      const mutationOptions = getV1V1AuthAuthLineLoginCreateMutationOptions(options);
-
-      return useMutation(mutationOptions , queryClient);
-    }
-    
-/**
- * Logout current user by blacklisting refresh token
- * @summary Logout
- */
-export const v1V1AuthAuthLogoutCreate = (
-    
- signal?: AbortSignal
-) => {
-      
-      
-      return customInstance<null>(
-      {url: `/api/v1/v1/auth/auth/logout/`, method: 'POST', signal
-    },
-      );
-    }
-  
-
-
-export const getV1V1AuthAuthLogoutCreateMutationOptions = <TError = null,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1AuthAuthLogoutCreate>>, TError,void, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1AuthAuthLogoutCreate>>, TError,void, TContext> => {
-
-const mutationKey = ['v1V1AuthAuthLogoutCreate'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1AuthAuthLogoutCreate>>, void> = () => {
-          
-
-          return  v1V1AuthAuthLogoutCreate()
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type V1V1AuthAuthLogoutCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1AuthAuthLogoutCreate>>>
-    
-    export type V1V1AuthAuthLogoutCreateMutationError = null
-
-    /**
- * @summary Logout
- */
-export const useV1V1AuthAuthLogoutCreate = <TError = null,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1AuthAuthLogoutCreate>>, TError,void, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1AuthAuthLogoutCreate>>,
-        TError,
-        void,
-        TContext
-      > => {
-
-      const mutationOptions = getV1V1AuthAuthLogoutCreateMutationOptions(options);
-
-      return useMutation(mutationOptions , queryClient);
-    }
-    
-/**
- * Get the current authenticated user's profile
- * @summary Get Current User Profile
- */
-export const v1V1AuthAuthMeRetrieve = (
-    
- signal?: AbortSignal
-) => {
-      
-      
-      return customInstance<User>(
-      {url: `/api/v1/v1/auth/auth/me/`, method: 'GET', signal
-    },
-      );
-    }
-  
-
-export const getV1V1AuthAuthMeRetrieveQueryKey = () => {
-    return [`/api/v1/v1/auth/auth/me/`] as const;
-    }
-
-    
-export const getV1V1AuthAuthMeRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>, TError = null>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>, TError, TData>>, }
-) => {
-
-const {query: queryOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getV1V1AuthAuthMeRetrieveQueryKey();
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>> = ({ signal }) => v1V1AuthAuthMeRetrieve(signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type V1V1AuthAuthMeRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>>
-export type V1V1AuthAuthMeRetrieveQueryError = null
-
-
-export function useV1V1AuthAuthMeRetrieve<TData = Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>, TError = null>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>,
-          TError,
-          Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1AuthAuthMeRetrieve<TData = Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>, TError = null>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>,
-          TError,
-          Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1AuthAuthMeRetrieve<TData = Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>, TError = null>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>, TError, TData>>, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Get Current User Profile
- */
-
-export function useV1V1AuthAuthMeRetrieve<TData = Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>, TError = null>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1AuthAuthMeRetrieve>>, TError, TData>>, }
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getV1V1AuthAuthMeRetrieveQueryOptions(options)
-
-  const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
-
-  return query;
-}
-
-
-
-
-/**
- * Takes a refresh type JSON web token and returns an access type JSON web
-token if the refresh token is valid.
- */
-export const v1V1AuthTokenRefreshCreate = (
-    tokenRefresh: NonReadonly<TokenRefresh>,
- signal?: AbortSignal
-) => {
-      
-      
-      return customInstance<TokenRefresh>(
-      {url: `/api/v1/v1/auth/token/refresh/`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: tokenRefresh, signal
-    },
-      );
-    }
-  
-
-
-export const getV1V1AuthTokenRefreshCreateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1AuthTokenRefreshCreate>>, TError,{data: NonReadonly<TokenRefresh>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1AuthTokenRefreshCreate>>, TError,{data: NonReadonly<TokenRefresh>}, TContext> => {
-
-const mutationKey = ['v1V1AuthTokenRefreshCreate'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1AuthTokenRefreshCreate>>, {data: NonReadonly<TokenRefresh>}> = (props) => {
-          const {data} = props ?? {};
-
-          return  v1V1AuthTokenRefreshCreate(data,)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type V1V1AuthTokenRefreshCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1AuthTokenRefreshCreate>>>
-    export type V1V1AuthTokenRefreshCreateMutationBody = NonReadonly<TokenRefresh>
-    export type V1V1AuthTokenRefreshCreateMutationError = unknown
-
-    export const useV1V1AuthTokenRefreshCreate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1AuthTokenRefreshCreate>>, TError,{data: NonReadonly<TokenRefresh>}, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1AuthTokenRefreshCreate>>,
-        TError,
-        {data: NonReadonly<TokenRefresh>},
-        TContext
-      > => {
-
-      const mutationOptions = getV1V1AuthTokenRefreshCreateMutationOptions(options);
-
-      return useMutation(mutationOptions , queryClient);
-    }
-    
-/**
- * Takes a token and indicates if it is valid.  This view provides no
-information about a token's fitness for a particular use.
- */
-export const v1V1AuthTokenVerifyCreate = (
-    tokenVerify: TokenVerify,
- signal?: AbortSignal
-) => {
-      
-      
-      return customInstance<TokenVerify>(
-      {url: `/api/v1/v1/auth/token/verify/`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: tokenVerify, signal
-    },
-      );
-    }
-  
-
-
-export const getV1V1AuthTokenVerifyCreateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1AuthTokenVerifyCreate>>, TError,{data: TokenVerify}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1AuthTokenVerifyCreate>>, TError,{data: TokenVerify}, TContext> => {
-
-const mutationKey = ['v1V1AuthTokenVerifyCreate'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1AuthTokenVerifyCreate>>, {data: TokenVerify}> = (props) => {
-          const {data} = props ?? {};
-
-          return  v1V1AuthTokenVerifyCreate(data,)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type V1V1AuthTokenVerifyCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1AuthTokenVerifyCreate>>>
-    export type V1V1AuthTokenVerifyCreateMutationBody = TokenVerify
-    export type V1V1AuthTokenVerifyCreateMutationError = unknown
-
-    export const useV1V1AuthTokenVerifyCreate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1AuthTokenVerifyCreate>>, TError,{data: TokenVerify}, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1AuthTokenVerifyCreate>>,
-        TError,
-        {data: TokenVerify},
-        TContext
-      > => {
-
-      const mutationOptions = getV1V1AuthTokenVerifyCreateMutationOptions(options);
-
-      return useMutation(mutationOptions , queryClient);
-    }
-    
-/**
- * List user's bookings or create a new booking
- */
-export const v1V1BookingsList = (
-    params?: V1V1BookingsListParams,
- signal?: AbortSignal
-) => {
-      
-      
-      return customInstance<PaginatedBookingListList>(
-      {url: `/api/v1/v1/bookings/`, method: 'GET',
-        params, signal
-    },
-      );
-    }
-  
-
-export const getV1V1BookingsListQueryKey = (params?: V1V1BookingsListParams,) => {
-    return [`/api/v1/v1/bookings/`, ...(params ? [params]: [])] as const;
-    }
-
-    
-export const getV1V1BookingsListQueryOptions = <TData = Awaited<ReturnType<typeof v1V1BookingsList>>, TError = unknown>(params?: V1V1BookingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsList>>, TError, TData>>, }
-) => {
-
-const {query: queryOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getV1V1BookingsListQueryKey(params);
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1BookingsList>>> = ({ signal }) => v1V1BookingsList(params, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type V1V1BookingsListQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1BookingsList>>>
-export type V1V1BookingsListQueryError = unknown
-
-
-export function useV1V1BookingsList<TData = Awaited<ReturnType<typeof v1V1BookingsList>>, TError = unknown>(
- params: undefined |  V1V1BookingsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsList>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1BookingsList>>,
-          TError,
-          Awaited<ReturnType<typeof v1V1BookingsList>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1BookingsList<TData = Awaited<ReturnType<typeof v1V1BookingsList>>, TError = unknown>(
- params?: V1V1BookingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsList>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1BookingsList>>,
-          TError,
-          Awaited<ReturnType<typeof v1V1BookingsList>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1BookingsList<TData = Awaited<ReturnType<typeof v1V1BookingsList>>, TError = unknown>(
- params?: V1V1BookingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsList>>, TError, TData>>, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-
-export function useV1V1BookingsList<TData = Awaited<ReturnType<typeof v1V1BookingsList>>, TError = unknown>(
- params?: V1V1BookingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsList>>, TError, TData>>, }
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getV1V1BookingsListQueryOptions(params,options)
-
-  const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
-
-  return query;
-}
-
-
-
-
-/**
- * List user's bookings or create a new booking
- */
-export const v1V1BookingsCreate = (
-    bookingCreate: BookingCreate,
- signal?: AbortSignal
-) => {
-      
-      
-      return customInstance<BookingCreate>(
-      {url: `/api/v1/v1/bookings/`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: bookingCreate, signal
-    },
-      );
-    }
-  
-
-
-export const getV1V1BookingsCreateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1BookingsCreate>>, TError,{data: BookingCreate}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1BookingsCreate>>, TError,{data: BookingCreate}, TContext> => {
-
-const mutationKey = ['v1V1BookingsCreate'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1BookingsCreate>>, {data: BookingCreate}> = (props) => {
-          const {data} = props ?? {};
-
-          return  v1V1BookingsCreate(data,)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type V1V1BookingsCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1BookingsCreate>>>
-    export type V1V1BookingsCreateMutationBody = BookingCreate
-    export type V1V1BookingsCreateMutationError = unknown
-
-    export const useV1V1BookingsCreate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1BookingsCreate>>, TError,{data: BookingCreate}, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1BookingsCreate>>,
-        TError,
-        {data: BookingCreate},
-        TContext
-      > => {
-
-      const mutationOptions = getV1V1BookingsCreateMutationOptions(options);
-
-      return useMutation(mutationOptions , queryClient);
-    }
-    
-/**
- * Retrieve, update or delete a booking
- */
-export const v1V1BookingsRetrieve = (
-    id: string,
- signal?: AbortSignal
-) => {
-      
-      
-      return customInstance<Booking>(
-      {url: `/api/v1/v1/bookings/${id}/`, method: 'GET', signal
-    },
-      );
-    }
-  
-
-export const getV1V1BookingsRetrieveQueryKey = (id?: string,) => {
-    return [`/api/v1/v1/bookings/${id}/`] as const;
-    }
-
-    
-export const getV1V1BookingsRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1V1BookingsRetrieve>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsRetrieve>>, TError, TData>>, }
-) => {
-
-const {query: queryOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getV1V1BookingsRetrieveQueryKey(id);
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1BookingsRetrieve>>> = ({ signal }) => v1V1BookingsRetrieve(id, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type V1V1BookingsRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1BookingsRetrieve>>>
-export type V1V1BookingsRetrieveQueryError = unknown
-
-
-export function useV1V1BookingsRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsRetrieve>>, TError = unknown>(
- id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsRetrieve>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1BookingsRetrieve>>,
-          TError,
-          Awaited<ReturnType<typeof v1V1BookingsRetrieve>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1BookingsRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsRetrieve>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1BookingsRetrieve>>,
-          TError,
-          Awaited<ReturnType<typeof v1V1BookingsRetrieve>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1BookingsRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsRetrieve>>, TError, TData>>, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-
-export function useV1V1BookingsRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsRetrieve>>, TError, TData>>, }
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getV1V1BookingsRetrieveQueryOptions(id,options)
-
-  const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
-
-  return query;
-}
-
-
-
-
-/**
- * Retrieve, update or delete a booking
- */
-export const v1V1BookingsUpdate = (
-    id: string,
-    booking: NonReadonly<Booking>,
- ) => {
-      
-      
-      return customInstance<Booking>(
-      {url: `/api/v1/v1/bookings/${id}/`, method: 'PUT',
-      headers: {'Content-Type': 'application/json', },
-      data: booking
-    },
-      );
-    }
-  
-
-
-export const getV1V1BookingsUpdateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1BookingsUpdate>>, TError,{id: string;data: NonReadonly<Booking>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1BookingsUpdate>>, TError,{id: string;data: NonReadonly<Booking>}, TContext> => {
-
-const mutationKey = ['v1V1BookingsUpdate'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1BookingsUpdate>>, {id: string;data: NonReadonly<Booking>}> = (props) => {
-          const {id,data} = props ?? {};
-
-          return  v1V1BookingsUpdate(id,data,)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type V1V1BookingsUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1BookingsUpdate>>>
-    export type V1V1BookingsUpdateMutationBody = NonReadonly<Booking>
-    export type V1V1BookingsUpdateMutationError = unknown
-
-    export const useV1V1BookingsUpdate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1BookingsUpdate>>, TError,{id: string;data: NonReadonly<Booking>}, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1BookingsUpdate>>,
-        TError,
-        {id: string;data: NonReadonly<Booking>},
-        TContext
-      > => {
-
-      const mutationOptions = getV1V1BookingsUpdateMutationOptions(options);
-
-      return useMutation(mutationOptions , queryClient);
-    }
-    
-/**
- * Retrieve, update or delete a booking
- */
-export const v1V1BookingsPartialUpdate = (
-    id: string,
-    patchedBooking: NonReadonly<PatchedBooking>,
- ) => {
-      
-      
-      return customInstance<Booking>(
-      {url: `/api/v1/v1/bookings/${id}/`, method: 'PATCH',
-      headers: {'Content-Type': 'application/json', },
-      data: patchedBooking
-    },
-      );
-    }
-  
-
-
-export const getV1V1BookingsPartialUpdateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1BookingsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedBooking>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1BookingsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedBooking>}, TContext> => {
-
-const mutationKey = ['v1V1BookingsPartialUpdate'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1BookingsPartialUpdate>>, {id: string;data: NonReadonly<PatchedBooking>}> = (props) => {
-          const {id,data} = props ?? {};
-
-          return  v1V1BookingsPartialUpdate(id,data,)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type V1V1BookingsPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1BookingsPartialUpdate>>>
-    export type V1V1BookingsPartialUpdateMutationBody = NonReadonly<PatchedBooking>
-    export type V1V1BookingsPartialUpdateMutationError = unknown
-
-    export const useV1V1BookingsPartialUpdate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1BookingsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedBooking>}, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1BookingsPartialUpdate>>,
-        TError,
-        {id: string;data: NonReadonly<PatchedBooking>},
-        TContext
-      > => {
-
-      const mutationOptions = getV1V1BookingsPartialUpdateMutationOptions(options);
-
-      return useMutation(mutationOptions , queryClient);
-    }
-    
-/**
- * Retrieve, update or delete a booking
- */
-export const v1V1BookingsDestroy = (
-    id: string,
- ) => {
-      
-      
-      return customInstance<null>(
-      {url: `/api/v1/v1/bookings/${id}/`, method: 'DELETE'
-    },
-      );
-    }
-  
-
-
-export const getV1V1BookingsDestroyMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1BookingsDestroy>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1BookingsDestroy>>, TError,{id: string}, TContext> => {
-
-const mutationKey = ['v1V1BookingsDestroy'];
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1BookingsDestroy>>, {id: string}> = (props) => {
-          const {id} = props ?? {};
-
-          return  v1V1BookingsDestroy(id,)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type V1V1BookingsDestroyMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1BookingsDestroy>>>
-    
-    export type V1V1BookingsDestroyMutationError = unknown
-
-    export const useV1V1BookingsDestroy = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1BookingsDestroy>>, TError,{id: string}, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1BookingsDestroy>>,
-        TError,
-        {id: string},
-        TContext
-      > => {
-
-      const mutationOptions = getV1V1BookingsDestroyMutationOptions(options);
-
-      return useMutation(mutationOptions , queryClient);
-    }
-    
-/**
- * Get availability matrix in date x time format
- */
-export const v1V1BookingsAvailabilityMatrixRetrieve = (
-    params: V1V1BookingsAvailabilityMatrixRetrieveParams,
- signal?: AbortSignal
-) => {
-      
-      
-      return customInstance<AvailabilityMatrix>(
-      {url: `/api/v1/v1/bookings/availability-matrix/`, method: 'GET',
-        params, signal
-    },
-      );
-    }
-  
-
-export const getV1V1BookingsAvailabilityMatrixRetrieveQueryKey = (params?: V1V1BookingsAvailabilityMatrixRetrieveParams,) => {
-    return [`/api/v1/v1/bookings/availability-matrix/`, ...(params ? [params]: [])] as const;
-    }
-
-    
-export const getV1V1BookingsAvailabilityMatrixRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>, TError = unknown>(params: V1V1BookingsAvailabilityMatrixRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>, TError, TData>>, }
-) => {
-
-const {query: queryOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getV1V1BookingsAvailabilityMatrixRetrieveQueryKey(params);
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>> = ({ signal }) => v1V1BookingsAvailabilityMatrixRetrieve(params, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type V1V1BookingsAvailabilityMatrixRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>>
-export type V1V1BookingsAvailabilityMatrixRetrieveQueryError = unknown
-
-
-export function useV1V1BookingsAvailabilityMatrixRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>, TError = unknown>(
- params: V1V1BookingsAvailabilityMatrixRetrieveParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>,
-          TError,
-          Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1BookingsAvailabilityMatrixRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>, TError = unknown>(
- params: V1V1BookingsAvailabilityMatrixRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>,
-          TError,
-          Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1BookingsAvailabilityMatrixRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>, TError = unknown>(
- params: V1V1BookingsAvailabilityMatrixRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>, TError, TData>>, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-
-export function useV1V1BookingsAvailabilityMatrixRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>, TError = unknown>(
- params: V1V1BookingsAvailabilityMatrixRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsAvailabilityMatrixRetrieve>>, TError, TData>>, }
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getV1V1BookingsAvailabilityMatrixRetrieveQueryOptions(params,options)
-
-  const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
-
-  return query;
-}
-
-
-
-
-/**
- * Get available staff for a specific service and time
- */
-export const v1V1BookingsAvailableStaffRetrieve = (
-    params: V1V1BookingsAvailableStaffRetrieveParams,
- signal?: AbortSignal
-) => {
-      
-      
-      return customInstance<AvailableStaff>(
-      {url: `/api/v1/v1/bookings/available-staff/`, method: 'GET',
-        params, signal
-    },
-      );
-    }
-  
-
-export const getV1V1BookingsAvailableStaffRetrieveQueryKey = (params?: V1V1BookingsAvailableStaffRetrieveParams,) => {
-    return [`/api/v1/v1/bookings/available-staff/`, ...(params ? [params]: [])] as const;
-    }
-
-    
-export const getV1V1BookingsAvailableStaffRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>, TError = unknown>(params: V1V1BookingsAvailableStaffRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>, TError, TData>>, }
-) => {
-
-const {query: queryOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getV1V1BookingsAvailableStaffRetrieveQueryKey(params);
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>> = ({ signal }) => v1V1BookingsAvailableStaffRetrieve(params, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type V1V1BookingsAvailableStaffRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>>
-export type V1V1BookingsAvailableStaffRetrieveQueryError = unknown
-
-
-export function useV1V1BookingsAvailableStaffRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>, TError = unknown>(
- params: V1V1BookingsAvailableStaffRetrieveParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>,
-          TError,
-          Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1BookingsAvailableStaffRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>, TError = unknown>(
- params: V1V1BookingsAvailableStaffRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>,
-          TError,
-          Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1BookingsAvailableStaffRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>, TError = unknown>(
- params: V1V1BookingsAvailableStaffRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>, TError, TData>>, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-
-export function useV1V1BookingsAvailableStaffRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>, TError = unknown>(
- params: V1V1BookingsAvailableStaffRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsAvailableStaffRetrieve>>, TError, TData>>, }
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getV1V1BookingsAvailableStaffRetrieveQueryOptions(params,options)
-
-  const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
-
-  return query;
-}
-
-
-
-
-/**
- * Get available time slots for a specific date
- */
-export const v1V1BookingsTimeSlotsRetrieve = (
-    params: V1V1BookingsTimeSlotsRetrieveParams,
- signal?: AbortSignal
-) => {
-      
-      
-      return customInstance<V1V1BookingsTimeSlotsRetrieve200>(
-      {url: `/api/v1/v1/bookings/time-slots/`, method: 'GET',
-        params, signal
-    },
-      );
-    }
-  
-
-export const getV1V1BookingsTimeSlotsRetrieveQueryKey = (params?: V1V1BookingsTimeSlotsRetrieveParams,) => {
-    return [`/api/v1/v1/bookings/time-slots/`, ...(params ? [params]: [])] as const;
-    }
-
-    
-export const getV1V1BookingsTimeSlotsRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>, TError = unknown>(params: V1V1BookingsTimeSlotsRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>, TError, TData>>, }
-) => {
-
-const {query: queryOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getV1V1BookingsTimeSlotsRetrieveQueryKey(params);
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>> = ({ signal }) => v1V1BookingsTimeSlotsRetrieve(params, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type V1V1BookingsTimeSlotsRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>>
-export type V1V1BookingsTimeSlotsRetrieveQueryError = unknown
-
-
-export function useV1V1BookingsTimeSlotsRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>, TError = unknown>(
- params: V1V1BookingsTimeSlotsRetrieveParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>,
-          TError,
-          Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1BookingsTimeSlotsRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>, TError = unknown>(
- params: V1V1BookingsTimeSlotsRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>,
-          TError,
-          Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>
-        > , 'initialData'
-      >, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1BookingsTimeSlotsRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>, TError = unknown>(
- params: V1V1BookingsTimeSlotsRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>, TError, TData>>, }
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-
-export function useV1V1BookingsTimeSlotsRetrieve<TData = Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>, TError = unknown>(
- params: V1V1BookingsTimeSlotsRetrieveParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1BookingsTimeSlotsRetrieve>>, TError, TData>>, }
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getV1V1BookingsTimeSlotsRetrieveQueryOptions(params,options)
-
-  const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
-
-  return query;
-}
-
-
-
-
-/**
  * List all services or create a new service
  */
-export const v1V1ServicesList = (
-    params?: V1V1ServicesListParams,
+export const v1ServicesList = (
+    params?: V1ServicesListParams,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<PaginatedServiceListList>(
-      {url: `/api/v1/v1/services/`, method: 'GET',
+      {url: `/api/v1/services/`, method: 'GET',
         params, signal
     },
       );
     }
   
 
-export const getV1V1ServicesListQueryKey = (params?: V1V1ServicesListParams,) => {
-    return [`/api/v1/v1/services/`, ...(params ? [params]: [])] as const;
+export const getV1ServicesListQueryKey = (params?: V1ServicesListParams,) => {
+    return [`/api/v1/services/`, ...(params ? [params]: [])] as const;
     }
 
     
-export const getV1V1ServicesListQueryOptions = <TData = Awaited<ReturnType<typeof v1V1ServicesList>>, TError = unknown>(params?: V1V1ServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesList>>, TError, TData>>, }
+export const getV1ServicesListQueryOptions = <TData = Awaited<ReturnType<typeof v1ServicesList>>, TError = unknown>(params?: V1ServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesList>>, TError, TData>>, }
 ) => {
 
 const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getV1V1ServicesListQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getV1ServicesListQueryKey(params);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1ServicesList>>> = ({ signal }) => v1V1ServicesList(params, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1ServicesList>>> = ({ signal }) => v1ServicesList(params, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1ServicesList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type V1V1ServicesListQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1ServicesList>>>
-export type V1V1ServicesListQueryError = unknown
+export type V1ServicesListQueryResult = NonNullable<Awaited<ReturnType<typeof v1ServicesList>>>
+export type V1ServicesListQueryError = unknown
 
 
-export function useV1V1ServicesList<TData = Awaited<ReturnType<typeof v1V1ServicesList>>, TError = unknown>(
- params: undefined |  V1V1ServicesListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesList>>, TError, TData>> & Pick<
+export function useV1ServicesList<TData = Awaited<ReturnType<typeof v1ServicesList>>, TError = unknown>(
+ params: undefined |  V1ServicesListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1ServicesList>>,
+          Awaited<ReturnType<typeof v1ServicesList>>,
           TError,
-          Awaited<ReturnType<typeof v1V1ServicesList>>
+          Awaited<ReturnType<typeof v1ServicesList>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1ServicesList<TData = Awaited<ReturnType<typeof v1V1ServicesList>>, TError = unknown>(
- params?: V1V1ServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesList>>, TError, TData>> & Pick<
+export function useV1ServicesList<TData = Awaited<ReturnType<typeof v1ServicesList>>, TError = unknown>(
+ params?: V1ServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1ServicesList>>,
+          Awaited<ReturnType<typeof v1ServicesList>>,
           TError,
-          Awaited<ReturnType<typeof v1V1ServicesList>>
+          Awaited<ReturnType<typeof v1ServicesList>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1ServicesList<TData = Awaited<ReturnType<typeof v1V1ServicesList>>, TError = unknown>(
- params?: V1V1ServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesList>>, TError, TData>>, }
+export function useV1ServicesList<TData = Awaited<ReturnType<typeof v1ServicesList>>, TError = unknown>(
+ params?: V1ServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useV1V1ServicesList<TData = Awaited<ReturnType<typeof v1V1ServicesList>>, TError = unknown>(
- params?: V1V1ServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesList>>, TError, TData>>, }
+export function useV1ServicesList<TData = Awaited<ReturnType<typeof v1ServicesList>>, TError = unknown>(
+ params?: V1ServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesList>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getV1V1ServicesListQueryOptions(params,options)
+  const queryOptions = getV1ServicesListQueryOptions(params,options)
 
   const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -1294,14 +1294,14 @@ export function useV1V1ServicesList<TData = Awaited<ReturnType<typeof v1V1Servic
 /**
  * List all services or create a new service
  */
-export const v1V1ServicesCreate = (
+export const v1ServicesCreate = (
     service: NonReadonly<Service>,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<Service>(
-      {url: `/api/v1/v1/services/`, method: 'POST',
+      {url: `/api/v1/services/`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: service, signal
     },
@@ -1310,11 +1310,11 @@ export const v1V1ServicesCreate = (
   
 
 
-export const getV1V1ServicesCreateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1ServicesCreate>>, TError,{data: NonReadonly<Service>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1ServicesCreate>>, TError,{data: NonReadonly<Service>}, TContext> => {
+export const getV1ServicesCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1ServicesCreate>>, TError,{data: NonReadonly<Service>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1ServicesCreate>>, TError,{data: NonReadonly<Service>}, TContext> => {
 
-const mutationKey = ['v1V1ServicesCreate'];
+const mutationKey = ['v1ServicesCreate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1324,10 +1324,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1ServicesCreate>>, {data: NonReadonly<Service>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1ServicesCreate>>, {data: NonReadonly<Service>}> = (props) => {
           const {data} = props ?? {};
 
-          return  v1V1ServicesCreate(data,)
+          return  v1ServicesCreate(data,)
         }
 
         
@@ -1335,20 +1335,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1ServicesCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1ServicesCreate>>>
-    export type V1V1ServicesCreateMutationBody = NonReadonly<Service>
-    export type V1V1ServicesCreateMutationError = unknown
+    export type V1ServicesCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1ServicesCreate>>>
+    export type V1ServicesCreateMutationBody = NonReadonly<Service>
+    export type V1ServicesCreateMutationError = unknown
 
-    export const useV1V1ServicesCreate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1ServicesCreate>>, TError,{data: NonReadonly<Service>}, TContext>, }
+    export const useV1ServicesCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1ServicesCreate>>, TError,{data: NonReadonly<Service>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1ServicesCreate>>,
+        Awaited<ReturnType<typeof v1ServicesCreate>>,
         TError,
         {data: NonReadonly<Service>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1ServicesCreateMutationOptions(options);
+      const mutationOptions = getV1ServicesCreateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -1356,77 +1356,77 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete a service
  */
-export const v1V1ServicesRetrieve = (
+export const v1ServicesRetrieve = (
     id: string,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<Service>(
-      {url: `/api/v1/v1/services/${id}/`, method: 'GET', signal
+      {url: `/api/v1/services/${id}/`, method: 'GET', signal
     },
       );
     }
   
 
-export const getV1V1ServicesRetrieveQueryKey = (id?: string,) => {
-    return [`/api/v1/v1/services/${id}/`] as const;
+export const getV1ServicesRetrieveQueryKey = (id?: string,) => {
+    return [`/api/v1/services/${id}/`] as const;
     }
 
     
-export const getV1V1ServicesRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1V1ServicesRetrieve>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesRetrieve>>, TError, TData>>, }
+export const getV1ServicesRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1ServicesRetrieve>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesRetrieve>>, TError, TData>>, }
 ) => {
 
 const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getV1V1ServicesRetrieveQueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getV1ServicesRetrieveQueryKey(id);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1ServicesRetrieve>>> = ({ signal }) => v1V1ServicesRetrieve(id, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1ServicesRetrieve>>> = ({ signal }) => v1ServicesRetrieve(id, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1ServicesRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type V1V1ServicesRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1ServicesRetrieve>>>
-export type V1V1ServicesRetrieveQueryError = unknown
+export type V1ServicesRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1ServicesRetrieve>>>
+export type V1ServicesRetrieveQueryError = unknown
 
 
-export function useV1V1ServicesRetrieve<TData = Awaited<ReturnType<typeof v1V1ServicesRetrieve>>, TError = unknown>(
- id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesRetrieve>>, TError, TData>> & Pick<
+export function useV1ServicesRetrieve<TData = Awaited<ReturnType<typeof v1ServicesRetrieve>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesRetrieve>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1ServicesRetrieve>>,
+          Awaited<ReturnType<typeof v1ServicesRetrieve>>,
           TError,
-          Awaited<ReturnType<typeof v1V1ServicesRetrieve>>
+          Awaited<ReturnType<typeof v1ServicesRetrieve>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1ServicesRetrieve<TData = Awaited<ReturnType<typeof v1V1ServicesRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesRetrieve>>, TError, TData>> & Pick<
+export function useV1ServicesRetrieve<TData = Awaited<ReturnType<typeof v1ServicesRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesRetrieve>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1ServicesRetrieve>>,
+          Awaited<ReturnType<typeof v1ServicesRetrieve>>,
           TError,
-          Awaited<ReturnType<typeof v1V1ServicesRetrieve>>
+          Awaited<ReturnType<typeof v1ServicesRetrieve>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1ServicesRetrieve<TData = Awaited<ReturnType<typeof v1V1ServicesRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesRetrieve>>, TError, TData>>, }
+export function useV1ServicesRetrieve<TData = Awaited<ReturnType<typeof v1ServicesRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesRetrieve>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useV1V1ServicesRetrieve<TData = Awaited<ReturnType<typeof v1V1ServicesRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesRetrieve>>, TError, TData>>, }
+export function useV1ServicesRetrieve<TData = Awaited<ReturnType<typeof v1ServicesRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesRetrieve>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getV1V1ServicesRetrieveQueryOptions(id,options)
+  const queryOptions = getV1ServicesRetrieveQueryOptions(id,options)
 
   const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -1441,14 +1441,14 @@ export function useV1V1ServicesRetrieve<TData = Awaited<ReturnType<typeof v1V1Se
 /**
  * Retrieve, update or delete a service
  */
-export const v1V1ServicesUpdate = (
+export const v1ServicesUpdate = (
     id: string,
     service: NonReadonly<Service>,
  ) => {
       
       
       return customInstance<Service>(
-      {url: `/api/v1/v1/services/${id}/`, method: 'PUT',
+      {url: `/api/v1/services/${id}/`, method: 'PUT',
       headers: {'Content-Type': 'application/json', },
       data: service
     },
@@ -1457,11 +1457,11 @@ export const v1V1ServicesUpdate = (
   
 
 
-export const getV1V1ServicesUpdateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1ServicesUpdate>>, TError,{id: string;data: NonReadonly<Service>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1ServicesUpdate>>, TError,{id: string;data: NonReadonly<Service>}, TContext> => {
+export const getV1ServicesUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1ServicesUpdate>>, TError,{id: string;data: NonReadonly<Service>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1ServicesUpdate>>, TError,{id: string;data: NonReadonly<Service>}, TContext> => {
 
-const mutationKey = ['v1V1ServicesUpdate'];
+const mutationKey = ['v1ServicesUpdate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1471,10 +1471,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1ServicesUpdate>>, {id: string;data: NonReadonly<Service>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1ServicesUpdate>>, {id: string;data: NonReadonly<Service>}> = (props) => {
           const {id,data} = props ?? {};
 
-          return  v1V1ServicesUpdate(id,data,)
+          return  v1ServicesUpdate(id,data,)
         }
 
         
@@ -1482,20 +1482,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1ServicesUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1ServicesUpdate>>>
-    export type V1V1ServicesUpdateMutationBody = NonReadonly<Service>
-    export type V1V1ServicesUpdateMutationError = unknown
+    export type V1ServicesUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1ServicesUpdate>>>
+    export type V1ServicesUpdateMutationBody = NonReadonly<Service>
+    export type V1ServicesUpdateMutationError = unknown
 
-    export const useV1V1ServicesUpdate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1ServicesUpdate>>, TError,{id: string;data: NonReadonly<Service>}, TContext>, }
+    export const useV1ServicesUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1ServicesUpdate>>, TError,{id: string;data: NonReadonly<Service>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1ServicesUpdate>>,
+        Awaited<ReturnType<typeof v1ServicesUpdate>>,
         TError,
         {id: string;data: NonReadonly<Service>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1ServicesUpdateMutationOptions(options);
+      const mutationOptions = getV1ServicesUpdateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -1503,14 +1503,14 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete a service
  */
-export const v1V1ServicesPartialUpdate = (
+export const v1ServicesPartialUpdate = (
     id: string,
     patchedService: NonReadonly<PatchedService>,
  ) => {
       
       
       return customInstance<Service>(
-      {url: `/api/v1/v1/services/${id}/`, method: 'PATCH',
+      {url: `/api/v1/services/${id}/`, method: 'PATCH',
       headers: {'Content-Type': 'application/json', },
       data: patchedService
     },
@@ -1519,11 +1519,11 @@ export const v1V1ServicesPartialUpdate = (
   
 
 
-export const getV1V1ServicesPartialUpdateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1ServicesPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedService>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1ServicesPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedService>}, TContext> => {
+export const getV1ServicesPartialUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1ServicesPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedService>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1ServicesPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedService>}, TContext> => {
 
-const mutationKey = ['v1V1ServicesPartialUpdate'];
+const mutationKey = ['v1ServicesPartialUpdate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1533,10 +1533,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1ServicesPartialUpdate>>, {id: string;data: NonReadonly<PatchedService>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1ServicesPartialUpdate>>, {id: string;data: NonReadonly<PatchedService>}> = (props) => {
           const {id,data} = props ?? {};
 
-          return  v1V1ServicesPartialUpdate(id,data,)
+          return  v1ServicesPartialUpdate(id,data,)
         }
 
         
@@ -1544,20 +1544,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1ServicesPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1ServicesPartialUpdate>>>
-    export type V1V1ServicesPartialUpdateMutationBody = NonReadonly<PatchedService>
-    export type V1V1ServicesPartialUpdateMutationError = unknown
+    export type V1ServicesPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1ServicesPartialUpdate>>>
+    export type V1ServicesPartialUpdateMutationBody = NonReadonly<PatchedService>
+    export type V1ServicesPartialUpdateMutationError = unknown
 
-    export const useV1V1ServicesPartialUpdate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1ServicesPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedService>}, TContext>, }
+    export const useV1ServicesPartialUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1ServicesPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedService>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1ServicesPartialUpdate>>,
+        Awaited<ReturnType<typeof v1ServicesPartialUpdate>>,
         TError,
         {id: string;data: NonReadonly<PatchedService>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1ServicesPartialUpdateMutationOptions(options);
+      const mutationOptions = getV1ServicesPartialUpdateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -1565,24 +1565,24 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete a service
  */
-export const v1V1ServicesDestroy = (
+export const v1ServicesDestroy = (
     id: string,
  ) => {
       
       
       return customInstance<null>(
-      {url: `/api/v1/v1/services/${id}/`, method: 'DELETE'
+      {url: `/api/v1/services/${id}/`, method: 'DELETE'
     },
       );
     }
   
 
 
-export const getV1V1ServicesDestroyMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1ServicesDestroy>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1ServicesDestroy>>, TError,{id: string}, TContext> => {
+export const getV1ServicesDestroyMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1ServicesDestroy>>, TError,{id: string}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1ServicesDestroy>>, TError,{id: string}, TContext> => {
 
-const mutationKey = ['v1V1ServicesDestroy'];
+const mutationKey = ['v1ServicesDestroy'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1592,10 +1592,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1ServicesDestroy>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1ServicesDestroy>>, {id: string}> = (props) => {
           const {id} = props ?? {};
 
-          return  v1V1ServicesDestroy(id,)
+          return  v1ServicesDestroy(id,)
         }
 
         
@@ -1603,20 +1603,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1ServicesDestroyMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1ServicesDestroy>>>
+    export type V1ServicesDestroyMutationResult = NonNullable<Awaited<ReturnType<typeof v1ServicesDestroy>>>
     
-    export type V1V1ServicesDestroyMutationError = unknown
+    export type V1ServicesDestroyMutationError = unknown
 
-    export const useV1V1ServicesDestroy = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1ServicesDestroy>>, TError,{id: string}, TContext>, }
+    export const useV1ServicesDestroy = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1ServicesDestroy>>, TError,{id: string}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1ServicesDestroy>>,
+        Awaited<ReturnType<typeof v1ServicesDestroy>>,
         TError,
         {id: string},
         TContext
       > => {
 
-      const mutationOptions = getV1V1ServicesDestroyMutationOptions(options);
+      const mutationOptions = getV1ServicesDestroyMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -1624,78 +1624,78 @@ const {mutation: mutationOptions} = options ?
 /**
  * Get staff members who can provide the specified service
  */
-export const v1V1ServicesAvailableStaffList = (
-    params: V1V1ServicesAvailableStaffListParams,
+export const v1ServicesAvailableStaffList = (
+    params: V1ServicesAvailableStaffListParams,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<StaffWithServices[]>(
-      {url: `/api/v1/v1/services/available-staff/`, method: 'GET',
+      {url: `/api/v1/services/available-staff/`, method: 'GET',
         params, signal
     },
       );
     }
   
 
-export const getV1V1ServicesAvailableStaffListQueryKey = (params?: V1V1ServicesAvailableStaffListParams,) => {
-    return [`/api/v1/v1/services/available-staff/`, ...(params ? [params]: [])] as const;
+export const getV1ServicesAvailableStaffListQueryKey = (params?: V1ServicesAvailableStaffListParams,) => {
+    return [`/api/v1/services/available-staff/`, ...(params ? [params]: [])] as const;
     }
 
     
-export const getV1V1ServicesAvailableStaffListQueryOptions = <TData = Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>, TError = unknown>(params: V1V1ServicesAvailableStaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>, TError, TData>>, }
+export const getV1ServicesAvailableStaffListQueryOptions = <TData = Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>, TError = unknown>(params: V1ServicesAvailableStaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>, TError, TData>>, }
 ) => {
 
 const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getV1V1ServicesAvailableStaffListQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getV1ServicesAvailableStaffListQueryKey(params);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>> = ({ signal }) => v1V1ServicesAvailableStaffList(params, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>> = ({ signal }) => v1ServicesAvailableStaffList(params, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type V1V1ServicesAvailableStaffListQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>>
-export type V1V1ServicesAvailableStaffListQueryError = unknown
+export type V1ServicesAvailableStaffListQueryResult = NonNullable<Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>>
+export type V1ServicesAvailableStaffListQueryError = unknown
 
 
-export function useV1V1ServicesAvailableStaffList<TData = Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>, TError = unknown>(
- params: V1V1ServicesAvailableStaffListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>, TError, TData>> & Pick<
+export function useV1ServicesAvailableStaffList<TData = Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>, TError = unknown>(
+ params: V1ServicesAvailableStaffListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>,
+          Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>,
           TError,
-          Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>
+          Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1ServicesAvailableStaffList<TData = Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>, TError = unknown>(
- params: V1V1ServicesAvailableStaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>, TError, TData>> & Pick<
+export function useV1ServicesAvailableStaffList<TData = Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>, TError = unknown>(
+ params: V1ServicesAvailableStaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>,
+          Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>,
           TError,
-          Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>
+          Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1ServicesAvailableStaffList<TData = Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>, TError = unknown>(
- params: V1V1ServicesAvailableStaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>, TError, TData>>, }
+export function useV1ServicesAvailableStaffList<TData = Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>, TError = unknown>(
+ params: V1ServicesAvailableStaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useV1V1ServicesAvailableStaffList<TData = Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>, TError = unknown>(
- params: V1V1ServicesAvailableStaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1ServicesAvailableStaffList>>, TError, TData>>, }
+export function useV1ServicesAvailableStaffList<TData = Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>, TError = unknown>(
+ params: V1ServicesAvailableStaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1ServicesAvailableStaffList>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getV1V1ServicesAvailableStaffListQueryOptions(params,options)
+  const queryOptions = getV1ServicesAvailableStaffListQueryOptions(params,options)
 
   const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -1710,78 +1710,78 @@ export function useV1V1ServicesAvailableStaffList<TData = Awaited<ReturnType<typ
 /**
  * List all staff or create a new staff member
  */
-export const v1V1StaffList = (
-    params?: V1V1StaffListParams,
+export const v1StaffList = (
+    params?: V1StaffListParams,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<PaginatedStaffListList>(
-      {url: `/api/v1/v1/staff/`, method: 'GET',
+      {url: `/api/v1/staff/`, method: 'GET',
         params, signal
     },
       );
     }
   
 
-export const getV1V1StaffListQueryKey = (params?: V1V1StaffListParams,) => {
-    return [`/api/v1/v1/staff/`, ...(params ? [params]: [])] as const;
+export const getV1StaffListQueryKey = (params?: V1StaffListParams,) => {
+    return [`/api/v1/staff/`, ...(params ? [params]: [])] as const;
     }
 
     
-export const getV1V1StaffListQueryOptions = <TData = Awaited<ReturnType<typeof v1V1StaffList>>, TError = unknown>(params?: V1V1StaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffList>>, TError, TData>>, }
+export const getV1StaffListQueryOptions = <TData = Awaited<ReturnType<typeof v1StaffList>>, TError = unknown>(params?: V1StaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffList>>, TError, TData>>, }
 ) => {
 
 const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getV1V1StaffListQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getV1StaffListQueryKey(params);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1StaffList>>> = ({ signal }) => v1V1StaffList(params, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1StaffList>>> = ({ signal }) => v1StaffList(params, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1StaffList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type V1V1StaffListQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffList>>>
-export type V1V1StaffListQueryError = unknown
+export type V1StaffListQueryResult = NonNullable<Awaited<ReturnType<typeof v1StaffList>>>
+export type V1StaffListQueryError = unknown
 
 
-export function useV1V1StaffList<TData = Awaited<ReturnType<typeof v1V1StaffList>>, TError = unknown>(
- params: undefined |  V1V1StaffListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffList>>, TError, TData>> & Pick<
+export function useV1StaffList<TData = Awaited<ReturnType<typeof v1StaffList>>, TError = unknown>(
+ params: undefined |  V1StaffListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffList>>,
+          Awaited<ReturnType<typeof v1StaffList>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffList>>
+          Awaited<ReturnType<typeof v1StaffList>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffList<TData = Awaited<ReturnType<typeof v1V1StaffList>>, TError = unknown>(
- params?: V1V1StaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffList>>, TError, TData>> & Pick<
+export function useV1StaffList<TData = Awaited<ReturnType<typeof v1StaffList>>, TError = unknown>(
+ params?: V1StaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffList>>,
+          Awaited<ReturnType<typeof v1StaffList>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffList>>
+          Awaited<ReturnType<typeof v1StaffList>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffList<TData = Awaited<ReturnType<typeof v1V1StaffList>>, TError = unknown>(
- params?: V1V1StaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffList>>, TError, TData>>, }
+export function useV1StaffList<TData = Awaited<ReturnType<typeof v1StaffList>>, TError = unknown>(
+ params?: V1StaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useV1V1StaffList<TData = Awaited<ReturnType<typeof v1V1StaffList>>, TError = unknown>(
- params?: V1V1StaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffList>>, TError, TData>>, }
+export function useV1StaffList<TData = Awaited<ReturnType<typeof v1StaffList>>, TError = unknown>(
+ params?: V1StaffListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffList>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getV1V1StaffListQueryOptions(params,options)
+  const queryOptions = getV1StaffListQueryOptions(params,options)
 
   const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -1796,14 +1796,14 @@ export function useV1V1StaffList<TData = Awaited<ReturnType<typeof v1V1StaffList
 /**
  * List all staff or create a new staff member
  */
-export const v1V1StaffCreate = (
+export const v1StaffCreate = (
     staff: NonReadonly<Staff>,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<Staff>(
-      {url: `/api/v1/v1/staff/`, method: 'POST',
+      {url: `/api/v1/staff/`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: staff, signal
     },
@@ -1812,11 +1812,11 @@ export const v1V1StaffCreate = (
   
 
 
-export const getV1V1StaffCreateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffCreate>>, TError,{data: NonReadonly<Staff>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffCreate>>, TError,{data: NonReadonly<Staff>}, TContext> => {
+export const getV1StaffCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffCreate>>, TError,{data: NonReadonly<Staff>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffCreate>>, TError,{data: NonReadonly<Staff>}, TContext> => {
 
-const mutationKey = ['v1V1StaffCreate'];
+const mutationKey = ['v1StaffCreate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1826,10 +1826,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffCreate>>, {data: NonReadonly<Staff>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffCreate>>, {data: NonReadonly<Staff>}> = (props) => {
           const {data} = props ?? {};
 
-          return  v1V1StaffCreate(data,)
+          return  v1StaffCreate(data,)
         }
 
         
@@ -1837,20 +1837,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffCreate>>>
-    export type V1V1StaffCreateMutationBody = NonReadonly<Staff>
-    export type V1V1StaffCreateMutationError = unknown
+    export type V1StaffCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffCreate>>>
+    export type V1StaffCreateMutationBody = NonReadonly<Staff>
+    export type V1StaffCreateMutationError = unknown
 
-    export const useV1V1StaffCreate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffCreate>>, TError,{data: NonReadonly<Staff>}, TContext>, }
+    export const useV1StaffCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffCreate>>, TError,{data: NonReadonly<Staff>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffCreate>>,
+        Awaited<ReturnType<typeof v1StaffCreate>>,
         TError,
         {data: NonReadonly<Staff>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffCreateMutationOptions(options);
+      const mutationOptions = getV1StaffCreateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -1858,77 +1858,77 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete a staff member
  */
-export const v1V1StaffRetrieve = (
+export const v1StaffRetrieve = (
     id: string,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<Staff>(
-      {url: `/api/v1/v1/staff/${id}/`, method: 'GET', signal
+      {url: `/api/v1/staff/${id}/`, method: 'GET', signal
     },
       );
     }
   
 
-export const getV1V1StaffRetrieveQueryKey = (id?: string,) => {
-    return [`/api/v1/v1/staff/${id}/`] as const;
+export const getV1StaffRetrieveQueryKey = (id?: string,) => {
+    return [`/api/v1/staff/${id}/`] as const;
     }
 
     
-export const getV1V1StaffRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1V1StaffRetrieve>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffRetrieve>>, TError, TData>>, }
+export const getV1StaffRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1StaffRetrieve>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffRetrieve>>, TError, TData>>, }
 ) => {
 
 const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getV1V1StaffRetrieveQueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getV1StaffRetrieveQueryKey(id);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1StaffRetrieve>>> = ({ signal }) => v1V1StaffRetrieve(id, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1StaffRetrieve>>> = ({ signal }) => v1StaffRetrieve(id, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1StaffRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type V1V1StaffRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffRetrieve>>>
-export type V1V1StaffRetrieveQueryError = unknown
+export type V1StaffRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1StaffRetrieve>>>
+export type V1StaffRetrieveQueryError = unknown
 
 
-export function useV1V1StaffRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffRetrieve>>, TError = unknown>(
- id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffRetrieve>>, TError, TData>> & Pick<
+export function useV1StaffRetrieve<TData = Awaited<ReturnType<typeof v1StaffRetrieve>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffRetrieve>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffRetrieve>>,
+          Awaited<ReturnType<typeof v1StaffRetrieve>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffRetrieve>>
+          Awaited<ReturnType<typeof v1StaffRetrieve>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffRetrieve>>, TError, TData>> & Pick<
+export function useV1StaffRetrieve<TData = Awaited<ReturnType<typeof v1StaffRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffRetrieve>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffRetrieve>>,
+          Awaited<ReturnType<typeof v1StaffRetrieve>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffRetrieve>>
+          Awaited<ReturnType<typeof v1StaffRetrieve>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffRetrieve>>, TError, TData>>, }
+export function useV1StaffRetrieve<TData = Awaited<ReturnType<typeof v1StaffRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffRetrieve>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useV1V1StaffRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffRetrieve>>, TError, TData>>, }
+export function useV1StaffRetrieve<TData = Awaited<ReturnType<typeof v1StaffRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffRetrieve>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getV1V1StaffRetrieveQueryOptions(id,options)
+  const queryOptions = getV1StaffRetrieveQueryOptions(id,options)
 
   const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -1943,14 +1943,14 @@ export function useV1V1StaffRetrieve<TData = Awaited<ReturnType<typeof v1V1Staff
 /**
  * Retrieve, update or delete a staff member
  */
-export const v1V1StaffUpdate = (
+export const v1StaffUpdate = (
     id: string,
     staff: NonReadonly<Staff>,
  ) => {
       
       
       return customInstance<Staff>(
-      {url: `/api/v1/v1/staff/${id}/`, method: 'PUT',
+      {url: `/api/v1/staff/${id}/`, method: 'PUT',
       headers: {'Content-Type': 'application/json', },
       data: staff
     },
@@ -1959,11 +1959,11 @@ export const v1V1StaffUpdate = (
   
 
 
-export const getV1V1StaffUpdateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffUpdate>>, TError,{id: string;data: NonReadonly<Staff>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffUpdate>>, TError,{id: string;data: NonReadonly<Staff>}, TContext> => {
+export const getV1StaffUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffUpdate>>, TError,{id: string;data: NonReadonly<Staff>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffUpdate>>, TError,{id: string;data: NonReadonly<Staff>}, TContext> => {
 
-const mutationKey = ['v1V1StaffUpdate'];
+const mutationKey = ['v1StaffUpdate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1973,10 +1973,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffUpdate>>, {id: string;data: NonReadonly<Staff>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffUpdate>>, {id: string;data: NonReadonly<Staff>}> = (props) => {
           const {id,data} = props ?? {};
 
-          return  v1V1StaffUpdate(id,data,)
+          return  v1StaffUpdate(id,data,)
         }
 
         
@@ -1984,20 +1984,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffUpdate>>>
-    export type V1V1StaffUpdateMutationBody = NonReadonly<Staff>
-    export type V1V1StaffUpdateMutationError = unknown
+    export type V1StaffUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffUpdate>>>
+    export type V1StaffUpdateMutationBody = NonReadonly<Staff>
+    export type V1StaffUpdateMutationError = unknown
 
-    export const useV1V1StaffUpdate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffUpdate>>, TError,{id: string;data: NonReadonly<Staff>}, TContext>, }
+    export const useV1StaffUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffUpdate>>, TError,{id: string;data: NonReadonly<Staff>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffUpdate>>,
+        Awaited<ReturnType<typeof v1StaffUpdate>>,
         TError,
         {id: string;data: NonReadonly<Staff>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffUpdateMutationOptions(options);
+      const mutationOptions = getV1StaffUpdateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -2005,14 +2005,14 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete a staff member
  */
-export const v1V1StaffPartialUpdate = (
+export const v1StaffPartialUpdate = (
     id: string,
     patchedStaff: NonReadonly<PatchedStaff>,
  ) => {
       
       
       return customInstance<Staff>(
-      {url: `/api/v1/v1/staff/${id}/`, method: 'PATCH',
+      {url: `/api/v1/staff/${id}/`, method: 'PATCH',
       headers: {'Content-Type': 'application/json', },
       data: patchedStaff
     },
@@ -2021,11 +2021,11 @@ export const v1V1StaffPartialUpdate = (
   
 
 
-export const getV1V1StaffPartialUpdateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaff>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaff>}, TContext> => {
+export const getV1StaffPartialUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaff>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaff>}, TContext> => {
 
-const mutationKey = ['v1V1StaffPartialUpdate'];
+const mutationKey = ['v1StaffPartialUpdate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -2035,10 +2035,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffPartialUpdate>>, {id: string;data: NonReadonly<PatchedStaff>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffPartialUpdate>>, {id: string;data: NonReadonly<PatchedStaff>}> = (props) => {
           const {id,data} = props ?? {};
 
-          return  v1V1StaffPartialUpdate(id,data,)
+          return  v1StaffPartialUpdate(id,data,)
         }
 
         
@@ -2046,20 +2046,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffPartialUpdate>>>
-    export type V1V1StaffPartialUpdateMutationBody = NonReadonly<PatchedStaff>
-    export type V1V1StaffPartialUpdateMutationError = unknown
+    export type V1StaffPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffPartialUpdate>>>
+    export type V1StaffPartialUpdateMutationBody = NonReadonly<PatchedStaff>
+    export type V1StaffPartialUpdateMutationError = unknown
 
-    export const useV1V1StaffPartialUpdate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaff>}, TContext>, }
+    export const useV1StaffPartialUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaff>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffPartialUpdate>>,
+        Awaited<ReturnType<typeof v1StaffPartialUpdate>>,
         TError,
         {id: string;data: NonReadonly<PatchedStaff>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffPartialUpdateMutationOptions(options);
+      const mutationOptions = getV1StaffPartialUpdateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -2067,24 +2067,24 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete a staff member
  */
-export const v1V1StaffDestroy = (
+export const v1StaffDestroy = (
     id: string,
  ) => {
       
       
       return customInstance<null>(
-      {url: `/api/v1/v1/staff/${id}/`, method: 'DELETE'
+      {url: `/api/v1/staff/${id}/`, method: 'DELETE'
     },
       );
     }
   
 
 
-export const getV1V1StaffDestroyMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffDestroy>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffDestroy>>, TError,{id: string}, TContext> => {
+export const getV1StaffDestroyMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffDestroy>>, TError,{id: string}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffDestroy>>, TError,{id: string}, TContext> => {
 
-const mutationKey = ['v1V1StaffDestroy'];
+const mutationKey = ['v1StaffDestroy'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -2094,10 +2094,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffDestroy>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffDestroy>>, {id: string}> = (props) => {
           const {id} = props ?? {};
 
-          return  v1V1StaffDestroy(id,)
+          return  v1StaffDestroy(id,)
         }
 
         
@@ -2105,20 +2105,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffDestroyMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffDestroy>>>
+    export type V1StaffDestroyMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffDestroy>>>
     
-    export type V1V1StaffDestroyMutationError = unknown
+    export type V1StaffDestroyMutationError = unknown
 
-    export const useV1V1StaffDestroy = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffDestroy>>, TError,{id: string}, TContext>, }
+    export const useV1StaffDestroy = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffDestroy>>, TError,{id: string}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffDestroy>>,
+        Awaited<ReturnType<typeof v1StaffDestroy>>,
         TError,
         {id: string},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffDestroyMutationOptions(options);
+      const mutationOptions = getV1StaffDestroyMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -2126,78 +2126,78 @@ const {mutation: mutationOptions} = options ?
 /**
  * List schedule exceptions or create new ones
  */
-export const v1V1StaffScheduleExceptionsList = (
-    params?: V1V1StaffScheduleExceptionsListParams,
+export const v1StaffScheduleExceptionsList = (
+    params?: V1StaffScheduleExceptionsListParams,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<PaginatedStaffScheduleExceptionList>(
-      {url: `/api/v1/v1/staff/schedule-exceptions/`, method: 'GET',
+      {url: `/api/v1/staff/schedule-exceptions/`, method: 'GET',
         params, signal
     },
       );
     }
   
 
-export const getV1V1StaffScheduleExceptionsListQueryKey = (params?: V1V1StaffScheduleExceptionsListParams,) => {
-    return [`/api/v1/v1/staff/schedule-exceptions/`, ...(params ? [params]: [])] as const;
+export const getV1StaffScheduleExceptionsListQueryKey = (params?: V1StaffScheduleExceptionsListParams,) => {
+    return [`/api/v1/staff/schedule-exceptions/`, ...(params ? [params]: [])] as const;
     }
 
     
-export const getV1V1StaffScheduleExceptionsListQueryOptions = <TData = Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>, TError = unknown>(params?: V1V1StaffScheduleExceptionsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>, TError, TData>>, }
+export const getV1StaffScheduleExceptionsListQueryOptions = <TData = Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>, TError = unknown>(params?: V1StaffScheduleExceptionsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>, TError, TData>>, }
 ) => {
 
 const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getV1V1StaffScheduleExceptionsListQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getV1StaffScheduleExceptionsListQueryKey(params);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>> = ({ signal }) => v1V1StaffScheduleExceptionsList(params, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>> = ({ signal }) => v1StaffScheduleExceptionsList(params, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type V1V1StaffScheduleExceptionsListQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>>
-export type V1V1StaffScheduleExceptionsListQueryError = unknown
+export type V1StaffScheduleExceptionsListQueryResult = NonNullable<Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>>
+export type V1StaffScheduleExceptionsListQueryError = unknown
 
 
-export function useV1V1StaffScheduleExceptionsList<TData = Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>, TError = unknown>(
- params: undefined |  V1V1StaffScheduleExceptionsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>, TError, TData>> & Pick<
+export function useV1StaffScheduleExceptionsList<TData = Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>, TError = unknown>(
+ params: undefined |  V1StaffScheduleExceptionsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>,
+          Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>
+          Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffScheduleExceptionsList<TData = Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>, TError = unknown>(
- params?: V1V1StaffScheduleExceptionsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>, TError, TData>> & Pick<
+export function useV1StaffScheduleExceptionsList<TData = Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>, TError = unknown>(
+ params?: V1StaffScheduleExceptionsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>,
+          Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>
+          Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffScheduleExceptionsList<TData = Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>, TError = unknown>(
- params?: V1V1StaffScheduleExceptionsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>, TError, TData>>, }
+export function useV1StaffScheduleExceptionsList<TData = Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>, TError = unknown>(
+ params?: V1StaffScheduleExceptionsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useV1V1StaffScheduleExceptionsList<TData = Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>, TError = unknown>(
- params?: V1V1StaffScheduleExceptionsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsList>>, TError, TData>>, }
+export function useV1StaffScheduleExceptionsList<TData = Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>, TError = unknown>(
+ params?: V1StaffScheduleExceptionsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsList>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getV1V1StaffScheduleExceptionsListQueryOptions(params,options)
+  const queryOptions = getV1StaffScheduleExceptionsListQueryOptions(params,options)
 
   const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -2212,14 +2212,14 @@ export function useV1V1StaffScheduleExceptionsList<TData = Awaited<ReturnType<ty
 /**
  * List schedule exceptions or create new ones
  */
-export const v1V1StaffScheduleExceptionsCreate = (
+export const v1StaffScheduleExceptionsCreate = (
     staffScheduleException: NonReadonly<StaffScheduleException>,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<StaffScheduleException>(
-      {url: `/api/v1/v1/staff/schedule-exceptions/`, method: 'POST',
+      {url: `/api/v1/staff/schedule-exceptions/`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: staffScheduleException, signal
     },
@@ -2228,11 +2228,11 @@ export const v1V1StaffScheduleExceptionsCreate = (
   
 
 
-export const getV1V1StaffScheduleExceptionsCreateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsCreate>>, TError,{data: NonReadonly<StaffScheduleException>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsCreate>>, TError,{data: NonReadonly<StaffScheduleException>}, TContext> => {
+export const getV1StaffScheduleExceptionsCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsCreate>>, TError,{data: NonReadonly<StaffScheduleException>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsCreate>>, TError,{data: NonReadonly<StaffScheduleException>}, TContext> => {
 
-const mutationKey = ['v1V1StaffScheduleExceptionsCreate'];
+const mutationKey = ['v1StaffScheduleExceptionsCreate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -2242,10 +2242,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsCreate>>, {data: NonReadonly<StaffScheduleException>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffScheduleExceptionsCreate>>, {data: NonReadonly<StaffScheduleException>}> = (props) => {
           const {data} = props ?? {};
 
-          return  v1V1StaffScheduleExceptionsCreate(data,)
+          return  v1StaffScheduleExceptionsCreate(data,)
         }
 
         
@@ -2253,20 +2253,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffScheduleExceptionsCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsCreate>>>
-    export type V1V1StaffScheduleExceptionsCreateMutationBody = NonReadonly<StaffScheduleException>
-    export type V1V1StaffScheduleExceptionsCreateMutationError = unknown
+    export type V1StaffScheduleExceptionsCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffScheduleExceptionsCreate>>>
+    export type V1StaffScheduleExceptionsCreateMutationBody = NonReadonly<StaffScheduleException>
+    export type V1StaffScheduleExceptionsCreateMutationError = unknown
 
-    export const useV1V1StaffScheduleExceptionsCreate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsCreate>>, TError,{data: NonReadonly<StaffScheduleException>}, TContext>, }
+    export const useV1StaffScheduleExceptionsCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsCreate>>, TError,{data: NonReadonly<StaffScheduleException>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsCreate>>,
+        Awaited<ReturnType<typeof v1StaffScheduleExceptionsCreate>>,
         TError,
         {data: NonReadonly<StaffScheduleException>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffScheduleExceptionsCreateMutationOptions(options);
+      const mutationOptions = getV1StaffScheduleExceptionsCreateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -2274,77 +2274,77 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete schedule exceptions
  */
-export const v1V1StaffScheduleExceptionsRetrieve = (
+export const v1StaffScheduleExceptionsRetrieve = (
     id: string,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<StaffScheduleException>(
-      {url: `/api/v1/v1/staff/schedule-exceptions/${id}/`, method: 'GET', signal
+      {url: `/api/v1/staff/schedule-exceptions/${id}/`, method: 'GET', signal
     },
       );
     }
   
 
-export const getV1V1StaffScheduleExceptionsRetrieveQueryKey = (id?: string,) => {
-    return [`/api/v1/v1/staff/schedule-exceptions/${id}/`] as const;
+export const getV1StaffScheduleExceptionsRetrieveQueryKey = (id?: string,) => {
+    return [`/api/v1/staff/schedule-exceptions/${id}/`] as const;
     }
 
     
-export const getV1V1StaffScheduleExceptionsRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>, TError, TData>>, }
+export const getV1StaffScheduleExceptionsRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>, TError, TData>>, }
 ) => {
 
 const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getV1V1StaffScheduleExceptionsRetrieveQueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getV1StaffScheduleExceptionsRetrieveQueryKey(id);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>> = ({ signal }) => v1V1StaffScheduleExceptionsRetrieve(id, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>> = ({ signal }) => v1StaffScheduleExceptionsRetrieve(id, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type V1V1StaffScheduleExceptionsRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>>
-export type V1V1StaffScheduleExceptionsRetrieveQueryError = unknown
+export type V1StaffScheduleExceptionsRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>>
+export type V1StaffScheduleExceptionsRetrieveQueryError = unknown
 
 
-export function useV1V1StaffScheduleExceptionsRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>, TError = unknown>(
- id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>, TError, TData>> & Pick<
+export function useV1StaffScheduleExceptionsRetrieve<TData = Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>,
+          Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>
+          Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffScheduleExceptionsRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>, TError, TData>> & Pick<
+export function useV1StaffScheduleExceptionsRetrieve<TData = Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>,
+          Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>
+          Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffScheduleExceptionsRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>, TError, TData>>, }
+export function useV1StaffScheduleExceptionsRetrieve<TData = Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useV1V1StaffScheduleExceptionsRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsRetrieve>>, TError, TData>>, }
+export function useV1StaffScheduleExceptionsRetrieve<TData = Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsRetrieve>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getV1V1StaffScheduleExceptionsRetrieveQueryOptions(id,options)
+  const queryOptions = getV1StaffScheduleExceptionsRetrieveQueryOptions(id,options)
 
   const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -2359,14 +2359,14 @@ export function useV1V1StaffScheduleExceptionsRetrieve<TData = Awaited<ReturnTyp
 /**
  * Retrieve, update or delete schedule exceptions
  */
-export const v1V1StaffScheduleExceptionsUpdate = (
+export const v1StaffScheduleExceptionsUpdate = (
     id: string,
     staffScheduleException: NonReadonly<StaffScheduleException>,
  ) => {
       
       
       return customInstance<StaffScheduleException>(
-      {url: `/api/v1/v1/staff/schedule-exceptions/${id}/`, method: 'PUT',
+      {url: `/api/v1/staff/schedule-exceptions/${id}/`, method: 'PUT',
       headers: {'Content-Type': 'application/json', },
       data: staffScheduleException
     },
@@ -2375,11 +2375,11 @@ export const v1V1StaffScheduleExceptionsUpdate = (
   
 
 
-export const getV1V1StaffScheduleExceptionsUpdateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsUpdate>>, TError,{id: string;data: NonReadonly<StaffScheduleException>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsUpdate>>, TError,{id: string;data: NonReadonly<StaffScheduleException>}, TContext> => {
+export const getV1StaffScheduleExceptionsUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsUpdate>>, TError,{id: string;data: NonReadonly<StaffScheduleException>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsUpdate>>, TError,{id: string;data: NonReadonly<StaffScheduleException>}, TContext> => {
 
-const mutationKey = ['v1V1StaffScheduleExceptionsUpdate'];
+const mutationKey = ['v1StaffScheduleExceptionsUpdate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -2389,10 +2389,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsUpdate>>, {id: string;data: NonReadonly<StaffScheduleException>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffScheduleExceptionsUpdate>>, {id: string;data: NonReadonly<StaffScheduleException>}> = (props) => {
           const {id,data} = props ?? {};
 
-          return  v1V1StaffScheduleExceptionsUpdate(id,data,)
+          return  v1StaffScheduleExceptionsUpdate(id,data,)
         }
 
         
@@ -2400,20 +2400,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffScheduleExceptionsUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsUpdate>>>
-    export type V1V1StaffScheduleExceptionsUpdateMutationBody = NonReadonly<StaffScheduleException>
-    export type V1V1StaffScheduleExceptionsUpdateMutationError = unknown
+    export type V1StaffScheduleExceptionsUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffScheduleExceptionsUpdate>>>
+    export type V1StaffScheduleExceptionsUpdateMutationBody = NonReadonly<StaffScheduleException>
+    export type V1StaffScheduleExceptionsUpdateMutationError = unknown
 
-    export const useV1V1StaffScheduleExceptionsUpdate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsUpdate>>, TError,{id: string;data: NonReadonly<StaffScheduleException>}, TContext>, }
+    export const useV1StaffScheduleExceptionsUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsUpdate>>, TError,{id: string;data: NonReadonly<StaffScheduleException>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsUpdate>>,
+        Awaited<ReturnType<typeof v1StaffScheduleExceptionsUpdate>>,
         TError,
         {id: string;data: NonReadonly<StaffScheduleException>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffScheduleExceptionsUpdateMutationOptions(options);
+      const mutationOptions = getV1StaffScheduleExceptionsUpdateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -2421,14 +2421,14 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete schedule exceptions
  */
-export const v1V1StaffScheduleExceptionsPartialUpdate = (
+export const v1StaffScheduleExceptionsPartialUpdate = (
     id: string,
     patchedStaffScheduleException: NonReadonly<PatchedStaffScheduleException>,
  ) => {
       
       
       return customInstance<StaffScheduleException>(
-      {url: `/api/v1/v1/staff/schedule-exceptions/${id}/`, method: 'PATCH',
+      {url: `/api/v1/staff/schedule-exceptions/${id}/`, method: 'PATCH',
       headers: {'Content-Type': 'application/json', },
       data: patchedStaffScheduleException
     },
@@ -2437,11 +2437,11 @@ export const v1V1StaffScheduleExceptionsPartialUpdate = (
   
 
 
-export const getV1V1StaffScheduleExceptionsPartialUpdateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaffScheduleException>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaffScheduleException>}, TContext> => {
+export const getV1StaffScheduleExceptionsPartialUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaffScheduleException>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaffScheduleException>}, TContext> => {
 
-const mutationKey = ['v1V1StaffScheduleExceptionsPartialUpdate'];
+const mutationKey = ['v1StaffScheduleExceptionsPartialUpdate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -2451,10 +2451,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsPartialUpdate>>, {id: string;data: NonReadonly<PatchedStaffScheduleException>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffScheduleExceptionsPartialUpdate>>, {id: string;data: NonReadonly<PatchedStaffScheduleException>}> = (props) => {
           const {id,data} = props ?? {};
 
-          return  v1V1StaffScheduleExceptionsPartialUpdate(id,data,)
+          return  v1StaffScheduleExceptionsPartialUpdate(id,data,)
         }
 
         
@@ -2462,20 +2462,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffScheduleExceptionsPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsPartialUpdate>>>
-    export type V1V1StaffScheduleExceptionsPartialUpdateMutationBody = NonReadonly<PatchedStaffScheduleException>
-    export type V1V1StaffScheduleExceptionsPartialUpdateMutationError = unknown
+    export type V1StaffScheduleExceptionsPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffScheduleExceptionsPartialUpdate>>>
+    export type V1StaffScheduleExceptionsPartialUpdateMutationBody = NonReadonly<PatchedStaffScheduleException>
+    export type V1StaffScheduleExceptionsPartialUpdateMutationError = unknown
 
-    export const useV1V1StaffScheduleExceptionsPartialUpdate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaffScheduleException>}, TContext>, }
+    export const useV1StaffScheduleExceptionsPartialUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaffScheduleException>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsPartialUpdate>>,
+        Awaited<ReturnType<typeof v1StaffScheduleExceptionsPartialUpdate>>,
         TError,
         {id: string;data: NonReadonly<PatchedStaffScheduleException>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffScheduleExceptionsPartialUpdateMutationOptions(options);
+      const mutationOptions = getV1StaffScheduleExceptionsPartialUpdateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -2483,24 +2483,24 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete schedule exceptions
  */
-export const v1V1StaffScheduleExceptionsDestroy = (
+export const v1StaffScheduleExceptionsDestroy = (
     id: string,
  ) => {
       
       
       return customInstance<null>(
-      {url: `/api/v1/v1/staff/schedule-exceptions/${id}/`, method: 'DELETE'
+      {url: `/api/v1/staff/schedule-exceptions/${id}/`, method: 'DELETE'
     },
       );
     }
   
 
 
-export const getV1V1StaffScheduleExceptionsDestroyMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsDestroy>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsDestroy>>, TError,{id: string}, TContext> => {
+export const getV1StaffScheduleExceptionsDestroyMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsDestroy>>, TError,{id: string}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsDestroy>>, TError,{id: string}, TContext> => {
 
-const mutationKey = ['v1V1StaffScheduleExceptionsDestroy'];
+const mutationKey = ['v1StaffScheduleExceptionsDestroy'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -2510,10 +2510,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsDestroy>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffScheduleExceptionsDestroy>>, {id: string}> = (props) => {
           const {id} = props ?? {};
 
-          return  v1V1StaffScheduleExceptionsDestroy(id,)
+          return  v1StaffScheduleExceptionsDestroy(id,)
         }
 
         
@@ -2521,20 +2521,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffScheduleExceptionsDestroyMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsDestroy>>>
+    export type V1StaffScheduleExceptionsDestroyMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffScheduleExceptionsDestroy>>>
     
-    export type V1V1StaffScheduleExceptionsDestroyMutationError = unknown
+    export type V1StaffScheduleExceptionsDestroyMutationError = unknown
 
-    export const useV1V1StaffScheduleExceptionsDestroy = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsDestroy>>, TError,{id: string}, TContext>, }
+    export const useV1StaffScheduleExceptionsDestroy = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffScheduleExceptionsDestroy>>, TError,{id: string}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffScheduleExceptionsDestroy>>,
+        Awaited<ReturnType<typeof v1StaffScheduleExceptionsDestroy>>,
         TError,
         {id: string},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffScheduleExceptionsDestroyMutationOptions(options);
+      const mutationOptions = getV1StaffScheduleExceptionsDestroyMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -2542,78 +2542,78 @@ const {mutation: mutationOptions} = options ?
 /**
  * List staff-service relationships or create new ones
  */
-export const v1V1StaffServicesList = (
-    params?: V1V1StaffServicesListParams,
+export const v1StaffServicesList = (
+    params?: V1StaffServicesListParams,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<PaginatedStaffServiceList>(
-      {url: `/api/v1/v1/staff/services/`, method: 'GET',
+      {url: `/api/v1/staff/services/`, method: 'GET',
         params, signal
     },
       );
     }
   
 
-export const getV1V1StaffServicesListQueryKey = (params?: V1V1StaffServicesListParams,) => {
-    return [`/api/v1/v1/staff/services/`, ...(params ? [params]: [])] as const;
+export const getV1StaffServicesListQueryKey = (params?: V1StaffServicesListParams,) => {
+    return [`/api/v1/staff/services/`, ...(params ? [params]: [])] as const;
     }
 
     
-export const getV1V1StaffServicesListQueryOptions = <TData = Awaited<ReturnType<typeof v1V1StaffServicesList>>, TError = unknown>(params?: V1V1StaffServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffServicesList>>, TError, TData>>, }
+export const getV1StaffServicesListQueryOptions = <TData = Awaited<ReturnType<typeof v1StaffServicesList>>, TError = unknown>(params?: V1StaffServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffServicesList>>, TError, TData>>, }
 ) => {
 
 const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getV1V1StaffServicesListQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getV1StaffServicesListQueryKey(params);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1StaffServicesList>>> = ({ signal }) => v1V1StaffServicesList(params, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1StaffServicesList>>> = ({ signal }) => v1StaffServicesList(params, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffServicesList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1StaffServicesList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type V1V1StaffServicesListQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffServicesList>>>
-export type V1V1StaffServicesListQueryError = unknown
+export type V1StaffServicesListQueryResult = NonNullable<Awaited<ReturnType<typeof v1StaffServicesList>>>
+export type V1StaffServicesListQueryError = unknown
 
 
-export function useV1V1StaffServicesList<TData = Awaited<ReturnType<typeof v1V1StaffServicesList>>, TError = unknown>(
- params: undefined |  V1V1StaffServicesListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffServicesList>>, TError, TData>> & Pick<
+export function useV1StaffServicesList<TData = Awaited<ReturnType<typeof v1StaffServicesList>>, TError = unknown>(
+ params: undefined |  V1StaffServicesListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffServicesList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffServicesList>>,
+          Awaited<ReturnType<typeof v1StaffServicesList>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffServicesList>>
+          Awaited<ReturnType<typeof v1StaffServicesList>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffServicesList<TData = Awaited<ReturnType<typeof v1V1StaffServicesList>>, TError = unknown>(
- params?: V1V1StaffServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffServicesList>>, TError, TData>> & Pick<
+export function useV1StaffServicesList<TData = Awaited<ReturnType<typeof v1StaffServicesList>>, TError = unknown>(
+ params?: V1StaffServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffServicesList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffServicesList>>,
+          Awaited<ReturnType<typeof v1StaffServicesList>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffServicesList>>
+          Awaited<ReturnType<typeof v1StaffServicesList>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffServicesList<TData = Awaited<ReturnType<typeof v1V1StaffServicesList>>, TError = unknown>(
- params?: V1V1StaffServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffServicesList>>, TError, TData>>, }
+export function useV1StaffServicesList<TData = Awaited<ReturnType<typeof v1StaffServicesList>>, TError = unknown>(
+ params?: V1StaffServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffServicesList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useV1V1StaffServicesList<TData = Awaited<ReturnType<typeof v1V1StaffServicesList>>, TError = unknown>(
- params?: V1V1StaffServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffServicesList>>, TError, TData>>, }
+export function useV1StaffServicesList<TData = Awaited<ReturnType<typeof v1StaffServicesList>>, TError = unknown>(
+ params?: V1StaffServicesListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffServicesList>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getV1V1StaffServicesListQueryOptions(params,options)
+  const queryOptions = getV1StaffServicesListQueryOptions(params,options)
 
   const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -2628,14 +2628,14 @@ export function useV1V1StaffServicesList<TData = Awaited<ReturnType<typeof v1V1S
 /**
  * List staff-service relationships or create new ones
  */
-export const v1V1StaffServicesCreate = (
+export const v1StaffServicesCreate = (
     staffService: NonReadonly<StaffService>,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<StaffService>(
-      {url: `/api/v1/v1/staff/services/`, method: 'POST',
+      {url: `/api/v1/staff/services/`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: staffService, signal
     },
@@ -2644,11 +2644,11 @@ export const v1V1StaffServicesCreate = (
   
 
 
-export const getV1V1StaffServicesCreateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffServicesCreate>>, TError,{data: NonReadonly<StaffService>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffServicesCreate>>, TError,{data: NonReadonly<StaffService>}, TContext> => {
+export const getV1StaffServicesCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffServicesCreate>>, TError,{data: NonReadonly<StaffService>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffServicesCreate>>, TError,{data: NonReadonly<StaffService>}, TContext> => {
 
-const mutationKey = ['v1V1StaffServicesCreate'];
+const mutationKey = ['v1StaffServicesCreate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -2658,10 +2658,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffServicesCreate>>, {data: NonReadonly<StaffService>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffServicesCreate>>, {data: NonReadonly<StaffService>}> = (props) => {
           const {data} = props ?? {};
 
-          return  v1V1StaffServicesCreate(data,)
+          return  v1StaffServicesCreate(data,)
         }
 
         
@@ -2669,20 +2669,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffServicesCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffServicesCreate>>>
-    export type V1V1StaffServicesCreateMutationBody = NonReadonly<StaffService>
-    export type V1V1StaffServicesCreateMutationError = unknown
+    export type V1StaffServicesCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffServicesCreate>>>
+    export type V1StaffServicesCreateMutationBody = NonReadonly<StaffService>
+    export type V1StaffServicesCreateMutationError = unknown
 
-    export const useV1V1StaffServicesCreate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffServicesCreate>>, TError,{data: NonReadonly<StaffService>}, TContext>, }
+    export const useV1StaffServicesCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffServicesCreate>>, TError,{data: NonReadonly<StaffService>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffServicesCreate>>,
+        Awaited<ReturnType<typeof v1StaffServicesCreate>>,
         TError,
         {data: NonReadonly<StaffService>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffServicesCreateMutationOptions(options);
+      const mutationOptions = getV1StaffServicesCreateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -2690,77 +2690,77 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete a staff-service relationship
  */
-export const v1V1StaffServicesRetrieve = (
+export const v1StaffServicesRetrieve = (
     id: string,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<StaffService>(
-      {url: `/api/v1/v1/staff/services/${id}/`, method: 'GET', signal
+      {url: `/api/v1/staff/services/${id}/`, method: 'GET', signal
     },
       );
     }
   
 
-export const getV1V1StaffServicesRetrieveQueryKey = (id?: string,) => {
-    return [`/api/v1/v1/staff/services/${id}/`] as const;
+export const getV1StaffServicesRetrieveQueryKey = (id?: string,) => {
+    return [`/api/v1/staff/services/${id}/`] as const;
     }
 
     
-export const getV1V1StaffServicesRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>, TError, TData>>, }
+export const getV1StaffServicesRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1StaffServicesRetrieve>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffServicesRetrieve>>, TError, TData>>, }
 ) => {
 
 const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getV1V1StaffServicesRetrieveQueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getV1StaffServicesRetrieveQueryKey(id);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>> = ({ signal }) => v1V1StaffServicesRetrieve(id, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1StaffServicesRetrieve>>> = ({ signal }) => v1StaffServicesRetrieve(id, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1StaffServicesRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type V1V1StaffServicesRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>>
-export type V1V1StaffServicesRetrieveQueryError = unknown
+export type V1StaffServicesRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1StaffServicesRetrieve>>>
+export type V1StaffServicesRetrieveQueryError = unknown
 
 
-export function useV1V1StaffServicesRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>, TError = unknown>(
- id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>, TError, TData>> & Pick<
+export function useV1StaffServicesRetrieve<TData = Awaited<ReturnType<typeof v1StaffServicesRetrieve>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffServicesRetrieve>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>,
+          Awaited<ReturnType<typeof v1StaffServicesRetrieve>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>
+          Awaited<ReturnType<typeof v1StaffServicesRetrieve>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffServicesRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>, TError, TData>> & Pick<
+export function useV1StaffServicesRetrieve<TData = Awaited<ReturnType<typeof v1StaffServicesRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffServicesRetrieve>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>,
+          Awaited<ReturnType<typeof v1StaffServicesRetrieve>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>
+          Awaited<ReturnType<typeof v1StaffServicesRetrieve>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffServicesRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>, TError, TData>>, }
+export function useV1StaffServicesRetrieve<TData = Awaited<ReturnType<typeof v1StaffServicesRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffServicesRetrieve>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useV1V1StaffServicesRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffServicesRetrieve>>, TError, TData>>, }
+export function useV1StaffServicesRetrieve<TData = Awaited<ReturnType<typeof v1StaffServicesRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffServicesRetrieve>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getV1V1StaffServicesRetrieveQueryOptions(id,options)
+  const queryOptions = getV1StaffServicesRetrieveQueryOptions(id,options)
 
   const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -2775,14 +2775,14 @@ export function useV1V1StaffServicesRetrieve<TData = Awaited<ReturnType<typeof v
 /**
  * Retrieve, update or delete a staff-service relationship
  */
-export const v1V1StaffServicesUpdate = (
+export const v1StaffServicesUpdate = (
     id: string,
     staffService: NonReadonly<StaffService>,
  ) => {
       
       
       return customInstance<StaffService>(
-      {url: `/api/v1/v1/staff/services/${id}/`, method: 'PUT',
+      {url: `/api/v1/staff/services/${id}/`, method: 'PUT',
       headers: {'Content-Type': 'application/json', },
       data: staffService
     },
@@ -2791,11 +2791,11 @@ export const v1V1StaffServicesUpdate = (
   
 
 
-export const getV1V1StaffServicesUpdateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffServicesUpdate>>, TError,{id: string;data: NonReadonly<StaffService>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffServicesUpdate>>, TError,{id: string;data: NonReadonly<StaffService>}, TContext> => {
+export const getV1StaffServicesUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffServicesUpdate>>, TError,{id: string;data: NonReadonly<StaffService>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffServicesUpdate>>, TError,{id: string;data: NonReadonly<StaffService>}, TContext> => {
 
-const mutationKey = ['v1V1StaffServicesUpdate'];
+const mutationKey = ['v1StaffServicesUpdate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -2805,10 +2805,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffServicesUpdate>>, {id: string;data: NonReadonly<StaffService>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffServicesUpdate>>, {id: string;data: NonReadonly<StaffService>}> = (props) => {
           const {id,data} = props ?? {};
 
-          return  v1V1StaffServicesUpdate(id,data,)
+          return  v1StaffServicesUpdate(id,data,)
         }
 
         
@@ -2816,20 +2816,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffServicesUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffServicesUpdate>>>
-    export type V1V1StaffServicesUpdateMutationBody = NonReadonly<StaffService>
-    export type V1V1StaffServicesUpdateMutationError = unknown
+    export type V1StaffServicesUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffServicesUpdate>>>
+    export type V1StaffServicesUpdateMutationBody = NonReadonly<StaffService>
+    export type V1StaffServicesUpdateMutationError = unknown
 
-    export const useV1V1StaffServicesUpdate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffServicesUpdate>>, TError,{id: string;data: NonReadonly<StaffService>}, TContext>, }
+    export const useV1StaffServicesUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffServicesUpdate>>, TError,{id: string;data: NonReadonly<StaffService>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffServicesUpdate>>,
+        Awaited<ReturnType<typeof v1StaffServicesUpdate>>,
         TError,
         {id: string;data: NonReadonly<StaffService>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffServicesUpdateMutationOptions(options);
+      const mutationOptions = getV1StaffServicesUpdateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -2837,14 +2837,14 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete a staff-service relationship
  */
-export const v1V1StaffServicesPartialUpdate = (
+export const v1StaffServicesPartialUpdate = (
     id: string,
     patchedStaffService: NonReadonly<PatchedStaffService>,
  ) => {
       
       
       return customInstance<StaffService>(
-      {url: `/api/v1/v1/staff/services/${id}/`, method: 'PATCH',
+      {url: `/api/v1/staff/services/${id}/`, method: 'PATCH',
       headers: {'Content-Type': 'application/json', },
       data: patchedStaffService
     },
@@ -2853,11 +2853,11 @@ export const v1V1StaffServicesPartialUpdate = (
   
 
 
-export const getV1V1StaffServicesPartialUpdateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffServicesPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaffService>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffServicesPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaffService>}, TContext> => {
+export const getV1StaffServicesPartialUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffServicesPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaffService>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffServicesPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaffService>}, TContext> => {
 
-const mutationKey = ['v1V1StaffServicesPartialUpdate'];
+const mutationKey = ['v1StaffServicesPartialUpdate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -2867,10 +2867,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffServicesPartialUpdate>>, {id: string;data: NonReadonly<PatchedStaffService>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffServicesPartialUpdate>>, {id: string;data: NonReadonly<PatchedStaffService>}> = (props) => {
           const {id,data} = props ?? {};
 
-          return  v1V1StaffServicesPartialUpdate(id,data,)
+          return  v1StaffServicesPartialUpdate(id,data,)
         }
 
         
@@ -2878,20 +2878,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffServicesPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffServicesPartialUpdate>>>
-    export type V1V1StaffServicesPartialUpdateMutationBody = NonReadonly<PatchedStaffService>
-    export type V1V1StaffServicesPartialUpdateMutationError = unknown
+    export type V1StaffServicesPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffServicesPartialUpdate>>>
+    export type V1StaffServicesPartialUpdateMutationBody = NonReadonly<PatchedStaffService>
+    export type V1StaffServicesPartialUpdateMutationError = unknown
 
-    export const useV1V1StaffServicesPartialUpdate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffServicesPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaffService>}, TContext>, }
+    export const useV1StaffServicesPartialUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffServicesPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedStaffService>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffServicesPartialUpdate>>,
+        Awaited<ReturnType<typeof v1StaffServicesPartialUpdate>>,
         TError,
         {id: string;data: NonReadonly<PatchedStaffService>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffServicesPartialUpdateMutationOptions(options);
+      const mutationOptions = getV1StaffServicesPartialUpdateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -2899,24 +2899,24 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete a staff-service relationship
  */
-export const v1V1StaffServicesDestroy = (
+export const v1StaffServicesDestroy = (
     id: string,
  ) => {
       
       
       return customInstance<null>(
-      {url: `/api/v1/v1/staff/services/${id}/`, method: 'DELETE'
+      {url: `/api/v1/staff/services/${id}/`, method: 'DELETE'
     },
       );
     }
   
 
 
-export const getV1V1StaffServicesDestroyMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffServicesDestroy>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffServicesDestroy>>, TError,{id: string}, TContext> => {
+export const getV1StaffServicesDestroyMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffServicesDestroy>>, TError,{id: string}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffServicesDestroy>>, TError,{id: string}, TContext> => {
 
-const mutationKey = ['v1V1StaffServicesDestroy'];
+const mutationKey = ['v1StaffServicesDestroy'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -2926,10 +2926,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffServicesDestroy>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffServicesDestroy>>, {id: string}> = (props) => {
           const {id} = props ?? {};
 
-          return  v1V1StaffServicesDestroy(id,)
+          return  v1StaffServicesDestroy(id,)
         }
 
         
@@ -2937,20 +2937,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffServicesDestroyMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffServicesDestroy>>>
+    export type V1StaffServicesDestroyMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffServicesDestroy>>>
     
-    export type V1V1StaffServicesDestroyMutationError = unknown
+    export type V1StaffServicesDestroyMutationError = unknown
 
-    export const useV1V1StaffServicesDestroy = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffServicesDestroy>>, TError,{id: string}, TContext>, }
+    export const useV1StaffServicesDestroy = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffServicesDestroy>>, TError,{id: string}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffServicesDestroy>>,
+        Awaited<ReturnType<typeof v1StaffServicesDestroy>>,
         TError,
         {id: string},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffServicesDestroyMutationOptions(options);
+      const mutationOptions = getV1StaffServicesDestroyMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -2958,78 +2958,78 @@ const {mutation: mutationOptions} = options ?
 /**
  * List time slot settings or create new ones
  */
-export const v1V1StaffTimeSlotSettingsList = (
-    params?: V1V1StaffTimeSlotSettingsListParams,
+export const v1StaffTimeSlotSettingsList = (
+    params?: V1StaffTimeSlotSettingsListParams,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<PaginatedTimeSlotSettingsList>(
-      {url: `/api/v1/v1/staff/time-slot-settings/`, method: 'GET',
+      {url: `/api/v1/staff/time-slot-settings/`, method: 'GET',
         params, signal
     },
       );
     }
   
 
-export const getV1V1StaffTimeSlotSettingsListQueryKey = (params?: V1V1StaffTimeSlotSettingsListParams,) => {
-    return [`/api/v1/v1/staff/time-slot-settings/`, ...(params ? [params]: [])] as const;
+export const getV1StaffTimeSlotSettingsListQueryKey = (params?: V1StaffTimeSlotSettingsListParams,) => {
+    return [`/api/v1/staff/time-slot-settings/`, ...(params ? [params]: [])] as const;
     }
 
     
-export const getV1V1StaffTimeSlotSettingsListQueryOptions = <TData = Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>, TError = unknown>(params?: V1V1StaffTimeSlotSettingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>, TError, TData>>, }
+export const getV1StaffTimeSlotSettingsListQueryOptions = <TData = Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>, TError = unknown>(params?: V1StaffTimeSlotSettingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>, TError, TData>>, }
 ) => {
 
 const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getV1V1StaffTimeSlotSettingsListQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getV1StaffTimeSlotSettingsListQueryKey(params);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>> = ({ signal }) => v1V1StaffTimeSlotSettingsList(params, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>> = ({ signal }) => v1StaffTimeSlotSettingsList(params, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type V1V1StaffTimeSlotSettingsListQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>>
-export type V1V1StaffTimeSlotSettingsListQueryError = unknown
+export type V1StaffTimeSlotSettingsListQueryResult = NonNullable<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>>
+export type V1StaffTimeSlotSettingsListQueryError = unknown
 
 
-export function useV1V1StaffTimeSlotSettingsList<TData = Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>, TError = unknown>(
- params: undefined |  V1V1StaffTimeSlotSettingsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>, TError, TData>> & Pick<
+export function useV1StaffTimeSlotSettingsList<TData = Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>, TError = unknown>(
+ params: undefined |  V1StaffTimeSlotSettingsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>,
+          Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>
+          Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffTimeSlotSettingsList<TData = Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>, TError = unknown>(
- params?: V1V1StaffTimeSlotSettingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>, TError, TData>> & Pick<
+export function useV1StaffTimeSlotSettingsList<TData = Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>, TError = unknown>(
+ params?: V1StaffTimeSlotSettingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>,
+          Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>
+          Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffTimeSlotSettingsList<TData = Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>, TError = unknown>(
- params?: V1V1StaffTimeSlotSettingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>, TError, TData>>, }
+export function useV1StaffTimeSlotSettingsList<TData = Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>, TError = unknown>(
+ params?: V1StaffTimeSlotSettingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useV1V1StaffTimeSlotSettingsList<TData = Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>, TError = unknown>(
- params?: V1V1StaffTimeSlotSettingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsList>>, TError, TData>>, }
+export function useV1StaffTimeSlotSettingsList<TData = Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>, TError = unknown>(
+ params?: V1StaffTimeSlotSettingsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsList>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getV1V1StaffTimeSlotSettingsListQueryOptions(params,options)
+  const queryOptions = getV1StaffTimeSlotSettingsListQueryOptions(params,options)
 
   const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -3044,14 +3044,14 @@ export function useV1V1StaffTimeSlotSettingsList<TData = Awaited<ReturnType<type
 /**
  * List time slot settings or create new ones
  */
-export const v1V1StaffTimeSlotSettingsCreate = (
+export const v1StaffTimeSlotSettingsCreate = (
     timeSlotSettings: NonReadonly<TimeSlotSettings>,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<TimeSlotSettings>(
-      {url: `/api/v1/v1/staff/time-slot-settings/`, method: 'POST',
+      {url: `/api/v1/staff/time-slot-settings/`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: timeSlotSettings, signal
     },
@@ -3060,11 +3060,11 @@ export const v1V1StaffTimeSlotSettingsCreate = (
   
 
 
-export const getV1V1StaffTimeSlotSettingsCreateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsCreate>>, TError,{data: NonReadonly<TimeSlotSettings>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsCreate>>, TError,{data: NonReadonly<TimeSlotSettings>}, TContext> => {
+export const getV1StaffTimeSlotSettingsCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsCreate>>, TError,{data: NonReadonly<TimeSlotSettings>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsCreate>>, TError,{data: NonReadonly<TimeSlotSettings>}, TContext> => {
 
-const mutationKey = ['v1V1StaffTimeSlotSettingsCreate'];
+const mutationKey = ['v1StaffTimeSlotSettingsCreate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -3074,10 +3074,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsCreate>>, {data: NonReadonly<TimeSlotSettings>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsCreate>>, {data: NonReadonly<TimeSlotSettings>}> = (props) => {
           const {data} = props ?? {};
 
-          return  v1V1StaffTimeSlotSettingsCreate(data,)
+          return  v1StaffTimeSlotSettingsCreate(data,)
         }
 
         
@@ -3085,20 +3085,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffTimeSlotSettingsCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsCreate>>>
-    export type V1V1StaffTimeSlotSettingsCreateMutationBody = NonReadonly<TimeSlotSettings>
-    export type V1V1StaffTimeSlotSettingsCreateMutationError = unknown
+    export type V1StaffTimeSlotSettingsCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsCreate>>>
+    export type V1StaffTimeSlotSettingsCreateMutationBody = NonReadonly<TimeSlotSettings>
+    export type V1StaffTimeSlotSettingsCreateMutationError = unknown
 
-    export const useV1V1StaffTimeSlotSettingsCreate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsCreate>>, TError,{data: NonReadonly<TimeSlotSettings>}, TContext>, }
+    export const useV1StaffTimeSlotSettingsCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsCreate>>, TError,{data: NonReadonly<TimeSlotSettings>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsCreate>>,
+        Awaited<ReturnType<typeof v1StaffTimeSlotSettingsCreate>>,
         TError,
         {data: NonReadonly<TimeSlotSettings>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffTimeSlotSettingsCreateMutationOptions(options);
+      const mutationOptions = getV1StaffTimeSlotSettingsCreateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -3106,77 +3106,77 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete time slot settings
  */
-export const v1V1StaffTimeSlotSettingsRetrieve = (
+export const v1StaffTimeSlotSettingsRetrieve = (
     id: string,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<TimeSlotSettings>(
-      {url: `/api/v1/v1/staff/time-slot-settings/${id}/`, method: 'GET', signal
+      {url: `/api/v1/staff/time-slot-settings/${id}/`, method: 'GET', signal
     },
       );
     }
   
 
-export const getV1V1StaffTimeSlotSettingsRetrieveQueryKey = (id?: string,) => {
-    return [`/api/v1/v1/staff/time-slot-settings/${id}/`] as const;
+export const getV1StaffTimeSlotSettingsRetrieveQueryKey = (id?: string,) => {
+    return [`/api/v1/staff/time-slot-settings/${id}/`] as const;
     }
 
     
-export const getV1V1StaffTimeSlotSettingsRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>, TError, TData>>, }
+export const getV1StaffTimeSlotSettingsRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>, TError, TData>>, }
 ) => {
 
 const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getV1V1StaffTimeSlotSettingsRetrieveQueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getV1StaffTimeSlotSettingsRetrieveQueryKey(id);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>> = ({ signal }) => v1V1StaffTimeSlotSettingsRetrieve(id, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>> = ({ signal }) => v1StaffTimeSlotSettingsRetrieve(id, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type V1V1StaffTimeSlotSettingsRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>>
-export type V1V1StaffTimeSlotSettingsRetrieveQueryError = unknown
+export type V1StaffTimeSlotSettingsRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>>
+export type V1StaffTimeSlotSettingsRetrieveQueryError = unknown
 
 
-export function useV1V1StaffTimeSlotSettingsRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>, TError = unknown>(
- id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>, TError, TData>> & Pick<
+export function useV1StaffTimeSlotSettingsRetrieve<TData = Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>,
+          Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>
+          Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffTimeSlotSettingsRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>, TError, TData>> & Pick<
+export function useV1StaffTimeSlotSettingsRetrieve<TData = Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>,
+          Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>
+          Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffTimeSlotSettingsRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>, TError, TData>>, }
+export function useV1StaffTimeSlotSettingsRetrieve<TData = Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useV1V1StaffTimeSlotSettingsRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsRetrieve>>, TError, TData>>, }
+export function useV1StaffTimeSlotSettingsRetrieve<TData = Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsRetrieve>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getV1V1StaffTimeSlotSettingsRetrieveQueryOptions(id,options)
+  const queryOptions = getV1StaffTimeSlotSettingsRetrieveQueryOptions(id,options)
 
   const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -3191,14 +3191,14 @@ export function useV1V1StaffTimeSlotSettingsRetrieve<TData = Awaited<ReturnType<
 /**
  * Retrieve, update or delete time slot settings
  */
-export const v1V1StaffTimeSlotSettingsUpdate = (
+export const v1StaffTimeSlotSettingsUpdate = (
     id: string,
     timeSlotSettings: NonReadonly<TimeSlotSettings>,
  ) => {
       
       
       return customInstance<TimeSlotSettings>(
-      {url: `/api/v1/v1/staff/time-slot-settings/${id}/`, method: 'PUT',
+      {url: `/api/v1/staff/time-slot-settings/${id}/`, method: 'PUT',
       headers: {'Content-Type': 'application/json', },
       data: timeSlotSettings
     },
@@ -3207,11 +3207,11 @@ export const v1V1StaffTimeSlotSettingsUpdate = (
   
 
 
-export const getV1V1StaffTimeSlotSettingsUpdateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsUpdate>>, TError,{id: string;data: NonReadonly<TimeSlotSettings>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsUpdate>>, TError,{id: string;data: NonReadonly<TimeSlotSettings>}, TContext> => {
+export const getV1StaffTimeSlotSettingsUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsUpdate>>, TError,{id: string;data: NonReadonly<TimeSlotSettings>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsUpdate>>, TError,{id: string;data: NonReadonly<TimeSlotSettings>}, TContext> => {
 
-const mutationKey = ['v1V1StaffTimeSlotSettingsUpdate'];
+const mutationKey = ['v1StaffTimeSlotSettingsUpdate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -3221,10 +3221,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsUpdate>>, {id: string;data: NonReadonly<TimeSlotSettings>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsUpdate>>, {id: string;data: NonReadonly<TimeSlotSettings>}> = (props) => {
           const {id,data} = props ?? {};
 
-          return  v1V1StaffTimeSlotSettingsUpdate(id,data,)
+          return  v1StaffTimeSlotSettingsUpdate(id,data,)
         }
 
         
@@ -3232,20 +3232,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffTimeSlotSettingsUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsUpdate>>>
-    export type V1V1StaffTimeSlotSettingsUpdateMutationBody = NonReadonly<TimeSlotSettings>
-    export type V1V1StaffTimeSlotSettingsUpdateMutationError = unknown
+    export type V1StaffTimeSlotSettingsUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsUpdate>>>
+    export type V1StaffTimeSlotSettingsUpdateMutationBody = NonReadonly<TimeSlotSettings>
+    export type V1StaffTimeSlotSettingsUpdateMutationError = unknown
 
-    export const useV1V1StaffTimeSlotSettingsUpdate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsUpdate>>, TError,{id: string;data: NonReadonly<TimeSlotSettings>}, TContext>, }
+    export const useV1StaffTimeSlotSettingsUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsUpdate>>, TError,{id: string;data: NonReadonly<TimeSlotSettings>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsUpdate>>,
+        Awaited<ReturnType<typeof v1StaffTimeSlotSettingsUpdate>>,
         TError,
         {id: string;data: NonReadonly<TimeSlotSettings>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffTimeSlotSettingsUpdateMutationOptions(options);
+      const mutationOptions = getV1StaffTimeSlotSettingsUpdateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -3253,14 +3253,14 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete time slot settings
  */
-export const v1V1StaffTimeSlotSettingsPartialUpdate = (
+export const v1StaffTimeSlotSettingsPartialUpdate = (
     id: string,
     patchedTimeSlotSettings: NonReadonly<PatchedTimeSlotSettings>,
  ) => {
       
       
       return customInstance<TimeSlotSettings>(
-      {url: `/api/v1/v1/staff/time-slot-settings/${id}/`, method: 'PATCH',
+      {url: `/api/v1/staff/time-slot-settings/${id}/`, method: 'PATCH',
       headers: {'Content-Type': 'application/json', },
       data: patchedTimeSlotSettings
     },
@@ -3269,11 +3269,11 @@ export const v1V1StaffTimeSlotSettingsPartialUpdate = (
   
 
 
-export const getV1V1StaffTimeSlotSettingsPartialUpdateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedTimeSlotSettings>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedTimeSlotSettings>}, TContext> => {
+export const getV1StaffTimeSlotSettingsPartialUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedTimeSlotSettings>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedTimeSlotSettings>}, TContext> => {
 
-const mutationKey = ['v1V1StaffTimeSlotSettingsPartialUpdate'];
+const mutationKey = ['v1StaffTimeSlotSettingsPartialUpdate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -3283,10 +3283,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsPartialUpdate>>, {id: string;data: NonReadonly<PatchedTimeSlotSettings>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsPartialUpdate>>, {id: string;data: NonReadonly<PatchedTimeSlotSettings>}> = (props) => {
           const {id,data} = props ?? {};
 
-          return  v1V1StaffTimeSlotSettingsPartialUpdate(id,data,)
+          return  v1StaffTimeSlotSettingsPartialUpdate(id,data,)
         }
 
         
@@ -3294,20 +3294,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffTimeSlotSettingsPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsPartialUpdate>>>
-    export type V1V1StaffTimeSlotSettingsPartialUpdateMutationBody = NonReadonly<PatchedTimeSlotSettings>
-    export type V1V1StaffTimeSlotSettingsPartialUpdateMutationError = unknown
+    export type V1StaffTimeSlotSettingsPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsPartialUpdate>>>
+    export type V1StaffTimeSlotSettingsPartialUpdateMutationBody = NonReadonly<PatchedTimeSlotSettings>
+    export type V1StaffTimeSlotSettingsPartialUpdateMutationError = unknown
 
-    export const useV1V1StaffTimeSlotSettingsPartialUpdate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedTimeSlotSettings>}, TContext>, }
+    export const useV1StaffTimeSlotSettingsPartialUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedTimeSlotSettings>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsPartialUpdate>>,
+        Awaited<ReturnType<typeof v1StaffTimeSlotSettingsPartialUpdate>>,
         TError,
         {id: string;data: NonReadonly<PatchedTimeSlotSettings>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffTimeSlotSettingsPartialUpdateMutationOptions(options);
+      const mutationOptions = getV1StaffTimeSlotSettingsPartialUpdateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -3315,24 +3315,24 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete time slot settings
  */
-export const v1V1StaffTimeSlotSettingsDestroy = (
+export const v1StaffTimeSlotSettingsDestroy = (
     id: string,
  ) => {
       
       
       return customInstance<null>(
-      {url: `/api/v1/v1/staff/time-slot-settings/${id}/`, method: 'DELETE'
+      {url: `/api/v1/staff/time-slot-settings/${id}/`, method: 'DELETE'
     },
       );
     }
   
 
 
-export const getV1V1StaffTimeSlotSettingsDestroyMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsDestroy>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsDestroy>>, TError,{id: string}, TContext> => {
+export const getV1StaffTimeSlotSettingsDestroyMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsDestroy>>, TError,{id: string}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsDestroy>>, TError,{id: string}, TContext> => {
 
-const mutationKey = ['v1V1StaffTimeSlotSettingsDestroy'];
+const mutationKey = ['v1StaffTimeSlotSettingsDestroy'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -3342,10 +3342,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsDestroy>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsDestroy>>, {id: string}> = (props) => {
           const {id} = props ?? {};
 
-          return  v1V1StaffTimeSlotSettingsDestroy(id,)
+          return  v1StaffTimeSlotSettingsDestroy(id,)
         }
 
         
@@ -3353,20 +3353,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffTimeSlotSettingsDestroyMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsDestroy>>>
+    export type V1StaffTimeSlotSettingsDestroyMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsDestroy>>>
     
-    export type V1V1StaffTimeSlotSettingsDestroyMutationError = unknown
+    export type V1StaffTimeSlotSettingsDestroyMutationError = unknown
 
-    export const useV1V1StaffTimeSlotSettingsDestroy = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsDestroy>>, TError,{id: string}, TContext>, }
+    export const useV1StaffTimeSlotSettingsDestroy = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffTimeSlotSettingsDestroy>>, TError,{id: string}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffTimeSlotSettingsDestroy>>,
+        Awaited<ReturnType<typeof v1StaffTimeSlotSettingsDestroy>>,
         TError,
         {id: string},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffTimeSlotSettingsDestroyMutationOptions(options);
+      const mutationOptions = getV1StaffTimeSlotSettingsDestroyMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -3374,78 +3374,78 @@ const {mutation: mutationOptions} = options ?
 /**
  * List working hours or create new ones
  */
-export const v1V1StaffWorkingHoursList = (
-    params?: V1V1StaffWorkingHoursListParams,
+export const v1StaffWorkingHoursList = (
+    params?: V1StaffWorkingHoursListParams,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<PaginatedWorkingHoursList>(
-      {url: `/api/v1/v1/staff/working-hours/`, method: 'GET',
+      {url: `/api/v1/staff/working-hours/`, method: 'GET',
         params, signal
     },
       );
     }
   
 
-export const getV1V1StaffWorkingHoursListQueryKey = (params?: V1V1StaffWorkingHoursListParams,) => {
-    return [`/api/v1/v1/staff/working-hours/`, ...(params ? [params]: [])] as const;
+export const getV1StaffWorkingHoursListQueryKey = (params?: V1StaffWorkingHoursListParams,) => {
+    return [`/api/v1/staff/working-hours/`, ...(params ? [params]: [])] as const;
     }
 
     
-export const getV1V1StaffWorkingHoursListQueryOptions = <TData = Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>, TError = unknown>(params?: V1V1StaffWorkingHoursListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>, TError, TData>>, }
+export const getV1StaffWorkingHoursListQueryOptions = <TData = Awaited<ReturnType<typeof v1StaffWorkingHoursList>>, TError = unknown>(params?: V1StaffWorkingHoursListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursList>>, TError, TData>>, }
 ) => {
 
 const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getV1V1StaffWorkingHoursListQueryKey(params);
+  const queryKey =  queryOptions?.queryKey ?? getV1StaffWorkingHoursListQueryKey(params);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>> = ({ signal }) => v1V1StaffWorkingHoursList(params, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1StaffWorkingHoursList>>> = ({ signal }) => v1StaffWorkingHoursList(params, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type V1V1StaffWorkingHoursListQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>>
-export type V1V1StaffWorkingHoursListQueryError = unknown
+export type V1StaffWorkingHoursListQueryResult = NonNullable<Awaited<ReturnType<typeof v1StaffWorkingHoursList>>>
+export type V1StaffWorkingHoursListQueryError = unknown
 
 
-export function useV1V1StaffWorkingHoursList<TData = Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>, TError = unknown>(
- params: undefined |  V1V1StaffWorkingHoursListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>, TError, TData>> & Pick<
+export function useV1StaffWorkingHoursList<TData = Awaited<ReturnType<typeof v1StaffWorkingHoursList>>, TError = unknown>(
+ params: undefined |  V1StaffWorkingHoursListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>,
+          Awaited<ReturnType<typeof v1StaffWorkingHoursList>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>
+          Awaited<ReturnType<typeof v1StaffWorkingHoursList>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffWorkingHoursList<TData = Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>, TError = unknown>(
- params?: V1V1StaffWorkingHoursListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>, TError, TData>> & Pick<
+export function useV1StaffWorkingHoursList<TData = Awaited<ReturnType<typeof v1StaffWorkingHoursList>>, TError = unknown>(
+ params?: V1StaffWorkingHoursListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>,
+          Awaited<ReturnType<typeof v1StaffWorkingHoursList>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>
+          Awaited<ReturnType<typeof v1StaffWorkingHoursList>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffWorkingHoursList<TData = Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>, TError = unknown>(
- params?: V1V1StaffWorkingHoursListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>, TError, TData>>, }
+export function useV1StaffWorkingHoursList<TData = Awaited<ReturnType<typeof v1StaffWorkingHoursList>>, TError = unknown>(
+ params?: V1StaffWorkingHoursListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useV1V1StaffWorkingHoursList<TData = Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>, TError = unknown>(
- params?: V1V1StaffWorkingHoursListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursList>>, TError, TData>>, }
+export function useV1StaffWorkingHoursList<TData = Awaited<ReturnType<typeof v1StaffWorkingHoursList>>, TError = unknown>(
+ params?: V1StaffWorkingHoursListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursList>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getV1V1StaffWorkingHoursListQueryOptions(params,options)
+  const queryOptions = getV1StaffWorkingHoursListQueryOptions(params,options)
 
   const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -3460,14 +3460,14 @@ export function useV1V1StaffWorkingHoursList<TData = Awaited<ReturnType<typeof v
 /**
  * List working hours or create new ones
  */
-export const v1V1StaffWorkingHoursCreate = (
+export const v1StaffWorkingHoursCreate = (
     workingHours: NonReadonly<WorkingHours>,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<WorkingHours>(
-      {url: `/api/v1/v1/staff/working-hours/`, method: 'POST',
+      {url: `/api/v1/staff/working-hours/`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: workingHours, signal
     },
@@ -3476,11 +3476,11 @@ export const v1V1StaffWorkingHoursCreate = (
   
 
 
-export const getV1V1StaffWorkingHoursCreateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursCreate>>, TError,{data: NonReadonly<WorkingHours>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursCreate>>, TError,{data: NonReadonly<WorkingHours>}, TContext> => {
+export const getV1StaffWorkingHoursCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursCreate>>, TError,{data: NonReadonly<WorkingHours>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursCreate>>, TError,{data: NonReadonly<WorkingHours>}, TContext> => {
 
-const mutationKey = ['v1V1StaffWorkingHoursCreate'];
+const mutationKey = ['v1StaffWorkingHoursCreate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -3490,10 +3490,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffWorkingHoursCreate>>, {data: NonReadonly<WorkingHours>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffWorkingHoursCreate>>, {data: NonReadonly<WorkingHours>}> = (props) => {
           const {data} = props ?? {};
 
-          return  v1V1StaffWorkingHoursCreate(data,)
+          return  v1StaffWorkingHoursCreate(data,)
         }
 
         
@@ -3501,20 +3501,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffWorkingHoursCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffWorkingHoursCreate>>>
-    export type V1V1StaffWorkingHoursCreateMutationBody = NonReadonly<WorkingHours>
-    export type V1V1StaffWorkingHoursCreateMutationError = unknown
+    export type V1StaffWorkingHoursCreateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffWorkingHoursCreate>>>
+    export type V1StaffWorkingHoursCreateMutationBody = NonReadonly<WorkingHours>
+    export type V1StaffWorkingHoursCreateMutationError = unknown
 
-    export const useV1V1StaffWorkingHoursCreate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursCreate>>, TError,{data: NonReadonly<WorkingHours>}, TContext>, }
+    export const useV1StaffWorkingHoursCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursCreate>>, TError,{data: NonReadonly<WorkingHours>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffWorkingHoursCreate>>,
+        Awaited<ReturnType<typeof v1StaffWorkingHoursCreate>>,
         TError,
         {data: NonReadonly<WorkingHours>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffWorkingHoursCreateMutationOptions(options);
+      const mutationOptions = getV1StaffWorkingHoursCreateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -3522,77 +3522,77 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete working hours
  */
-export const v1V1StaffWorkingHoursRetrieve = (
+export const v1StaffWorkingHoursRetrieve = (
     id: string,
  signal?: AbortSignal
 ) => {
       
       
       return customInstance<WorkingHours>(
-      {url: `/api/v1/v1/staff/working-hours/${id}/`, method: 'GET', signal
+      {url: `/api/v1/staff/working-hours/${id}/`, method: 'GET', signal
     },
       );
     }
   
 
-export const getV1V1StaffWorkingHoursRetrieveQueryKey = (id?: string,) => {
-    return [`/api/v1/v1/staff/working-hours/${id}/`] as const;
+export const getV1StaffWorkingHoursRetrieveQueryKey = (id?: string,) => {
+    return [`/api/v1/staff/working-hours/${id}/`] as const;
     }
 
     
-export const getV1V1StaffWorkingHoursRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>, TError, TData>>, }
+export const getV1StaffWorkingHoursRetrieveQueryOptions = <TData = Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>, TError, TData>>, }
 ) => {
 
 const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getV1V1StaffWorkingHoursRetrieveQueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getV1StaffWorkingHoursRetrieveQueryKey(id);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>> = ({ signal }) => v1V1StaffWorkingHoursRetrieve(id, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>> = ({ signal }) => v1StaffWorkingHoursRetrieve(id, signal);
 
       
 
       
 
-   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type V1V1StaffWorkingHoursRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>>
-export type V1V1StaffWorkingHoursRetrieveQueryError = unknown
+export type V1StaffWorkingHoursRetrieveQueryResult = NonNullable<Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>>
+export type V1StaffWorkingHoursRetrieveQueryError = unknown
 
 
-export function useV1V1StaffWorkingHoursRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>, TError = unknown>(
- id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>, TError, TData>> & Pick<
+export function useV1StaffWorkingHoursRetrieve<TData = Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>,
+          Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>
+          Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffWorkingHoursRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>, TError, TData>> & Pick<
+export function useV1StaffWorkingHoursRetrieve<TData = Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>,
+          Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>,
           TError,
-          Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>
+          Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>
         > , 'initialData'
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useV1V1StaffWorkingHoursRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>, TError, TData>>, }
+export function useV1StaffWorkingHoursRetrieve<TData = Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useV1V1StaffWorkingHoursRetrieve<TData = Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>, TError = unknown>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursRetrieve>>, TError, TData>>, }
+export function useV1StaffWorkingHoursRetrieve<TData = Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursRetrieve>>, TError, TData>>, }
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getV1V1StaffWorkingHoursRetrieveQueryOptions(id,options)
+  const queryOptions = getV1StaffWorkingHoursRetrieveQueryOptions(id,options)
 
   const query = useQuery(queryOptions , queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -3607,14 +3607,14 @@ export function useV1V1StaffWorkingHoursRetrieve<TData = Awaited<ReturnType<type
 /**
  * Retrieve, update or delete working hours
  */
-export const v1V1StaffWorkingHoursUpdate = (
+export const v1StaffWorkingHoursUpdate = (
     id: string,
     workingHours: NonReadonly<WorkingHours>,
  ) => {
       
       
       return customInstance<WorkingHours>(
-      {url: `/api/v1/v1/staff/working-hours/${id}/`, method: 'PUT',
+      {url: `/api/v1/staff/working-hours/${id}/`, method: 'PUT',
       headers: {'Content-Type': 'application/json', },
       data: workingHours
     },
@@ -3623,11 +3623,11 @@ export const v1V1StaffWorkingHoursUpdate = (
   
 
 
-export const getV1V1StaffWorkingHoursUpdateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursUpdate>>, TError,{id: string;data: NonReadonly<WorkingHours>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursUpdate>>, TError,{id: string;data: NonReadonly<WorkingHours>}, TContext> => {
+export const getV1StaffWorkingHoursUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursUpdate>>, TError,{id: string;data: NonReadonly<WorkingHours>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursUpdate>>, TError,{id: string;data: NonReadonly<WorkingHours>}, TContext> => {
 
-const mutationKey = ['v1V1StaffWorkingHoursUpdate'];
+const mutationKey = ['v1StaffWorkingHoursUpdate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -3637,10 +3637,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffWorkingHoursUpdate>>, {id: string;data: NonReadonly<WorkingHours>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffWorkingHoursUpdate>>, {id: string;data: NonReadonly<WorkingHours>}> = (props) => {
           const {id,data} = props ?? {};
 
-          return  v1V1StaffWorkingHoursUpdate(id,data,)
+          return  v1StaffWorkingHoursUpdate(id,data,)
         }
 
         
@@ -3648,20 +3648,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffWorkingHoursUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffWorkingHoursUpdate>>>
-    export type V1V1StaffWorkingHoursUpdateMutationBody = NonReadonly<WorkingHours>
-    export type V1V1StaffWorkingHoursUpdateMutationError = unknown
+    export type V1StaffWorkingHoursUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffWorkingHoursUpdate>>>
+    export type V1StaffWorkingHoursUpdateMutationBody = NonReadonly<WorkingHours>
+    export type V1StaffWorkingHoursUpdateMutationError = unknown
 
-    export const useV1V1StaffWorkingHoursUpdate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursUpdate>>, TError,{id: string;data: NonReadonly<WorkingHours>}, TContext>, }
+    export const useV1StaffWorkingHoursUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursUpdate>>, TError,{id: string;data: NonReadonly<WorkingHours>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffWorkingHoursUpdate>>,
+        Awaited<ReturnType<typeof v1StaffWorkingHoursUpdate>>,
         TError,
         {id: string;data: NonReadonly<WorkingHours>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffWorkingHoursUpdateMutationOptions(options);
+      const mutationOptions = getV1StaffWorkingHoursUpdateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -3669,14 +3669,14 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete working hours
  */
-export const v1V1StaffWorkingHoursPartialUpdate = (
+export const v1StaffWorkingHoursPartialUpdate = (
     id: string,
     patchedWorkingHours: NonReadonly<PatchedWorkingHours>,
  ) => {
       
       
       return customInstance<WorkingHours>(
-      {url: `/api/v1/v1/staff/working-hours/${id}/`, method: 'PATCH',
+      {url: `/api/v1/staff/working-hours/${id}/`, method: 'PATCH',
       headers: {'Content-Type': 'application/json', },
       data: patchedWorkingHours
     },
@@ -3685,11 +3685,11 @@ export const v1V1StaffWorkingHoursPartialUpdate = (
   
 
 
-export const getV1V1StaffWorkingHoursPartialUpdateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedWorkingHours>}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedWorkingHours>}, TContext> => {
+export const getV1StaffWorkingHoursPartialUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedWorkingHours>}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedWorkingHours>}, TContext> => {
 
-const mutationKey = ['v1V1StaffWorkingHoursPartialUpdate'];
+const mutationKey = ['v1StaffWorkingHoursPartialUpdate'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -3699,10 +3699,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffWorkingHoursPartialUpdate>>, {id: string;data: NonReadonly<PatchedWorkingHours>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffWorkingHoursPartialUpdate>>, {id: string;data: NonReadonly<PatchedWorkingHours>}> = (props) => {
           const {id,data} = props ?? {};
 
-          return  v1V1StaffWorkingHoursPartialUpdate(id,data,)
+          return  v1StaffWorkingHoursPartialUpdate(id,data,)
         }
 
         
@@ -3710,20 +3710,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffWorkingHoursPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffWorkingHoursPartialUpdate>>>
-    export type V1V1StaffWorkingHoursPartialUpdateMutationBody = NonReadonly<PatchedWorkingHours>
-    export type V1V1StaffWorkingHoursPartialUpdateMutationError = unknown
+    export type V1StaffWorkingHoursPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffWorkingHoursPartialUpdate>>>
+    export type V1StaffWorkingHoursPartialUpdateMutationBody = NonReadonly<PatchedWorkingHours>
+    export type V1StaffWorkingHoursPartialUpdateMutationError = unknown
 
-    export const useV1V1StaffWorkingHoursPartialUpdate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedWorkingHours>}, TContext>, }
+    export const useV1StaffWorkingHoursPartialUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursPartialUpdate>>, TError,{id: string;data: NonReadonly<PatchedWorkingHours>}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffWorkingHoursPartialUpdate>>,
+        Awaited<ReturnType<typeof v1StaffWorkingHoursPartialUpdate>>,
         TError,
         {id: string;data: NonReadonly<PatchedWorkingHours>},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffWorkingHoursPartialUpdateMutationOptions(options);
+      const mutationOptions = getV1StaffWorkingHoursPartialUpdateMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }
@@ -3731,24 +3731,24 @@ const {mutation: mutationOptions} = options ?
 /**
  * Retrieve, update or delete working hours
  */
-export const v1V1StaffWorkingHoursDestroy = (
+export const v1StaffWorkingHoursDestroy = (
     id: string,
  ) => {
       
       
       return customInstance<null>(
-      {url: `/api/v1/v1/staff/working-hours/${id}/`, method: 'DELETE'
+      {url: `/api/v1/staff/working-hours/${id}/`, method: 'DELETE'
     },
       );
     }
   
 
 
-export const getV1V1StaffWorkingHoursDestroyMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursDestroy>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursDestroy>>, TError,{id: string}, TContext> => {
+export const getV1StaffWorkingHoursDestroyMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursDestroy>>, TError,{id: string}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursDestroy>>, TError,{id: string}, TContext> => {
 
-const mutationKey = ['v1V1StaffWorkingHoursDestroy'];
+const mutationKey = ['v1StaffWorkingHoursDestroy'];
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -3758,10 +3758,10 @@ const {mutation: mutationOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1V1StaffWorkingHoursDestroy>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof v1StaffWorkingHoursDestroy>>, {id: string}> = (props) => {
           const {id} = props ?? {};
 
-          return  v1V1StaffWorkingHoursDestroy(id,)
+          return  v1StaffWorkingHoursDestroy(id,)
         }
 
         
@@ -3769,20 +3769,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type V1V1StaffWorkingHoursDestroyMutationResult = NonNullable<Awaited<ReturnType<typeof v1V1StaffWorkingHoursDestroy>>>
+    export type V1StaffWorkingHoursDestroyMutationResult = NonNullable<Awaited<ReturnType<typeof v1StaffWorkingHoursDestroy>>>
     
-    export type V1V1StaffWorkingHoursDestroyMutationError = unknown
+    export type V1StaffWorkingHoursDestroyMutationError = unknown
 
-    export const useV1V1StaffWorkingHoursDestroy = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1V1StaffWorkingHoursDestroy>>, TError,{id: string}, TContext>, }
+    export const useV1StaffWorkingHoursDestroy = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof v1StaffWorkingHoursDestroy>>, TError,{id: string}, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof v1V1StaffWorkingHoursDestroy>>,
+        Awaited<ReturnType<typeof v1StaffWorkingHoursDestroy>>,
         TError,
         {id: string},
         TContext
       > => {
 
-      const mutationOptions = getV1V1StaffWorkingHoursDestroyMutationOptions(options);
+      const mutationOptions = getV1StaffWorkingHoursDestroyMutationOptions(options);
 
       return useMutation(mutationOptions , queryClient);
     }

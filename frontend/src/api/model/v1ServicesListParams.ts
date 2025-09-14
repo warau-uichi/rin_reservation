@@ -6,9 +6,9 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type V1V1BookingsTimeSlotsRetrieveParams = {
+export type V1ServicesListParams = {
 /**
- * Date to get time slots for (YYYY-MM-DD)
+ * A page number within the paginated result set.
  */
-date: string;
+page?: number;
 };

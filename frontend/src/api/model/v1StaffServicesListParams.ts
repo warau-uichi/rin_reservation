@@ -6,7 +6,7 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type V1V1BookingsListParams = {
+export type V1StaffServicesListParams = {
 /**
  * A page number within the paginated result set.
  */

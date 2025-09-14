@@ -4,21 +4,9 @@ info:
   version: 1.0.0
   description: API for acupuncture salon booking system
 paths:
-  /api/v1/health/:
-    get:
-      operationId: v1_health_retrieve
-      description: Health check endpoint
-      tags:
-      - v1
-      security:
-      - jwtAuth: []
-      - cookieAuth: []
-      responses:
-        '200':
-          description: No response body
-  /api/v1/v1/auth/auth/line-login/:
+  /api/v1/auth/line-login/:
     post:
-      operationId: v1_v1_auth_auth_line_login_create
+      operationId: v1_auth_line_login_create
       description: Authenticate user with LINE access token and return JWT token pair
       summary: LINE Login Authentication
       tags:
@@ -50,9 +38,9 @@ paths:
           description: Invalid request data
         '401':
           description: Authentication failed
-  /api/v1/v1/auth/auth/logout/:
+  /api/v1/auth/logout/:
     post:
-      operationId: v1_v1_auth_auth_logout_create
+      operationId: v1_auth_logout_create
       description: Logout current user by blacklisting refresh token
       summary: Logout
       tags:
@@ -65,9 +53,9 @@ paths:
           description: Logout successful
         '401':
           description: Authentication required
-  /api/v1/v1/auth/auth/me/:
+  /api/v1/auth/me/:
     get:
-      operationId: v1_v1_auth_auth_me_retrieve
+      operationId: v1_auth_me_retrieve
       description: Get the current authenticated user's profile
       summary: Get Current User Profile
       tags:
@@ -84,9 +72,9 @@ paths:
           description: User profile retrieved successfully
         '401':
           description: Authentication required
-  /api/v1/v1/auth/token/refresh/:
+  /api/v1/auth/token/refresh/:
     post:
-      operationId: v1_v1_auth_token_refresh_create
+      operationId: v1_auth_token_refresh_create
       description: |-
         Takes a refresh type JSON web token and returns an access type JSON web
         token if the refresh token is valid.
@@ -111,9 +99,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/TokenRefresh'
           description: ''
-  /api/v1/v1/auth/token/verify/:
+  /api/v1/auth/token/verify/:
     post:
-      operationId: v1_v1_auth_token_verify_create
+      operationId: v1_auth_token_verify_create
       description: |-
         Takes a token and indicates if it is valid.  This view provides no
         information about a token's fitness for a particular use.
@@ -138,9 +126,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/TokenVerify'
           description: ''
-  /api/v1/v1/bookings/:
+  /api/v1/bookings/:
     get:
-      operationId: v1_v1_bookings_list
+      operationId: v1_bookings_list
       description: List user's bookings or create a new booking
       parameters:
       - name: page
@@ -162,7 +150,7 @@ paths:
                 $ref: '#/components/schemas/PaginatedBookingListList'
           description: ''
     post:
-      operationId: v1_v1_bookings_create
+      operationId: v1_bookings_create
       description: List user's bookings or create a new booking
       tags:
       - v1
@@ -188,9 +176,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/BookingCreate'
           description: ''
-  /api/v1/v1/bookings/{id}/:
+  /api/v1/bookings/{id}/:
     get:
-      operationId: v1_v1_bookings_retrieve
+      operationId: v1_bookings_retrieve
       description: Retrieve, update or delete a booking
       parameters:
       - in: path
@@ -212,7 +200,7 @@ paths:
                 $ref: '#/components/schemas/Booking'
           description: ''
     put:
-      operationId: v1_v1_bookings_update
+      operationId: v1_bookings_update
       description: Retrieve, update or delete a booking
       parameters:
       - in: path
@@ -246,7 +234,7 @@ paths:
                 $ref: '#/components/schemas/Booking'
           description: ''
     patch:
-      operationId: v1_v1_bookings_partial_update
+      operationId: v1_bookings_partial_update
       description: Retrieve, update or delete a booking
       parameters:
       - in: path
@@ -279,7 +267,7 @@ paths:
                 $ref: '#/components/schemas/Booking'
           description: ''
     delete:
-      operationId: v1_v1_bookings_destroy
+      operationId: v1_bookings_destroy
       description: Retrieve, update or delete a booking
       parameters:
       - in: path
@@ -296,9 +284,9 @@ paths:
       responses:
         '204':
           description: No response body
-  /api/v1/v1/bookings/availability-matrix/:
+  /api/v1/bookings/availability-matrix/:
     get:
-      operationId: v1_v1_bookings_availability_matrix_retrieve
+      operationId: v1_bookings_availability_matrix_retrieve
       description: Get availability matrix in date x time format
       parameters:
       - in: query
@@ -340,9 +328,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/AvailabilityMatrix'
           description: ''
-  /api/v1/v1/bookings/available-staff/:
+  /api/v1/bookings/available-staff/:
     get:
-      operationId: v1_v1_bookings_available_staff_retrieve
+      operationId: v1_bookings_available_staff_retrieve
       description: Get available staff for a specific service and time
       parameters:
       - in: query
@@ -371,9 +359,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/AvailableStaff'
           description: ''
-  /api/v1/v1/bookings/time-slots/:
+  /api/v1/bookings/time-slots/:
     get:
-      operationId: v1_v1_bookings_time_slots_retrieve
+      operationId: v1_bookings_time_slots_retrieve
       description: Get available time slots for a specific date
       parameters:
       - in: query
@@ -397,9 +385,21 @@ paths:
                 additionalProperties: {}
                 description: Unspecified response body
           description: ''
-  /api/v1/v1/services/:
+  /api/v1/health/:
     get:
-      operationId: v1_v1_services_list
+      operationId: v1_health_retrieve
+      description: Health check endpoint
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/services/:
+    get:
+      operationId: v1_services_list
       description: List all services or create a new service
       parameters:
       - name: page
@@ -421,7 +421,7 @@ paths:
                 $ref: '#/components/schemas/PaginatedServiceListList'
           description: ''
     post:
-      operationId: v1_v1_services_create
+      operationId: v1_services_create
       description: List all services or create a new service
       tags:
       - v1
@@ -447,9 +447,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/Service'
           description: ''
-  /api/v1/v1/services/{id}/:
+  /api/v1/services/{id}/:
     get:
-      operationId: v1_v1_services_retrieve
+      operationId: v1_services_retrieve
       description: Retrieve, update or delete a service
       parameters:
       - in: path
@@ -471,7 +471,7 @@ paths:
                 $ref: '#/components/schemas/Service'
           description: ''
     put:
-      operationId: v1_v1_services_update
+      operationId: v1_services_update
       description: Retrieve, update or delete a service
       parameters:
       - in: path
@@ -505,7 +505,7 @@ paths:
                 $ref: '#/components/schemas/Service'
           description: ''
     patch:
-      operationId: v1_v1_services_partial_update
+      operationId: v1_services_partial_update
       description: Retrieve, update or delete a service
       parameters:
       - in: path
@@ -538,7 +538,7 @@ paths:
                 $ref: '#/components/schemas/Service'
           description: ''
     delete:
-      operationId: v1_v1_services_destroy
+      operationId: v1_services_destroy
       description: Retrieve, update or delete a service
       parameters:
       - in: path
@@ -555,9 +555,9 @@ paths:
       responses:
         '204':
           description: No response body
-  /api/v1/v1/services/available-staff/:
+  /api/v1/services/available-staff/:
     get:
-      operationId: v1_v1_services_available_staff_list
+      operationId: v1_services_available_staff_list
       description: Get staff members who can provide the specified service
       parameters:
       - in: query
@@ -581,9 +581,9 @@ paths:
                 items:
                   $ref: '#/components/schemas/StaffWithServices'
           description: ''
-  /api/v1/v1/staff/:
+  /api/v1/staff/:
     get:
-      operationId: v1_v1_staff_list
+      operationId: v1_staff_list
       description: List all staff or create a new staff member
       parameters:
       - name: page
@@ -605,7 +605,7 @@ paths:
                 $ref: '#/components/schemas/PaginatedStaffListList'
           description: ''
     post:
-      operationId: v1_v1_staff_create
+      operationId: v1_staff_create
       description: List all staff or create a new staff member
       tags:
       - v1
@@ -631,9 +631,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/Staff'
           description: ''
-  /api/v1/v1/staff/{id}/:
+  /api/v1/staff/{id}/:
     get:
-      operationId: v1_v1_staff_retrieve
+      operationId: v1_staff_retrieve
       description: Retrieve, update or delete a staff member
       parameters:
       - in: path
@@ -655,7 +655,7 @@ paths:
                 $ref: '#/components/schemas/Staff'
           description: ''
     put:
-      operationId: v1_v1_staff_update
+      operationId: v1_staff_update
       description: Retrieve, update or delete a staff member
       parameters:
       - in: path
@@ -689,7 +689,7 @@ paths:
                 $ref: '#/components/schemas/Staff'
           description: ''
     patch:
-      operationId: v1_v1_staff_partial_update
+      operationId: v1_staff_partial_update
       description: Retrieve, update or delete a staff member
       parameters:
       - in: path
@@ -722,7 +722,7 @@ paths:
                 $ref: '#/components/schemas/Staff'
           description: ''
     delete:
-      operationId: v1_v1_staff_destroy
+      operationId: v1_staff_destroy
       description: Retrieve, update or delete a staff member
       parameters:
       - in: path
@@ -739,9 +739,9 @@ paths:
       responses:
         '204':
           description: No response body
-  /api/v1/v1/staff/schedule-exceptions/:
+  /api/v1/staff/schedule-exceptions/:
     get:
-      operationId: v1_v1_staff_schedule_exceptions_list
+      operationId: v1_staff_schedule_exceptions_list
       description: List schedule exceptions or create new ones
       parameters:
       - name: page
@@ -763,7 +763,7 @@ paths:
                 $ref: '#/components/schemas/PaginatedStaffScheduleExceptionList'
           description: ''
     post:
-      operationId: v1_v1_staff_schedule_exceptions_create
+      operationId: v1_staff_schedule_exceptions_create
       description: List schedule exceptions or create new ones
       tags:
       - v1
@@ -789,9 +789,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/StaffScheduleException'
           description: ''
-  /api/v1/v1/staff/schedule-exceptions/{id}/:
+  /api/v1/staff/schedule-exceptions/{id}/:
     get:
-      operationId: v1_v1_staff_schedule_exceptions_retrieve
+      operationId: v1_staff_schedule_exceptions_retrieve
       description: Retrieve, update or delete schedule exceptions
       parameters:
       - in: path
@@ -813,7 +813,7 @@ paths:
                 $ref: '#/components/schemas/StaffScheduleException'
           description: ''
     put:
-      operationId: v1_v1_staff_schedule_exceptions_update
+      operationId: v1_staff_schedule_exceptions_update
       description: Retrieve, update or delete schedule exceptions
       parameters:
       - in: path
@@ -847,7 +847,7 @@ paths:
                 $ref: '#/components/schemas/StaffScheduleException'
           description: ''
     patch:
-      operationId: v1_v1_staff_schedule_exceptions_partial_update
+      operationId: v1_staff_schedule_exceptions_partial_update
       description: Retrieve, update or delete schedule exceptions
       parameters:
       - in: path
@@ -880,7 +880,7 @@ paths:
                 $ref: '#/components/schemas/StaffScheduleException'
           description: ''
     delete:
-      operationId: v1_v1_staff_schedule_exceptions_destroy
+      operationId: v1_staff_schedule_exceptions_destroy
       description: Retrieve, update or delete schedule exceptions
       parameters:
       - in: path
@@ -897,9 +897,9 @@ paths:
       responses:
         '204':
           description: No response body
-  /api/v1/v1/staff/services/:
+  /api/v1/staff/services/:
     get:
-      operationId: v1_v1_staff_services_list
+      operationId: v1_staff_services_list
       description: List staff-service relationships or create new ones
       parameters:
       - name: page
@@ -921,7 +921,7 @@ paths:
                 $ref: '#/components/schemas/PaginatedStaffServiceList'
           description: ''
     post:
-      operationId: v1_v1_staff_services_create
+      operationId: v1_staff_services_create
       description: List staff-service relationships or create new ones
       tags:
       - v1
@@ -947,9 +947,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/StaffService'
           description: ''
-  /api/v1/v1/staff/services/{id}/:
+  /api/v1/staff/services/{id}/:
     get:
-      operationId: v1_v1_staff_services_retrieve
+      operationId: v1_staff_services_retrieve
       description: Retrieve, update or delete a staff-service relationship
       parameters:
       - in: path
@@ -971,7 +971,7 @@ paths:
                 $ref: '#/components/schemas/StaffService'
           description: ''
     put:
-      operationId: v1_v1_staff_services_update
+      operationId: v1_staff_services_update
       description: Retrieve, update or delete a staff-service relationship
       parameters:
       - in: path
@@ -1005,7 +1005,7 @@ paths:
                 $ref: '#/components/schemas/StaffService'
           description: ''
     patch:
-      operationId: v1_v1_staff_services_partial_update
+      operationId: v1_staff_services_partial_update
       description: Retrieve, update or delete a staff-service relationship
       parameters:
       - in: path
@@ -1038,7 +1038,7 @@ paths:
                 $ref: '#/components/schemas/StaffService'
           description: ''
     delete:
-      operationId: v1_v1_staff_services_destroy
+      operationId: v1_staff_services_destroy
       description: Retrieve, update or delete a staff-service relationship
       parameters:
       - in: path
@@ -1055,9 +1055,9 @@ paths:
       responses:
         '204':
           description: No response body
-  /api/v1/v1/staff/time-slot-settings/:
+  /api/v1/staff/time-slot-settings/:
     get:
-      operationId: v1_v1_staff_time_slot_settings_list
+      operationId: v1_staff_time_slot_settings_list
       description: List time slot settings or create new ones
       parameters:
       - name: page
@@ -1079,7 +1079,7 @@ paths:
                 $ref: '#/components/schemas/PaginatedTimeSlotSettingsList'
           description: ''
     post:
-      operationId: v1_v1_staff_time_slot_settings_create
+      operationId: v1_staff_time_slot_settings_create
       description: List time slot settings or create new ones
       tags:
       - v1
@@ -1104,9 +1104,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/TimeSlotSettings'
           description: ''
-  /api/v1/v1/staff/time-slot-settings/{id}/:
+  /api/v1/staff/time-slot-settings/{id}/:
     get:
-      operationId: v1_v1_staff_time_slot_settings_retrieve
+      operationId: v1_staff_time_slot_settings_retrieve
       description: Retrieve, update or delete time slot settings
       parameters:
       - in: path
@@ -1128,7 +1128,7 @@ paths:
                 $ref: '#/components/schemas/TimeSlotSettings'
           description: ''
     put:
-      operationId: v1_v1_staff_time_slot_settings_update
+      operationId: v1_staff_time_slot_settings_update
       description: Retrieve, update or delete time slot settings
       parameters:
       - in: path
@@ -1161,7 +1161,7 @@ paths:
                 $ref: '#/components/schemas/TimeSlotSettings'
           description: ''
     patch:
-      operationId: v1_v1_staff_time_slot_settings_partial_update
+      operationId: v1_staff_time_slot_settings_partial_update
       description: Retrieve, update or delete time slot settings
       parameters:
       - in: path
@@ -1194,7 +1194,7 @@ paths:
                 $ref: '#/components/schemas/TimeSlotSettings'
           description: ''
     delete:
-      operationId: v1_v1_staff_time_slot_settings_destroy
+      operationId: v1_staff_time_slot_settings_destroy
       description: Retrieve, update or delete time slot settings
       parameters:
       - in: path
@@ -1211,9 +1211,9 @@ paths:
       responses:
         '204':
           description: No response body
-  /api/v1/v1/staff/working-hours/:
+  /api/v1/staff/working-hours/:
     get:
-      operationId: v1_v1_staff_working_hours_list
+      operationId: v1_staff_working_hours_list
       description: List working hours or create new ones
       parameters:
       - name: page
@@ -1235,7 +1235,7 @@ paths:
                 $ref: '#/components/schemas/PaginatedWorkingHoursList'
           description: ''
     post:
-      operationId: v1_v1_staff_working_hours_create
+      operationId: v1_staff_working_hours_create
       description: List working hours or create new ones
       tags:
       - v1
@@ -1261,9 +1261,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/WorkingHours'
           description: ''
-  /api/v1/v1/staff/working-hours/{id}/:
+  /api/v1/staff/working-hours/{id}/:
     get:
-      operationId: v1_v1_staff_working_hours_retrieve
+      operationId: v1_staff_working_hours_retrieve
       description: Retrieve, update or delete working hours
       parameters:
       - in: path
@@ -1285,7 +1285,7 @@ paths:
                 $ref: '#/components/schemas/WorkingHours'
           description: ''
     put:
-      operationId: v1_v1_staff_working_hours_update
+      operationId: v1_staff_working_hours_update
       description: Retrieve, update or delete working hours
       parameters:
       - in: path
@@ -1319,7 +1319,7 @@ paths:
                 $ref: '#/components/schemas/WorkingHours'
           description: ''
     patch:
-      operationId: v1_v1_staff_working_hours_partial_update
+      operationId: v1_staff_working_hours_partial_update
       description: Retrieve, update or delete working hours
       parameters:
       - in: path
@@ -1352,7 +1352,7 @@ paths:
                 $ref: '#/components/schemas/WorkingHours'
           description: ''
     delete:
-      operationId: v1_v1_staff_working_hours_destroy
+      operationId: v1_staff_working_hours_destroy
       description: Retrieve, update or delete working hours
       parameters:
       - in: path

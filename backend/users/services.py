@@ -28,13 +28,18 @@ class LineAuthService:
         """
         try:
             headers = {
-                'Authorization': f'Bearer {access_token}',
+                'Authorization': f'Bearer {access_token}',  # used for profile API call
                 'Content-Type': 'application/json'
             }
             
             # Step 1: Verify the access token
             logger.info("Verifying LINE access token")
-            verify_response = requests.get(cls.LINE_VERIFY_TOKEN_URL, headers=headers, timeout=10)
+            # LINE verify API expects access_token as a query parameter
+            verify_response = requests.get(
+                cls.LINE_VERIFY_TOKEN_URL,
+                params={"access_token": access_token},
+                timeout=10,
+            )
             
             if verify_response.status_code != 200:
                 logger.error(f"LINE token verification failed: {verify_response.status_code} - {verify_response.text}")

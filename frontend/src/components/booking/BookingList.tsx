@@ -1,5 +1,5 @@
 import React from 'react';
-import { useV1V1BookingsList } from '../../api/generated';
+import { useV1BookingsList } from '../../api/generated';
 import { BookingList as BookingListType } from '../../api/model';
 import LoadingSpinner from './LoadingSpinner';
 import ErrorDisplay from './ErrorDisplay';
@@ -10,7 +10,7 @@ const BookingList: React.FC = () => {
     isLoading, 
     error,
     refetch 
-  } = useV1V1BookingsList();
+  } = useV1BookingsList();
 
   // Format date for display
   const formatDate = (dateStr: string): string => {

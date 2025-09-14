@@ -6,7 +6,7 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type V1V1StaffServicesListParams = {
+export type V1StaffScheduleExceptionsListParams = {
 /**
  * A page number within the paginated result set.
  */

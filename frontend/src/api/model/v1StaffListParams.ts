@@ -6,7 +6,9 @@
  * OpenAPI spec version: 1.0.0
  */
 
+export type V1StaffListParams = {
 /**
- * Unspecified response body
+ * A page number within the paginated result set.
  */
-export type V1V1BookingsTimeSlotsRetrieve200 = {[key: string]: unknown};
+page?: number;
+};

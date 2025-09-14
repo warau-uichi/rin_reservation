@@ -117,9 +117,8 @@
 `.env` ファイルを作成（または既存のものを編集）：
 
 ```bash
-# LINE API 設定（LINE MINI App チャンネルから取得）
-LINE_CHANNEL_ACCESS_TOKEN=your_channel_access_token_here
-LINE_CHANNEL_SECRET=your_channel_secret_here
+# LINE Login 設定（LINE Developers Console の Login チャンネルから取得）
+LINE_LOGIN_CHANNEL_ID=your-line-login-channel-id
 
 # データベース設定
 DATABASE_URL=postgresql://postgres:postgres@db:5432/acupuncture_booking

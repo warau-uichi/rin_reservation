@@ -6,7 +6,7 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type V1V1BookingsAvailabilityMatrixRetrieveParams = {
+export type V1BookingsAvailabilityMatrixRetrieveParams = {
 /**
  * End date for availability check (YYYY-MM-DD)
  */

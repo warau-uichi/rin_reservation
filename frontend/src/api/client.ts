@@ -1,6 +1,10 @@
 import axios, { AxiosRequestConfig } from 'axios';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+// In development, use relative paths to leverage CRA proxy and avoid CORS
+const API_BASE_URL =
+  process.env.NODE_ENV === 'development'
+    ? ''
+    : (process.env.REACT_APP_API_URL || '');
 
 // Create axios instance with JWT authentication
 const apiClient = axios.create({
@@ -50,13 +54,17 @@ apiClient.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    // Do not attempt refresh on auth endpoints
+    const url = (originalRequest?.url || '') as string;
+    const isAuthEndpoint = url.includes('/api/v1/auth/line-login/') || url.includes('/api/v1/auth/token/');
+
+    if (error.response?.status === 401 && !originalRequest._retry && !isAuthEndpoint) {
       originalRequest._retry = true;
 
       const refreshToken = getRefreshToken();
       if (refreshToken) {
         try {
-          const response = await axios.post(`${API_BASE_URL}/api/v1/v1/auth/token/refresh/`, {
+          const response = await axios.post(`${API_BASE_URL}/api/v1/auth/token/refresh/`, {
             refresh: refreshToken,
           });
 

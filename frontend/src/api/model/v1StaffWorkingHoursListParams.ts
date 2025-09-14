@@ -6,9 +6,9 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type V1V1ServicesAvailableStaffListParams = {
+export type V1StaffWorkingHoursListParams = {
 /**
- * Service ID to get available staff for
+ * A page number within the paginated result set.
  */
-service_id: string;
+page?: number;
 };

@@ -35,14 +35,13 @@ make setup
 
 ```bash
 # LINE API Configuration
-LINE_CHANNEL_ACCESS_TOKEN=your-line-channel-access-token
-LINE_CHANNEL_SECRET=your-line-channel-secret
 LINE_LOGIN_CHANNEL_ID=your-line-login-channel-id
-LINE_LOGIN_CHANNEL_SECRET=your-line-login-channel-secret
 
 # React/LIFF Configuration
 REACT_APP_LIFF_ID=your-liff-app-id
 ```
+
+注記: 現行のログイン実装では Messaging API 用の `LINE_CHANNEL_ACCESS_TOKEN` / `LINE_CHANNEL_SECRET` と `LINE_LOGIN_CHANNEL_SECRET` は使用していません（将来の機能追加で必要になる場合があります）。
 
 ### 4. サービスの起動
 

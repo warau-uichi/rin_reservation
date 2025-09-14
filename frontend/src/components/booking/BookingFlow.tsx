@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
-  useV1V1ServicesList,
-  useV1V1ServicesAvailableStaffList,
-  useV1V1BookingsAvailabilityMatrixRetrieve,
-  useV1V1BookingsCreate
+  useV1ServicesList,
+  useV1ServicesAvailableStaffList,
+  useV1BookingsAvailabilityMatrixRetrieve,
+  useV1BookingsCreate
 } from '../../api/generated';
 import { ServiceList, StaffList, Booking, BookingCreate } from '../../api/model';
 import ServiceSelection from './ServiceSelection';
@@ -46,7 +46,7 @@ const BookingFlow: React.FC = () => {
     isLoading: servicesLoading, 
     error: servicesError,
     refetch: refetchServices
-  } = useV1V1ServicesList({
+  } = useV1ServicesList({
     page: 1
   });
 
@@ -55,7 +55,7 @@ const BookingFlow: React.FC = () => {
     isLoading: staffLoading, 
     error: staffError,
     refetch: refetchStaff
-  } = useV1V1ServicesAvailableStaffList(
+  } = useV1ServicesAvailableStaffList(
     {
       service_id: selectedService?.id || '',
     },
@@ -71,7 +71,7 @@ const BookingFlow: React.FC = () => {
     isLoading: availabilityLoading, 
     error: availabilityError,
     refetch: refetchAvailability
-  } = useV1V1BookingsAvailabilityMatrixRetrieve(
+  } = useV1BookingsAvailabilityMatrixRetrieve(
     {
       service_id: selectedService?.id || '',
       start_date: startDate,
@@ -85,7 +85,7 @@ const BookingFlow: React.FC = () => {
     }
   );
 
-  const createBookingMutation = useV1V1BookingsCreate();
+  const createBookingMutation = useV1BookingsCreate();
 
   // Reset dependent selections when service changes
   useEffect(() => {

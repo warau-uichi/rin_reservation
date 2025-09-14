@@ -6,9 +6,13 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type V1V1ServicesListParams = {
+export type V1BookingsAvailableStaffRetrieveParams = {
 /**
- * A page number within the paginated result set.
+ * Service ID
  */
-page?: number;
+service_id: string;
+/**
+ * Start time for booking (ISO format)
+ */
+start_time: string;
 };

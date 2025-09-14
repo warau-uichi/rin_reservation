@@ -65,11 +65,19 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       // Get LINE access token
       const accessToken = liff.getAccessToken();
       if (!accessToken) {
-        throw new Error('No access token available');
+        console.warn('LIFF access token is not available yet. Triggering login.');
+        // Attempt to trigger login to acquire access token
+        if (!liff.isLoggedIn()) {
+          liff.login();
+          return;
+        }
+        // If already logged in but token missing, avoid loop; surface error and stop
+        setIsLoading(false);
+        return;
       }
 
       // Send LINE access token to backend for JWT authentication
-      const response = await apiClient.post('/api/v1/v1/auth/auth/line-login/', {
+      const response = await apiClient.post('/api/v1/auth/line-login/', {
         access_token: accessToken,
       });
 
@@ -83,7 +91,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setIsAuthenticated(true);
     } catch (error) {
       console.error('Authentication failed:', error);
-      await logout();
+      // Avoid immediate logout/login loop; clear local tokens only
+      clearTokens();
     } finally {
       setIsLoading(false);
     }
@@ -125,7 +134,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const refreshUser = async () => {
     try {
-      const response = await apiClient.get('/api/v1/v1/auth/auth/me/');
+      const response = await apiClient.get('/api/v1/auth/me/');
       setUser(response.data);
     } catch (error) {
       console.error('Failed to refresh user:', error);

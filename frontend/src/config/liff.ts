@@ -7,4 +7,5 @@ export const LIFF_CONFIG = {
 // LIFF initialization options
 export const LIFF_INIT_OPTIONS = {
   withLoginOnExternalBrowser: true,
+  scope: ['profile', 'openid'],
 };
