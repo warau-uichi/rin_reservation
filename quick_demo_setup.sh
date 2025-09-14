@@ -45,49 +45,49 @@ if ! docker info > /dev/null 2>&1; then
 fi
 print_success "Docker daemon is running"
 
-# Check if .env file exists
-if [ ! -f ".env" ]; then
-    print_warning ".env file not found. Creating template..."
-    cat > .env << EOF
-# バックエンド設定
-# LINE Login 用の Channel ID（LINE Developers Console で取得）
-LINE_LOGIN_CHANNEL_ID=your-line-login-channel-id
+# Ensure backend/.env exists (docker-compose reads env_file from here)
+if [ ! -f "backend/.env" ]; then
+    print_warning "backend/.env file not found. Creating template..."
+    mkdir -p backend
+    cat > backend/.env << EOF
+# Backend service environment variables
 
-# データベース設定
+# Django
+DEBUG=1
+SECRET_KEY=demo-secret-key-for-development-only
+ALLOWED_HOSTS=localhost,127.0.0.1,backend
+
+# Database
 DATABASE_URL=postgresql://postgres:postgres@db:5432/acupuncture_booking
 
-# Redis設定
+# Redis / Celery
 REDIS_URL=redis://redis:6379/0
 CELERY_BROKER_URL=redis://redis:6379/0
 CELERY_RESULT_BACKEND=redis://redis:6379/0
 
-# Django設定
-DEBUG=1
-SECRET_KEY=demo-secret-key-for-development-only
-ALLOWED_HOSTS=localhost,127.0.0.1
-
-# CORS設定（ngrok使用時は追加で設定が必要）
+# CORS（ngrok使用時は HTTPS のフロントURLを追加）
 CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+
+# LINE Login（必須）
+LINE_LOGIN_CHANNEL_ID=your-line-login-channel-id
 EOF
-    print_warning "Please update .env file with your LINE Login Channel ID"
+    print_warning "Please update backend/.env with your LINE Login Channel ID"
     print_warning "For HTTPS demo, add your ngrok URL to ALLOWED_HOSTS and CORS_ALLOWED_ORIGINS"
 fi
 
-# Check if frontend .env file exists
+# Ensure frontend/.env exists
 if [ ! -f "frontend/.env" ]; then
     print_warning "frontend/.env file not found. Creating template..."
     cat > frontend/.env << EOF
-# API設定（ngrok使用時はHTTPS URLに変更）
-REACT_APP_API_URL=http://localhost:8000
-
 # LIFF設定 (LINE MINI App チャンネルで取得)
-REACT_APP_LIFF_ID=2006843160-VKJwLEZD
+REACT_APP_LIFF_ID=your-liff-id
 
 # 環境設定
 REACT_APP_ENV=development
+CHOKIDAR_USEPOLLING=true
+DOCKER_ENV=true
 EOF
-    print_warning "Please update frontend/.env file with your LIFF ID from LINE MINI App channel"
-    print_warning "For HTTPS demo, update REACT_APP_API_URL to your ngrok API URL"
+    print_warning "Please update frontend/.env with your LIFF ID from LINE MINI App channel"
 fi
 
 # Start Docker Compose services
@@ -197,7 +197,7 @@ echo ""
 echo "📱 LINE MINI App として動作確認するには:"
 echo "   1. LINE_SETUP_GUIDE.md を参照してLINE MINI App チャンネルを作成"
 echo "   2. ngrok でHTTPS環境を構築: ngrok http 3000"
-echo "   3. .env と frontend/.env ファイルに認証情報とngrok URLを設定"
+echo "   3. backend/.env と frontend/.env に認証情報を設定（必要に応じて ngrok URL を追加）"
 echo "   4. LIFF の Endpoint URL にngrok URLを設定"
 echo "   5. LINEアプリでLIFF URLを開いて動作確認"
 echo ""
@@ -221,12 +221,12 @@ echo "   - 環境変数にngrok URLを追加"
 echo ""
 
 # Check if LINE credentials are set
-if grep -q "your-line-login-channel-id" .env; then
+if grep -q "your-line-login-channel-id" backend/.env; then
     print_warning "⚠️  LINE MINI App として動作確認するには .env ファイルの設定が必要です"
     echo "   LINE_SETUP_GUIDE.md を参照してLINE MINI App チャンネルを作成してください"
 fi
 
-if grep -q "liff-xxxxxxxxx" frontend/.env; then
+if grep -q "REACT_APP_LIFF_ID=your" frontend/.env; then
     print_warning "⚠️  LIFF機能を使用するには frontend/.env ファイルの設定が必要です"
     echo "   LINE_SETUP_GUIDE.md を参照してLIFF IDを取得してください"
 fi
