@@ -57,10 +57,38 @@ class BookingDetailView(generics.RetrieveUpdateDestroyAPIView):
     def get_queryset(self):
         return Booking.objects.filter(user=self.request.user)
     
-    def perform_destroy(self, instance):
-        # Instead of deleting, mark as cancelled
+    def update(self, request, *args, **kwargs):
+        """Allow changing a booking only until 24 hours before start_time."""
+        instance = self.get_object()
+        if not instance.can_be_cancelled():
+            return Response(
+                {"error": "変更期限を過ぎています。予約の変更はできません。"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        return super().update(request, *args, **kwargs)
+
+    def partial_update(self, request, *args, **kwargs):
+        """Allow partial updates only until 24 hours before start_time."""
+        instance = self.get_object()
+        if not instance.can_be_cancelled():
+            return Response(
+                {"error": "変更期限を過ぎています。予約の変更はできません。"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        return super().partial_update(request, *args, **kwargs)
+
+    def destroy(self, request, *args, **kwargs):
+        """Cancel a booking if within cancellation window; otherwise return 400."""
+        instance = self.get_object()
+        if not instance.can_be_cancelled():
+            return Response(
+                {"error": "キャンセル期限を過ぎています。キャンセルできません。"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        # Mark as cancelled instead of hard delete
         instance.status = 'cancelled'
-        instance.save()
+        instance.save(update_fields=['status'])
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 @extend_schema(

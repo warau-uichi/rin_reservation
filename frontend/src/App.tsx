@@ -7,6 +7,7 @@ import Layout from './components/layout/Layout';
 import Dashboard from './components/dashboard/Dashboard';
 import BookingFlow from './components/booking/BookingFlow';
 import BookingList from './components/booking/BookingList';
+import BookingDetail from './components/booking/BookingDetail';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import './App.css';
 
@@ -64,6 +65,16 @@ function App() {
                     <ProtectedRoute>
                       <Layout>
                         <BookingList />
+                      </Layout>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/bookings/:id"
+                  element={
+                    <ProtectedRoute>
+                      <Layout>
+                        <BookingDetail />
                       </Layout>
                     </ProtectedRoute>
                   }
