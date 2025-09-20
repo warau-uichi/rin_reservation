@@ -40,6 +40,8 @@ services:
     env_file:
       - env/shared.env
       - backend/.env
+    environment:
+      RUN_MIGRATIONS: "true"
     ports:
       - "8000:8000"
     volumes:
@@ -61,6 +63,8 @@ services:
     env_file:
       - env/shared.env
       - backend/.env
+    environment:
+      RUN_MIGRATIONS: "false"
     volumes:
       - ./backend:/app
       - /app/venv
@@ -80,6 +84,8 @@ services:
     env_file:
       - env/shared.env
       - backend/.env
+    environment:
+      RUN_MIGRATIONS: "false"
     volumes:
       - ./backend:/app
       - /app/venv

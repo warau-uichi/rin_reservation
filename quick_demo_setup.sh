@@ -137,17 +137,6 @@ fi
 print_status "Waiting for services to fully initialize..."
 sleep 10
 
-# Run database migrations
-print_status "Running database migrations..."
-docker-compose exec -T backend python manage.py migrate
-
-if [ $? -eq 0 ]; then
-    print_success "Database migrations completed"
-else
-    print_error "Database migrations failed"
-    exit 1
-fi
-
 # Create demo data
 print_status "Creating demo data..."
 docker-compose exec -T backend python /app/setup_demo_data.py
