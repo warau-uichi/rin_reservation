@@ -61,6 +61,12 @@ const AvailabilityMatrix: React.FC<AvailabilityMatrixProps> = ({
     return true;
   };
 
+  const isAfterCutoff = (date: string, startTime: string): boolean => {
+    const slotDateTime = new Date(`${date}T${startTime}`);
+    const cutoff = Date.now() + 60 * 60 * 1000; // require 1 hour lead time
+    return slotDateTime.getTime() >= cutoff;
+  };
+
   // Get the slots that would be occupied by this service
   const getOccupiedSlots = (date: string, startTime: string): string[] => {
     const startIndex = timeSlots.indexOf(startTime);
@@ -148,7 +154,8 @@ const AvailabilityMatrix: React.FC<AvailabilityMatrixProps> = ({
                 </td>
                 {dates.map((date) => {
                   const slot = matrix[date]?.[time];
-                  const canBook = canAccommodateService(date, time);
+                  const meetsCutoff = isAfterCutoff(date, time);
+                  const canBook = meetsCutoff && canAccommodateService(date, time);
                   const occupiedSlots = getOccupiedSlots(date, time);
                   const isSelected = selectedDate === date && selectedTime === time;
                   const isOccupiedBySelection = selectedDate === date && selectedTime && 
@@ -163,11 +170,13 @@ const AvailabilityMatrix: React.FC<AvailabilityMatrixProps> = ({
                             ? 'bg-blue-500 text-white ring-2 ring-blue-300'
                             : isOccupiedBySelection
                             ? 'bg-blue-100 text-blue-700 border border-blue-300'
+                            : !slot || !slot.available
+                            ? 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
+                            : !meetsCutoff
+                            ? 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
                             : canBook
                             ? 'bg-green-100 text-green-800 hover:bg-green-200 border border-green-300'
-                            : slot?.available
-                            ? 'bg-yellow-100 text-yellow-800 border border-yellow-300'
-                            : 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
+                            : 'bg-yellow-100 text-yellow-800 border border-yellow-300'
                           }
                         `}
                         onClick={() => {
@@ -181,6 +190,8 @@ const AvailabilityMatrix: React.FC<AvailabilityMatrixProps> = ({
                             ? '利用不可'
                             : !slot.available
                             ? '予約済み'
+                            : !meetsCutoff
+                            ? '予約の受付は開始1時間前までです'
                             : !canBook
                             ? `${service.duration}分のサービスには時間が不足しています`
                             : `予約可能 (${slot.staff.length}名のスタッフが対応可能)`
@@ -189,6 +200,8 @@ const AvailabilityMatrix: React.FC<AvailabilityMatrixProps> = ({
                         {!slot
                           ? '×'
                           : !slot.available
+                          ? '×'
+                          : !meetsCutoff
                           ? '×'
                           : canBook
                           ? '○'
