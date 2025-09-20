@@ -163,9 +163,14 @@ const BookingList: React.FC = () => {
                     </div>
                   </div>
                 </div>
-                
-                {canCancel && (
-                  <div className="mt-4 pt-4 border-t border-gray-200 flex space-x-3">
+                <div className="mt-4 pt-4 border-t border-gray-200 flex space-x-3">
+                  <button
+                    onClick={() => navigate(`/bookings/${booking.id}`)}
+                    className="text-sm font-medium text-blue-600 hover:text-blue-500"
+                  >
+                    詳細
+                  </button>
+                  {canCancel && (
                     <button
                       onClick={async () => {
                         if (!window.confirm('この予約をキャンセルしますか？')) return;
@@ -189,8 +194,8 @@ const BookingList: React.FC = () => {
                     >
                       キャンセル
                     </button>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             );
           })}
