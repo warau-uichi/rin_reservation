@@ -1,6 +1,21 @@
 import uuid
 from django.db import models
 from datetime import time
+from enum import Enum
+
+
+class StaffRole(Enum):
+    ADMIN = 'admin'
+    STAFF = 'staff'
+
+    @classmethod
+    def choices(cls):
+        return [(member.value, member.name.title()) for member in cls]
+
+
+class StaffGroup(Enum):
+    ADMIN = 'staff_admin'
+    MEMBER = 'staff_member'
 
 
 class Staff(models.Model):
@@ -8,11 +23,19 @@ class Staff(models.Model):
     Staff model representing acupuncture practitioners
     """
     ROLE_CHOICES = [
-        ('admin', 'Admin'),
-        ('staff', 'Staff'),
+        (StaffRole.ADMIN.value, 'Admin'),
+        (StaffRole.STAFF.value, 'Staff'),
     ]
     
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.OneToOneField(
+        'users.User',
+        on_delete=models.CASCADE,
+        related_name='staff_profile',
+        null=True,
+        blank=True,
+        verbose_name='ユーザーアカウント'
+    )
     name = models.CharField(max_length=100, verbose_name='スタッフ名')
     email = models.EmailField(verbose_name='メールアドレス')
     role = models.CharField(

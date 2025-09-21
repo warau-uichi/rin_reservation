@@ -6,6 +6,7 @@ from .serializers import (
     StaffSerializer, StaffListSerializer, StaffServiceSerializer,
     TimeSlotSettingsSerializer, WorkingHoursSerializer, StaffScheduleExceptionSerializer
 )
+from .permissions import IsStaffMember, IsStaffAdmin
 
 
 class StaffListCreateView(generics.ListCreateAPIView):
@@ -14,7 +15,7 @@ class StaffListCreateView(generics.ListCreateAPIView):
     """
     queryset = Staff.objects.filter(is_active=True)
     serializer_class = StaffSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsStaffAdmin]
     
     def get_serializer_class(self):
         if self.request.method == 'GET':
@@ -28,7 +29,7 @@ class StaffDetailView(generics.RetrieveUpdateDestroyAPIView):
     """
     queryset = Staff.objects.all()
     serializer_class = StaffSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsStaffAdmin]
 
 
 class StaffServiceListCreateView(generics.ListCreateAPIView):
@@ -37,7 +38,7 @@ class StaffServiceListCreateView(generics.ListCreateAPIView):
     """
     queryset = StaffService.objects.filter(is_active=True)
     serializer_class = StaffServiceSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsStaffAdmin]
 
 
 class StaffServiceDetailView(generics.RetrieveUpdateDestroyAPIView):
@@ -46,7 +47,7 @@ class StaffServiceDetailView(generics.RetrieveUpdateDestroyAPIView):
     """
     queryset = StaffService.objects.all()
     serializer_class = StaffServiceSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsStaffAdmin]
 
 
 class TimeSlotSettingsListCreateView(generics.ListCreateAPIView):
@@ -55,7 +56,7 @@ class TimeSlotSettingsListCreateView(generics.ListCreateAPIView):
     """
     queryset = TimeSlotSettings.objects.all()
     serializer_class = TimeSlotSettingsSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsStaffMember]
 
 
 class TimeSlotSettingsDetailView(generics.RetrieveUpdateDestroyAPIView):
@@ -64,7 +65,7 @@ class TimeSlotSettingsDetailView(generics.RetrieveUpdateDestroyAPIView):
     """
     queryset = TimeSlotSettings.objects.all()
     serializer_class = TimeSlotSettingsSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsStaffMember]
 
 
 class WorkingHoursListCreateView(generics.ListCreateAPIView):
@@ -73,7 +74,7 @@ class WorkingHoursListCreateView(generics.ListCreateAPIView):
     """
     queryset = WorkingHours.objects.filter(is_active=True)
     serializer_class = WorkingHoursSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsStaffMember]
 
 
 class WorkingHoursDetailView(generics.RetrieveUpdateDestroyAPIView):
@@ -82,7 +83,7 @@ class WorkingHoursDetailView(generics.RetrieveUpdateDestroyAPIView):
     """
     queryset = WorkingHours.objects.all()
     serializer_class = WorkingHoursSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsStaffMember]
 
 
 class StaffScheduleExceptionListCreateView(generics.ListCreateAPIView):
