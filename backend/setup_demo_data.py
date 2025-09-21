@@ -16,15 +16,47 @@ sys.path.append('/app')
 django.setup()
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
 from services.models import Service
-from staff.models import Staff, StaffService, TimeSlotSettings, WorkingHours
+from staff.models import Staff, StaffService, TimeSlotSettings, WorkingHours, StaffRole, StaffGroup
 from bookings.models import Booking
 
 User = get_user_model()
 
+def ensure_staff_groups():
+    """Ensure staff-related auth groups exist."""
+    for group in StaffGroup:
+        Group.objects.get_or_create(name=group.value)
+
+
+def ensure_staff_user(staff_info):
+    """Create or update a Django user for staff demo account."""
+    username = staff_info['email'].split('@')[0]
+    user_defaults = {
+        'display_name': staff_info['name'],
+        'email': staff_info['email'],
+        'registration_source': 'staff',
+        'line_user_id': f"staff_demo_{username}",
+    }
+    user, created = User.objects.get_or_create(
+        username=username,
+        defaults={
+            **user_defaults,
+            'password': 'pbkdf2_sha256$260000$demo$8mPzOjcyZJMZc4bzBgwE12XW9JJj/elJgo7iGXDbk64=',  # 'password123'
+        }
+    )
+    if not created:
+        for key, value in user_defaults.items():
+            setattr(user, key, value)
+        user.save(update_fields=list(user_defaults.keys()))
+    return user
+
+
 def create_demo_data():
     """Create comprehensive demo data for testing"""
     print("🔧 Creating demo data for LINE authentication testing...")
+
+    ensure_staff_groups()
     
     # 1. Create TimeSlotSettings
     time_settings, created = TimeSlotSettings.objects.get_or_create(
@@ -109,10 +141,18 @@ def create_demo_data():
     
     staff_members = []
     for staff_info in staff_data:
+        staff_user = ensure_staff_user(staff_info)
         staff, created = Staff.objects.get_or_create(
             email=staff_info['email'],
-            defaults=staff_info
+            defaults={
+                **staff_info,
+                'user': staff_user,
+            }
         )
+        if not created and staff.user != staff_user:
+            staff.user = staff_user
+            staff.role = staff_info['role']
+            staff.save(update_fields=['user', 'role'])
         staff_members.append(staff)
         print(f"👨‍⚕️ Staff '{staff.name}': {'Created' if created else 'Updated'}")
     
