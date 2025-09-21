@@ -2,9 +2,10 @@ from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
-from rest_framework.authtoken.models import Token
 from drf_spectacular.utils import extend_schema, OpenApiResponse
 from django.contrib.auth import get_user_model
+from rest_framework_simplejwt.tokens import RefreshToken
+from django.contrib.auth import authenticate
 
 from .serializers import (
     LineLoginSerializer, 
@@ -12,6 +13,7 @@ from .serializers import (
     UserSerializer
 )
 from .services import LineAuthService
+from staff.models import StaffGroup
 
 User = get_user_model()
 
@@ -136,4 +138,58 @@ def logout(request):
         )
 
 
+@extend_schema(
+    responses={
+        200: OpenApiResponse(
+            response=JWTTokenSerializer,
+            description="Staff authentication successful"
+        ),
+        400: OpenApiResponse(description="Invalid credentials"),
+        403: OpenApiResponse(description="User is not a staff member"),
+    },
+    summary="Staff Login",
+    description="Authenticate staff user with email/username and return JWT token pair"
+)
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def staff_login(request):
+    """Authenticate staff users using username/email and password."""
+    identifier = request.data.get('username') or request.data.get('email')
+    password = request.data.get('password')
 
+    if not identifier or not password:
+        return Response(
+            {'error': 'username/email and password are required'},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    user = authenticate(request, username=identifier, password=password)
+    if not user:
+        # fallback: try email lookup if authenticate didn't use email field
+        try:
+            user_obj = User.objects.get(email=identifier)
+            user = authenticate(request, username=user_obj.username, password=password)
+        except User.DoesNotExist:
+            user = None
+
+    if not user:
+        return Response(
+            {'error': 'Invalid credentials'},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    # Ensure user is associated with staff profile or group
+    if not user.is_superuser and not StaffGroup.user_in_staff_groups(user):
+        return Response(
+            {'error': 'User is not authorized as staff'},
+            status=status.HTTP_403_FORBIDDEN,
+        )
+
+    refresh = RefreshToken.for_user(user)
+    data = {
+        'access': str(refresh.access_token),
+        'refresh': str(refresh),
+        'user': UserSerializer(user).data,
+    }
+
+    return Response(data, status=status.HTTP_200_OK)

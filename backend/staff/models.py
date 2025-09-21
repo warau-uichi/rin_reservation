@@ -17,6 +17,19 @@ class StaffGroup(Enum):
     ADMIN = 'staff_admin'
     MEMBER = 'staff_member'
 
+    @classmethod
+    def values(cls):
+        return [member.value for member in cls]
+
+    @classmethod
+    def user_in_staff_groups(cls, user) -> bool:
+        return user.groups.filter(name__in=cls.values()).exists()
+
+    @classmethod
+    def user_in_group(cls, user, group) -> bool:
+        group_name = group.value if isinstance(group, cls) else group
+        return user.groups.filter(name=group_name).exists()
+
 
 class Staff(models.Model):
     """

@@ -10,6 +10,7 @@ app_name = 'users'
 urlpatterns = [
     # JWT Authentication
     path('line-login/', views.line_login, name='line-login'),
+    path('staff-login/', views.staff_login, name='staff-login'),
     path('me/', views.current_user, name='current-user'),
     path('logout/', views.logout, name='logout'),
     

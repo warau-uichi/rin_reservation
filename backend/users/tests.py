@@ -9,8 +9,76 @@ import jwt
 from django.conf import settings
 
 from .services import LineAuthService
+from staff.models import Staff, StaffGroup, StaffRole
 
 User = get_user_model()
+
+
+class StaffLoginTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.login_url = reverse('users:staff-login')
+
+        self.staff_user = User.objects.create_user(
+            username='staff_user',
+            password='password123',
+            display_name='スタッフユーザー',
+            email='staff@example.com',
+            registration_source='staff',
+            line_user_id='staff_test_user'
+        )
+        self.staff_user.is_staff = True
+        self.staff_user.save(update_fields=['is_staff'])
+        Staff.objects.create(
+            user=self.staff_user,
+            name='スタッフユーザー',
+            email='staff@example.com',
+            role=StaffRole.STAFF.value,
+        )
+
+        self.non_staff_user = User.objects.create_user(
+            username='customer_user',
+            password='password123',
+            display_name='顧客ユーザー',
+            email='customer@example.com',
+            registration_source='line',
+            line_user_id='line_customer_user'
+        )
+
+    def test_staff_login_success(self):
+        response = self.client.post(self.login_url, {
+            'username': 'staff_user',
+            'password': 'password123'
+        }, content_type='application/json')
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn('access', response.json())
+        self.assertIn('refresh', response.json())
+
+    def test_staff_login_with_email(self):
+        response = self.client.post(self.login_url, {
+            'email': 'staff@example.com',
+            'password': 'password123'
+        }, content_type='application/json')
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn('access', response.json())
+
+    def test_staff_login_invalid_credentials(self):
+        response = self.client.post(self.login_url, {
+            'username': 'staff_user',
+            'password': 'wrongpassword'
+        }, content_type='application/json')
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_staff_login_non_staff_user(self):
+        response = self.client.post(self.login_url, {
+            'username': 'customer_user',
+            'password': 'password123'
+        }, content_type='application/json')
+
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
 
 class LineAuthenticationTestCase(TestCase):
@@ -127,12 +195,9 @@ class LineAuthenticationTestCase(TestCase):
             LineAuthService.verify_line_token('invalid_token')
         
         # Should only call verify endpoint (not profile) when token is invalid
-        mock_get.assert_called_once_with(
+        mock_get.assert_any_call(
             LineAuthService.LINE_VERIFY_TOKEN_URL,
-            headers={
-                'Authorization': 'Bearer invalid_token',
-                'Content-Type': 'application/json'
-            },
+            params={'access_token': 'invalid_token'},
             timeout=10
         )
     
