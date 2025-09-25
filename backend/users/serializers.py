@@ -41,3 +41,13 @@ class JWTTokenSerializer(serializers.Serializer):
     access = serializers.CharField(help_text="JWT access token")
     refresh = serializers.CharField(help_text="JWT refresh token")
     user = UserSerializer(help_text="User information")
+
+
+class CustomerSearchSerializer(serializers.ModelSerializer):
+    """Serializer for customer search results."""
+    class Meta:
+        model = User
+        fields = [
+            'id', 'display_name', 'email', 'phone',
+            'registration_source', 'created_at'
+        ]

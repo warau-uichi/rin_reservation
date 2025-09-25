@@ -9,7 +9,7 @@ import jwt
 from django.conf import settings
 
 from .services import LineAuthService
-from staff.models import Staff, StaffGroup, StaffRole
+from staff.models import Staff, StaffRole
 
 User = get_user_model()
 
@@ -79,6 +79,96 @@ class StaffLoginTests(TestCase):
         }, content_type='application/json')
 
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+
+
+class CustomerSearchApiTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.search_url = reverse('users:customer-search')
+
+        self.admin_user = User.objects.create_user(
+            username='search_admin',
+            password='password123',
+            email='search_admin@example.com',
+            display_name='検索管理者',
+            registration_source='staff',
+            line_user_id='staff_placeholder_search_admin'
+        )
+        self.admin_user.is_staff = True
+        self.admin_user.save(update_fields=['is_staff'])
+        Staff.objects.create(
+            user=self.admin_user,
+            name='検索管理者',
+            email='search_admin@example.com',
+            role=StaffRole.ADMIN.value,
+        )
+        refresh = RefreshToken.for_user(self.admin_user)
+        self.client.defaults['HTTP_AUTHORIZATION'] = f'Bearer {str(refresh.access_token)}'
+
+        self.customer1 = User.objects.create(
+            display_name='田中 太郎',
+            email='tanaka@example.com',
+            phone='09012345678',
+            registration_source='phone',
+            line_user_id='customer_search_1'
+        )
+        self.customer2 = User.objects.create(
+            display_name='佐藤 花子',
+            email='sato@example.com',
+            phone='08098765432',
+            registration_source='line',
+            line_user_id='customer_search_2'
+        )
+        self.staff_customer = User.objects.create(
+            display_name='スタッフ ユーザー',
+            email='staff_customer@example.com',
+            registration_source='staff',
+            line_user_id='staff_placeholder_customer'
+        )
+        Staff.objects.create(
+            user=self.staff_customer,
+            name='スタッフユーザー',
+            email='staff_customer@example.com',
+            role=StaffRole.STAFF.value,
+        )
+
+    def test_search_returns_matching_customer(self):
+        response = self.client.get(self.search_url, {'query': '田中'})
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        results = response.json()
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0]['id'], str(self.customer1.id))
+
+    def test_search_excludes_staff_users(self):
+        response = self.client.get(self.search_url)
+        ids = {item['id'] for item in response.json()}
+        self.assertIn(str(self.customer1.id), ids)
+        self.assertIn(str(self.customer2.id), ids)
+        self.assertNotIn(str(self.staff_customer.id), ids)
+
+    def test_search_requires_staff_permission(self):
+        staff_header = self.client.defaults.pop('HTTP_AUTHORIZATION', None)
+        non_staff_user = User.objects.create_user(
+            username='nonstaff',
+            password='password123',
+            email='nonstaff@example.com',
+            display_name='顧客ユーザー',
+            registration_source='line',
+            line_user_id='customer_nonstaff'
+        )
+        refresh = RefreshToken.for_user(non_staff_user)
+        response = self.client.get(
+            self.search_url,
+            HTTP_AUTHORIZATION=f'Bearer {str(refresh.access_token)}'
+        )
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        if staff_header:
+            self.client.defaults['HTTP_AUTHORIZATION'] = staff_header
+
+    def test_search_limit_parameter(self):
+        response = self.client.get(self.search_url, {'limit': '1'})
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.json()), 1)
 
 
 class LineAuthenticationTestCase(TestCase):

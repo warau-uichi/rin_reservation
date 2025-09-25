@@ -6,14 +6,17 @@ from drf_spectacular.utils import extend_schema, OpenApiResponse
 from django.contrib.auth import get_user_model
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth import authenticate
+from django.db import models
 
 from .serializers import (
     LineLoginSerializer, 
     JWTTokenSerializer,
-    UserSerializer
+    UserSerializer,
+    CustomerSearchSerializer,
 )
 from .services import LineAuthService
 from staff.models import StaffGroup
+from staff.permissions import IsStaffMember
 
 User = get_user_model()
 
@@ -193,3 +196,37 @@ def staff_login(request):
     }
 
     return Response(data, status=status.HTTP_200_OK)
+
+
+@extend_schema(
+    responses={
+        200: OpenApiResponse(
+            response=CustomerSearchSerializer(many=True),
+            description="Customer search results"
+        ),
+        403: OpenApiResponse(description="User is not staff"),
+    },
+    summary="Customer Search",
+    description="Search customers by name, email, or phone"
+)
+@api_view(['GET'])
+@permission_classes([IsStaffMember])
+def customer_search(request):
+    query = request.query_params.get('query', '').strip()
+    try:
+        limit = int(request.query_params.get('limit', 20))
+    except (TypeError, ValueError):
+        limit = 20
+    limit = max(1, min(limit, 50))
+
+    qs = User.objects.filter(staff_profile__isnull=True)
+    if query:
+        qs = qs.filter(
+            models.Q(display_name__icontains=query)
+            | models.Q(email__icontains=query)
+            | models.Q(phone__icontains=query)
+        )
+
+    qs = qs.order_by('-created_at')[:limit]
+    serializer = CustomerSearchSerializer(qs, many=True)
+    return Response(serializer.data, status=status.HTTP_200_OK)
