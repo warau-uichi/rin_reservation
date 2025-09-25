@@ -170,6 +170,62 @@ class CustomerSearchApiTests(TestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(len(response.json()), 1)
 
+    def test_create_customer_success(self):
+        payload = {
+            'display_name': '新規顧客',
+            'email': 'newcustomer@example.com',
+            'phone': '07011112222',
+            'password': 'customerPass123'
+        }
+        response = self.client.post(
+            reverse('users:customer-create'),
+            data=json.dumps(payload),
+            content_type='application/json'
+        )
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        data = response.json()
+        self.assertEqual(data['display_name'], '新規顧客')
+        self.assertEqual(data['email'], 'newcustomer@example.com')
+        created_user = User.objects.get(email='newcustomer@example.com')
+        self.assertEqual(created_user.registration_source, 'phone')
+        self.assertTrue(created_user.check_password('customerPass123'))
+
+    def test_create_customer_requires_contact(self):
+        response = self.client.post(
+            reverse('users:customer-create'),
+            data=json.dumps({'display_name': '連絡先なし'}),
+            content_type='application/json'
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_create_customer_duplicate_email(self):
+        response = self.client.post(
+            reverse('users:customer-create'),
+            data=json.dumps({'display_name': '重複', 'email': 'tanaka@example.com'}),
+            content_type='application/json'
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_create_customer_permission_denied_for_non_staff(self):
+        self.client.defaults.pop('HTTP_AUTHORIZATION', None)
+        non_staff_user = User.objects.create_user(
+            username='nonstaff_create',
+            password='password123',
+            email='nonstaff_create@example.com',
+            display_name='顧客ユーザー',
+            registration_source='line',
+            line_user_id='customer_nonstaff_create'
+        )
+        refresh = RefreshToken.for_user(non_staff_user)
+        response = self.client.post(
+            reverse('users:customer-create'),
+            data=json.dumps({'display_name': '権限なし', 'email': 'noauth@example.com'}),
+            content_type='application/json',
+            HTTP_AUTHORIZATION=f'Bearer {str(refresh.access_token)}'
+        )
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.client.defaults['HTTP_AUTHORIZATION'] = f'Bearer {str(RefreshToken.for_user(self.admin_user).access_token)}'
+
 
 class LineAuthenticationTestCase(TestCase):
     """Test cases for LINE authentication"""

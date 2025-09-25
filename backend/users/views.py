@@ -13,6 +13,7 @@ from .serializers import (
     JWTTokenSerializer,
     UserSerializer,
     CustomerSearchSerializer,
+    CustomerCreateSerializer,
 )
 from .services import LineAuthService
 from staff.models import StaffGroup
@@ -230,3 +231,23 @@ def customer_search(request):
     qs = qs.order_by('-created_at')[:limit]
     serializer = CustomerSearchSerializer(qs, many=True)
     return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+@extend_schema(
+    request=CustomerCreateSerializer,
+    responses={
+        201: OpenApiResponse(response=CustomerCreateSerializer, description="Customer created"),
+        400: OpenApiResponse(description="Invalid data"),
+        403: OpenApiResponse(description="User is not staff"),
+    },
+    summary="Create Customer",
+    description="Create a new customer record for phone or walk-in reservations"
+)
+@api_view(['POST'])
+@permission_classes([IsStaffMember])
+def customer_create(request):
+    serializer = CustomerCreateSerializer(data=request.data)
+    if serializer.is_valid():
+        user = serializer.save()
+        return Response(CustomerSearchSerializer(user).data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
