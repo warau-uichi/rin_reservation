@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import liff from '@line/liff';
 import { LIFF_CONFIG, LIFF_INIT_OPTIONS } from '../config/liff';
-import { setTokens, clearTokens } from '../api/client';
+import { setTokens, clearTokens, getAccessToken } from '../api/client';
 import apiClient from '../api/client';
 
 interface User {
@@ -19,6 +19,7 @@ interface AuthContextType {
   isLoading: boolean;
   isLiffReady: boolean;
   login: () => Promise<void>;
+  staffLogin: (identifier: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
 }
@@ -37,41 +38,64 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   // Initialize LIFF
   useEffect(() => {
+    const bootstrapAuth = async () => {
+      setIsLoading(true);
+      const isStaffPath = window.location.pathname.startsWith('/staff');
+      const token = getAccessToken();
+
+      if (token) {
+        try {
+          const response = await apiClient.get('/api/v1/auth/me/');
+          setUser(response.data);
+          setIsAuthenticated(true);
+          return;
+        } catch (error) {
+          clearTokens();
+        }
+      }
+
+      if (isStaffPath) {
+        return;
+      }
+
+      await initializeLiff();
+    };
+
     const initializeLiff = async () => {
+      if (!LIFF_CONFIG.liffId) {
+        setIsLiffReady(false);
+        return;
+      }
+
       try {
         await liff.init({ liffId: LIFF_CONFIG.liffId, ...LIFF_INIT_OPTIONS });
         setIsLiffReady(true);
-        
-        // Check if user is already logged in
+
         if (liff.isLoggedIn()) {
           await handleLiffLogin();
-        } else {
-          setIsLoading(false);
         }
       } catch (error) {
         console.error('LIFF initialization failed:', error);
-        setIsLoading(false);
+        setIsLiffReady(false);
       }
     };
 
-    initializeLiff();
+    bootstrapAuth().finally(() => setIsLoading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleLiffLogin = async () => {
     try {
       setIsLoading(true);
-      
+
       // Get LINE access token
       const accessToken = liff.getAccessToken();
       if (!accessToken) {
         console.warn('LIFF access token is not available yet. Triggering login.');
-        // Attempt to trigger login to acquire access token
-        if (!liff.isLoggedIn()) {
+        // Attempt to trigger login only within LIFF client
+        if (liff.isInClient() && !liff.isLoggedIn()) {
           liff.login();
-          return;
         }
-        // If already logged in but token missing, avoid loop; surface error and stop
         setIsLoading(false);
         return;
       }
@@ -82,10 +106,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       });
 
       const { access, refresh, user: userData } = response.data;
-      
+
       // Store JWT tokens
       setTokens(access, refresh);
-      
+
       // Set user data
       setUser(userData);
       setIsAuthenticated(true);
@@ -113,6 +137,26 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     } catch (error) {
       console.error('Login failed:', error);
       throw error;
+    }
+  };
+
+  const staffLogin = async (identifier: string, password: string) => {
+    try {
+      setIsLoading(true);
+      const payload = identifier.includes('@')
+        ? { email: identifier, password }
+        : { username: identifier, password };
+
+      const response = await apiClient.post('/api/v1/auth/staff-login/', payload);
+      const { access, refresh, user: userData } = response.data;
+      setTokens(access, refresh);
+      setUser(userData);
+      setIsAuthenticated(true);
+    } catch (error) {
+      clearTokens();
+      throw error;
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -148,6 +192,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     isLoading,
     isLiffReady,
     login,
+     staffLogin,
     logout,
     refreshUser,
   };

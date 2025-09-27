@@ -2,6 +2,7 @@ import React, { Fragment } from 'react';
 import { Menu, Transition } from '@headlessui/react';
 import { UserIcon, ArrowRightOnRectangleIcon } from '@heroicons/react/24/outline';
 import { useAuth } from '../../contexts/AuthContext';
+import { Link } from 'react-router-dom';
 
 const Header: React.FC = () => {
   const { user, logout } = useAuth();
@@ -24,7 +25,15 @@ const Header: React.FC = () => {
             </h1>
           </div>
 
-          <div className="flex items-center">
+          <div className="flex items-center space-x-4">
+            {user?.registration_source === 'staff' && (
+              <Link
+                to="/staff/dashboard"
+                className="px-3 py-2 rounded-md text-sm font-medium text-green-700 bg-green-100 hover:bg-green-200"
+              >
+                スタッフダッシュボード
+              </Link>
+            )}
             <Menu as="div" className="ml-3 relative">
               <div>
                 <Menu.Button className="bg-white flex text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">

@@ -1,23 +1,22 @@
+from django.contrib.auth import authenticate, get_user_model
+from django.db import models
+from drf_spectacular.utils import OpenApiResponse, extend_schema
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
-from drf_spectacular.utils import extend_schema, OpenApiResponse
-from django.contrib.auth import get_user_model
 from rest_framework_simplejwt.tokens import RefreshToken
-from django.contrib.auth import authenticate
-from django.db import models
-
-from .serializers import (
-    LineLoginSerializer, 
-    JWTTokenSerializer,
-    UserSerializer,
-    CustomerSearchSerializer,
-    CustomerCreateSerializer,
-)
-from .services import LineAuthService
 from staff.models import StaffGroup
 from staff.permissions import IsStaffMember
+
+from .serializers import (
+    CustomerCreateSerializer,
+    CustomerSearchSerializer,
+    JWTTokenSerializer,
+    LineLoginSerializer,
+    UserSerializer,
+)
+from .services import LineAuthService
 
 User = get_user_model()
 
@@ -27,72 +26,67 @@ User = get_user_model()
     responses={
         200: OpenApiResponse(
             response=JWTTokenSerializer,
-            description="Authentication successful"
+            description="Authentication successful",
         ),
         400: OpenApiResponse(description="Invalid request data"),
         401: OpenApiResponse(description="Authentication failed"),
     },
     summary="LINE Login Authentication",
-    description="Authenticate user with LINE access token and return JWT token pair"
+    description="Authenticate user with LINE access token and return JWT token pair",
 )
-@api_view(['POST'])
+@api_view(["POST"])
 @permission_classes([AllowAny])
 def line_login(request):
-    """
-    Authenticate user with LINE access token and return JWT tokens
-    """
+    """Authenticate user with LINE access token and return JWT tokens"""
     serializer = LineLoginSerializer(data=request.data)
-    
+
     if not serializer.is_valid():
         return Response(
-            serializer.errors, 
-            status=status.HTTP_400_BAD_REQUEST
-        )
-    
-    access_token = serializer.validated_data['access_token']
-    
-    try:
-        user, tokens = LineAuthService.authenticate_line_user(access_token)
-        
-        response_data = {
-            'access': tokens['access'],
-            'refresh': tokens['refresh'],
-            'user': UserSerializer(user).data
-        }
-        
-        return Response(response_data, status=status.HTTP_200_OK)
-        
-    except Exception as e:
-        return Response(
-            {'error': str(e)}, 
-            status=status.HTTP_401_UNAUTHORIZED
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST,
         )
 
+    access_token = serializer.validated_data["access_token"]
+
+    try:
+        user, tokens = LineAuthService.authenticate_line_user(access_token)
+
+        response_data = {
+            "access": tokens["access"],
+            "refresh": tokens["refresh"],
+            "user": UserSerializer(user).data,
+        }
+
+        return Response(response_data, status=status.HTTP_200_OK)
+
+    except Exception as e:
+        return Response(
+            {"error": str(e)},
+            status=status.HTTP_401_UNAUTHORIZED,
+        )
 
 
 @extend_schema(
     responses={
         200: OpenApiResponse(
             response=UserSerializer,
-            description="User profile retrieved successfully"
+            description="User profile retrieved successfully",
         ),
         401: OpenApiResponse(description="Authentication required"),
     },
     summary="Get Current User Profile",
-    description="Get the current authenticated user's profile"
+    description="Get the current authenticated user's profile",
 )
-@api_view(['GET'])
+@api_view(["GET"])
 def current_user(request):
-    """
-    Get current authenticated user profile
-    """
+    """Get current authenticated user profile"""
     # Check if user is authenticated
     if not request.user.is_authenticated:
         return Response(
-            {'error': 'Authentication required'}, 
-            status=status.HTTP_401_UNAUTHORIZED
+            {"error": "Authentication required"},
+            status=status.HTTP_401_UNAUTHORIZED,
         )
-    
+
     serializer = UserSerializer(request.user)
     return Response(serializer.data)
 
@@ -103,42 +97,40 @@ def current_user(request):
         401: OpenApiResponse(description="Authentication required"),
     },
     summary="Logout",
-    description="Logout current user by blacklisting refresh token"
+    description="Logout current user by blacklisting refresh token",
 )
-@api_view(['POST'])
+@api_view(["POST"])
 def logout(request):
-    """
-    Logout user by blacklisting refresh token
-    """
+    """Logout user by blacklisting refresh token"""
     # Check if user is authenticated
     if not request.user.is_authenticated:
         return Response(
-            {'error': 'Authentication required'}, 
-            status=status.HTTP_401_UNAUTHORIZED
+            {"error": "Authentication required"},
+            status=status.HTTP_401_UNAUTHORIZED,
         )
-    
+
     try:
-        from rest_framework_simplejwt.tokens import RefreshToken
         from rest_framework_simplejwt.exceptions import TokenError
-        
+        from rest_framework_simplejwt.tokens import RefreshToken
+
         # Get refresh token from request body
-        refresh_token = request.data.get('refresh')
-        
+        refresh_token = request.data.get("refresh")
+
         if refresh_token:
             try:
                 token = RefreshToken(refresh_token)
                 token.blacklist()
             except TokenError:
                 pass  # Token already invalid or blacklisted
-        
+
         return Response(
-            {'message': 'Successfully logged out'}, 
-            status=status.HTTP_200_OK
+            {"message": "Successfully logged out"},
+            status=status.HTTP_200_OK,
         )
     except Exception as e:
         return Response(
-            {'error': str(e)}, 
-            status=status.HTTP_400_BAD_REQUEST
+            {"error": str(e)},
+            status=status.HTTP_400_BAD_REQUEST,
         )
 
 
@@ -146,24 +138,28 @@ def logout(request):
     responses={
         200: OpenApiResponse(
             response=JWTTokenSerializer,
-            description="Staff authentication successful"
+            description="Staff authentication successful",
         ),
         400: OpenApiResponse(description="Invalid credentials"),
         403: OpenApiResponse(description="User is not a staff member"),
     },
     summary="Staff Login",
-    description="Authenticate staff user with email/username and return JWT token pair"
+    description="Authenticate staff user with email/username and return JWT token pair",
 )
-@api_view(['POST'])
+@api_view(["POST"])
 @permission_classes([AllowAny])
 def staff_login(request):
     """Authenticate staff users using username/email and password."""
-    identifier = request.data.get('username') or request.data.get('email')
-    password = request.data.get('password')
+    import logging
+
+    logging.warning(f"Staff login attempt with data: {request.data}")
+
+    identifier = request.data.get("username") or request.data.get("email")
+    password = request.data.get("password")
 
     if not identifier or not password:
         return Response(
-            {'error': 'username/email and password are required'},
+            {"error": "username/email and password are required"},
             status=status.HTTP_400_BAD_REQUEST,
         )
 
@@ -178,22 +174,22 @@ def staff_login(request):
 
     if not user:
         return Response(
-            {'error': 'Invalid credentials'},
+            {"error": "Invalid credentials"},
             status=status.HTTP_400_BAD_REQUEST,
         )
 
     # Ensure user is associated with staff profile or group
     if not user.is_superuser and not StaffGroup.user_in_staff_groups(user):
         return Response(
-            {'error': 'User is not authorized as staff'},
+            {"error": "User is not authorized as staff"},
             status=status.HTTP_403_FORBIDDEN,
         )
 
     refresh = RefreshToken.for_user(user)
     data = {
-        'access': str(refresh.access_token),
-        'refresh': str(refresh),
-        'user': UserSerializer(user).data,
+        "access": str(refresh.access_token),
+        "refresh": str(refresh),
+        "user": UserSerializer(user).data,
     }
 
     return Response(data, status=status.HTTP_200_OK)
@@ -203,19 +199,19 @@ def staff_login(request):
     responses={
         200: OpenApiResponse(
             response=CustomerSearchSerializer(many=True),
-            description="Customer search results"
+            description="Customer search results",
         ),
         403: OpenApiResponse(description="User is not staff"),
     },
     summary="Customer Search",
-    description="Search customers by name, email, or phone"
+    description="Search customers by name, email, or phone",
 )
-@api_view(['GET'])
+@api_view(["GET"])
 @permission_classes([IsStaffMember])
 def customer_search(request):
-    query = request.query_params.get('query', '').strip()
+    query = request.query_params.get("query", "").strip()
     try:
-        limit = int(request.query_params.get('limit', 20))
+        limit = int(request.query_params.get("limit", 20))
     except (TypeError, ValueError):
         limit = 20
     limit = max(1, min(limit, 50))
@@ -225,10 +221,10 @@ def customer_search(request):
         qs = qs.filter(
             models.Q(display_name__icontains=query)
             | models.Q(email__icontains=query)
-            | models.Q(phone__icontains=query)
+            | models.Q(phone__icontains=query),
         )
 
-    qs = qs.order_by('-created_at')[:limit]
+    qs = qs.order_by("-created_at")[:limit]
     serializer = CustomerSearchSerializer(qs, many=True)
     return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -236,18 +232,24 @@ def customer_search(request):
 @extend_schema(
     request=CustomerCreateSerializer,
     responses={
-        201: OpenApiResponse(response=CustomerCreateSerializer, description="Customer created"),
+        201: OpenApiResponse(
+            response=CustomerCreateSerializer,
+            description="Customer created",
+        ),
         400: OpenApiResponse(description="Invalid data"),
         403: OpenApiResponse(description="User is not staff"),
     },
     summary="Create Customer",
-    description="Create a new customer record for phone or walk-in reservations"
+    description="Create a new customer record for phone or walk-in reservations",
 )
-@api_view(['POST'])
+@api_view(["POST"])
 @permission_classes([IsStaffMember])
 def customer_create(request):
     serializer = CustomerCreateSerializer(data=request.data)
     if serializer.is_valid():
         user = serializer.save()
-        return Response(CustomerSearchSerializer(user).data, status=status.HTTP_201_CREATED)
+        return Response(
+            CustomerSearchSerializer(user).data,
+            status=status.HTTP_201_CREATED,
+        )
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
