@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     'staff',
     'bookings',
     'api',
+    'salons',
 ]
 
 MIDDLEWARE = [
