@@ -2,8 +2,8 @@
 
 ## 1. モデル・マイグレーション
 - [x] Salon モデルを追加し、初期データ（既存システム用のデフォルトサロン）を作成
-- [ ] Staff に `salon` を追加（1:1 所属）、既存データをデフォルトサロンへ割り当て、テスト更新
-- [ ] TimeSlotSettings に `salon` と `effective_from` を追加し、既存データを移行＋関連テスト更新
+- [x] Staff に `salon` を追加（1:1 所属）、既存データをデフォルトサロンへ割り当て、テスト更新
+- [x] TimeSlotSettings に `salon` と `effective_from` を追加し、既存データを移行＋関連テスト更新
 - [ ] WorkingHours に `effective_from` を追加（必要に応じてテンプレート機能対応）、テスト更新
 - [ ] Booking に `salon` を追加し、スタッフ経由で自動セット（マイグレーション＆テスト対応）
 
