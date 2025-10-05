@@ -1,7 +1,8 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
-from .models import Staff, StaffService, TimeSlotSettings, WorkingHours, StaffScheduleException, StaffRole
+from .models import Staff, StaffService, WorkingHours, StaffScheduleException, StaffRole
+from salons.models import Salon, TimeSlotSettings
 from services.serializers import ServiceListSerializer
 
 User = get_user_model()
@@ -22,13 +23,14 @@ class StaffSerializer(serializers.ModelSerializer):
     Serializer for Staff model
     """
     user_id = serializers.UUIDField(source='user.id', read_only=True)
+    salon = serializers.PrimaryKeyRelatedField(queryset=Salon.objects.all())
     display_name = serializers.CharField(write_only=True, required=False, allow_blank=True)
     password = serializers.CharField(write_only=True, required=False, allow_blank=True, style={'input_type': 'password'})
 
     class Meta:
         model = Staff
         fields = [
-            'id', 'user_id', 'name', 'email', 'role', 'is_active',
+            'id', 'user_id', 'salon', 'name', 'email', 'role', 'is_active',
             'display_name', 'password', 'created_at', 'updated_at'
         ]
         read_only_fields = ['id', 'user_id', 'created_at', 'updated_at']
@@ -146,8 +148,9 @@ class TimeSlotSettingsSerializer(serializers.ModelSerializer):
     class Meta:
         model = TimeSlotSettings
         fields = [
-            'id', 'slot_duration_minutes', 'business_start_time', 
-            'business_end_time', 'is_active', 'created_at', 'updated_at'
+            'id', 'salon', 'slot_duration_minutes', 'business_start_time',
+            'business_end_time', 'effective_from', 'is_active',
+            'created_at', 'updated_at'
         ]
         read_only_fields = ['id', 'created_at', 'updated_at']
 

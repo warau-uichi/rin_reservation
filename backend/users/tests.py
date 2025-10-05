@@ -10,6 +10,7 @@ from django.conf import settings
 
 from .services import LineAuthService
 from staff.models import Staff, StaffRole
+from salons.models import Salon
 
 User = get_user_model()
 
@@ -18,6 +19,7 @@ class StaffLoginTests(TestCase):
     def setUp(self):
         self.client = Client()
         self.login_url = reverse('users:staff-login')
+        self.salon = Salon.objects.create(name='ログインテストサロン')
 
         self.staff_user = User.objects.create_user(
             username='staff_user',
@@ -30,6 +32,7 @@ class StaffLoginTests(TestCase):
         self.staff_user.is_staff = True
         self.staff_user.save(update_fields=['is_staff'])
         Staff.objects.create(
+            salon=self.salon,
             user=self.staff_user,
             name='スタッフユーザー',
             email='staff@example.com',
@@ -85,6 +88,7 @@ class CustomerSearchApiTests(TestCase):
     def setUp(self):
         self.client = Client()
         self.search_url = reverse('users:customer-search')
+        self.salon = Salon.objects.create(name='検索テストサロン')
 
         self.admin_user = User.objects.create_user(
             username='search_admin',
@@ -97,6 +101,7 @@ class CustomerSearchApiTests(TestCase):
         self.admin_user.is_staff = True
         self.admin_user.save(update_fields=['is_staff'])
         Staff.objects.create(
+            salon=self.salon,
             user=self.admin_user,
             name='検索管理者',
             email='search_admin@example.com',
@@ -126,6 +131,7 @@ class CustomerSearchApiTests(TestCase):
             line_user_id='staff_placeholder_customer'
         )
         Staff.objects.create(
+            salon=self.salon,
             user=self.staff_customer,
             name='スタッフユーザー',
             email='staff_customer@example.com',

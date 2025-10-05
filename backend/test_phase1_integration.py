@@ -22,7 +22,8 @@ from django.utils import timezone
 import pytz
 
 from services.models import Service
-from staff.models import Staff, StaffService, TimeSlotSettings, WorkingHours
+from staff.models import Staff, StaffService, WorkingHours
+from salons.models import Salon, TimeSlotSettings
 from bookings.models import Booking
 from bookings.utils import get_availability_matrix, get_available_staff_for_service
 
@@ -89,21 +90,25 @@ class Phase1IntegrationTest:
         self.test_data['services'] = services
         
         # 3. Create Staff
+        salon = Salon.objects.create(name='テストサロン')
         staff_data = [
             {
                 'name': '田中先生',
                 'email': 'tanaka@example.com',
-                'role': 'staff'
+                'role': 'staff',
+                'salon': salon
             },
             {
                 'name': '佐藤先生',
                 'email': 'sato@example.com',
-                'role': 'admin'
+                'role': 'admin',
+                'salon': salon
             },
             {
                 'name': '山田先生',
                 'email': 'yamada@example.com',
-                'role': 'staff'
+                'role': 'staff',
+                'salon': salon
             }
         ]
         

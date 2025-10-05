@@ -23,9 +23,9 @@ from staff.models import (
     Staff,
     StaffGroup,
     StaffService,
-    TimeSlotSettings,
     WorkingHours,
 )
+from salons.models import Salon, TimeSlotSettings
 
 User = get_user_model()
 
@@ -65,13 +65,17 @@ def create_demo_data():
 
     ensure_staff_groups()
 
+    salon, _ = Salon.objects.get_or_create(name='デモサロン')
+
     # 1. Create TimeSlotSettings
     time_settings, created = TimeSlotSettings.objects.get_or_create(
+        salon=salon,
         is_active=True,
         defaults={
             "slot_duration_minutes": 30,
             "business_start_time": time(9, 0),
             "business_end_time": time(18, 0),
+            "effective_from": datetime.today().date(),
         },
     )
     print(f"⏰ Time settings: {'Created' if created else 'Already exists'}")
@@ -154,12 +158,16 @@ def create_demo_data():
             defaults={
                 **staff_info,
                 "user": staff_user,
+                "salon": salon,
             },
         )
         if not created and staff.user != staff_user:
             staff.user = staff_user
             staff.role = staff_info["role"]
             staff.save(update_fields=["user", "role"])
+        if staff.salon_id != salon.id:
+            staff.salon = salon
+            staff.save(update_fields=["salon"])
         staff_members.append(staff)
         print(f"👨‍⚕️ Staff '{staff.name}': {'Created' if created else 'Updated'}")
 

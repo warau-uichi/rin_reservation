@@ -41,6 +41,12 @@ class Staff(models.Model):
     ]
     
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    salon = models.ForeignKey(
+        'salons.Salon',
+        on_delete=models.CASCADE,
+        related_name='staff_members',
+        verbose_name='サロン'
+    )
     user = models.OneToOneField(
         'users.User',
         on_delete=models.CASCADE,
@@ -103,36 +109,6 @@ class StaffService(models.Model):
     
     def __str__(self):
         return f"{self.staff.name} - {self.service.name} (Level {self.skill_level})"
-
-
-class TimeSlotSettings(models.Model):
-    """
-    Time slot configuration for booking system (30-minute intervals)
-    """
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    slot_duration_minutes = models.IntegerField(
-        default=30, 
-        verbose_name='時間枠の単位（分）'
-    )
-    business_start_time = models.TimeField(
-        default=time(9, 0), 
-        verbose_name='営業開始時間'
-    )
-    business_end_time = models.TimeField(
-        default=time(18, 0), 
-        verbose_name='営業終了時間'
-    )
-    is_active = models.BooleanField(default=True, verbose_name='有効')
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name='作成日時')
-    updated_at = models.DateTimeField(auto_now=True, verbose_name='更新日時')
-    
-    class Meta:
-        verbose_name = '時間枠設定'
-        verbose_name_plural = '時間枠設定'
-        ordering = ['-created_at']
-    
-    def __str__(self):
-        return f"時間枠設定 ({self.slot_duration_minutes}分単位, {self.business_start_time}-{self.business_end_time})"
 
 
 class WorkingHours(models.Model):

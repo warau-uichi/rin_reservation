@@ -1,6 +1,7 @@
 from rest_framework import generics
 
-from .models import Staff, StaffService, TimeSlotSettings, WorkingHours, StaffScheduleException
+from .models import Staff, StaffService, WorkingHours, StaffScheduleException
+from salons.models import TimeSlotSettings
 from .serializers import (
     StaffSerializer, StaffListSerializer, StaffServiceSerializer,
     TimeSlotSettingsSerializer, WorkingHoursSerializer, StaffScheduleExceptionSerializer

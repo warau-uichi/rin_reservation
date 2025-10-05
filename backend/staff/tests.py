@@ -7,11 +7,13 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 from .models import Staff, StaffRole, StaffGroup
 from .permissions import IsStaffMember, IsStaffAdmin
+from salons.models import Salon
 
 
 class StaffSignalsTestCase(TestCase):
     def setUp(self):
         self.User = get_user_model()
+        self.salon = Salon.objects.create(name='テストサロン')
 
     def test_staff_admin_assignment_sets_group_and_flags(self):
         # NOTE: line_user_id は暫定値。Staff 登録時に User を自動生成する実装では
@@ -24,6 +26,7 @@ class StaffSignalsTestCase(TestCase):
         )
 
         Staff.objects.create(
+            salon=self.salon,
             user=user,
             name='管理者スタッフ',
             email='admin@example.com',
@@ -45,6 +48,7 @@ class StaffSignalsTestCase(TestCase):
         )
 
         staff = Staff.objects.create(
+            salon=self.salon,
             user=user,
             name='テストスタッフ',
             email='staff@example.com',
@@ -71,6 +75,7 @@ class StaffPermissionsTestCase(TestCase):
         self.factory = APIRequestFactory()
         self.member_group, _ = Group.objects.get_or_create(name=StaffGroup.MEMBER.value)
         self.admin_group, _ = Group.objects.get_or_create(name=StaffGroup.ADMIN.value)
+        self.salon = Salon.objects.create(name='テストサロン')
 
     def _make_request(self, user):
         request = self.factory.get('/')
@@ -125,6 +130,7 @@ class StaffCRUDAPITests(TestCase):
     def setUp(self):
         self.User = get_user_model()
         self.client = APIClient()
+        self.salon = Salon.objects.create(name='テストサロン')
 
         self.admin_user = self.User.objects.create_user(
             username='staff_admin',
@@ -138,6 +144,7 @@ class StaffCRUDAPITests(TestCase):
         self.admin_user.save(update_fields=['is_staff'])
 
         self.admin_staff = Staff.objects.create(
+            salon=self.salon,
             user=self.admin_user,
             name='スタッフ管理者',
             email='admin_staff@example.com',
@@ -157,6 +164,7 @@ class StaffCRUDAPITests(TestCase):
             'is_active': True,
             'display_name': '新規スタッフ表示名',
             'password': 'password123',
+            'salon': str(self.salon.id),
         }
 
         response = self.client.post(self.staff_list_url, payload, format='json')
@@ -182,6 +190,7 @@ class StaffCRUDAPITests(TestCase):
         staff_user.save(update_fields=['is_staff'])
 
         staff = Staff.objects.create(
+            salon=self.salon,
             user=staff_user,
             name='更新対象スタッフ',
             email='update_staff@example.com',
@@ -193,6 +202,7 @@ class StaffCRUDAPITests(TestCase):
             'email': 'updated_staff@example.com',
             'role': StaffRole.ADMIN.value,
             'display_name': '更新後表示名',
+            'salon': str(self.salon.id),
         }
 
         response = self.client.patch(detail_url, payload, format='json')
@@ -218,6 +228,7 @@ class StaffCRUDAPITests(TestCase):
         staff_user.save(update_fields=['is_staff'])
 
         staff = Staff.objects.create(
+            salon=self.salon,
             user=staff_user,
             name='削除対象スタッフ',
             email='delete_staff@example.com',

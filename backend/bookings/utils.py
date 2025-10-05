@@ -8,7 +8,8 @@ from django.db.models import Q
 from typing import List, Dict, Any
 
 from .models import Booking
-from staff.models import Staff, StaffService, TimeSlotSettings, WorkingHours, StaffScheduleException
+from staff.models import Staff, StaffService, WorkingHours, StaffScheduleException
+from salons.models import TimeSlotSettings
 from services.models import Service
 
 logger = logging.getLogger(__name__)

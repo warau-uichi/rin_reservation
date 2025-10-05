@@ -1,12 +1,12 @@
 from django.contrib import admin
-from .models import Staff, StaffService, TimeSlotSettings, WorkingHours, StaffScheduleException
+from .models import Staff, StaffService, WorkingHours, StaffScheduleException
 
 
 @admin.register(Staff)
 class StaffAdmin(admin.ModelAdmin):
-    list_display = ['name', 'email', 'role', 'is_active', 'created_at']
-    list_filter = ['role', 'is_active', 'created_at']
-    search_fields = ['name', 'email']
+    list_display = ['name', 'email', 'role', 'salon', 'is_active', 'created_at']
+    list_filter = ['role', 'is_active', 'salon', 'created_at']
+    search_fields = ['name', 'email', 'salon__name']
     readonly_fields = ['id', 'created_at', 'updated_at']
 
 
@@ -16,13 +16,6 @@ class StaffServiceAdmin(admin.ModelAdmin):
     list_filter = ['skill_level', 'is_active', 'created_at']
     search_fields = ['staff__name', 'service__name']
     readonly_fields = ['id', 'created_at']
-
-
-@admin.register(TimeSlotSettings)
-class TimeSlotSettingsAdmin(admin.ModelAdmin):
-    list_display = ['slot_duration_minutes', 'business_start_time', 'business_end_time', 'is_active', 'created_at']
-    list_filter = ['is_active', 'created_at']
-    readonly_fields = ['id', 'created_at', 'updated_at']
 
 
 @admin.register(WorkingHours)
